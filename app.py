@@ -182,8 +182,30 @@ class AutoListerApp:
         self.notebook.pack(fill=tk.BOTH, expand=True)
         self._build_overview_tab()
         self._build_single_tab()
+        self._restore_schedule_config()
 
         self.root.update_idletasks()
+
+    def _restore_schedule_config(self) -> None:
+        """启动时回填上次保存的定时配置（启用过则显示 cron）。"""
+        data = _load_accounts_json()
+        policy = data.get("policy") or {}
+        cron = str(policy.get("schedule_cron") or "")
+        if cron and policy.get("schedule_enabled"):
+            self.schedule_status_var.set(f"上次配置：每天 cron={cron}（点「启动定时」生效）")
+        if cron:
+            # 每天 M H * * * 形式回填到时间输入；其余形式放高级框。
+            parts = cron.split()
+            if len(parts) == 5 and parts[2] == "*" and parts[3] == "*" and parts[4] == "*":
+                try:
+                    minute, hour = int(parts[0]), int(parts[1])
+                    if 0 <= hour <= 23 and 0 <= minute <= 59:
+                        self.schedule_hour_spin.set(f"{hour:02d}")
+                        self.schedule_min_spin.set(f"{minute:02d}")
+                        return
+                except ValueError:
+                    pass
+            self.schedule_cron_var.set(cron)
 
     # ================================================================ 总览驾驶舱
     def _build_overview_tab(self) -> None:
@@ -302,16 +324,54 @@ class AutoListerApp:
     def _build_schedule_strip(self, parent: ttk.Frame) -> None:
         strip = ttk.Frame(parent, style="Card.TFrame", padding=(12, 8))
         strip.pack(fill=tk.X)
-        ttk.Label(strip, text="⏰ 定时自动运行", style="Section.TLabel").pack(side=tk.LEFT)
-        self.schedule_cron_var = tk.StringVar(value="0 9 * * 1-5")
-        ttk.Entry(strip, textvariable=self.schedule_cron_var, width=16).pack(side=tk.LEFT, padx=(12, 4))
-        self.schedule_start_button = ttk.Button(strip, text="启动定时", style="Ghost.TButton", command=self._schedule_builtin_start)
-        self.schedule_start_button.pack(side=tk.LEFT, padx=2)
+        ttk.Label(strip, text="⏰ 每天定时运行", style="Section.TLabel").pack(side=tk.LEFT)
+        # 每天模式：只选时间，内部转 cron（分 时 * * *）。
+        self.schedule_time_var = tk.StringVar(value="09:00")
+        time_line = ttk.Frame(strip, style="Card.TFrame")
+        time_line.pack(side=tk.LEFT, padx=(12, 4))
+        self.schedule_hour_spin = ttk.Spinbox(time_line, from_=0, to=23, format="%02.0f", width=4,
+                                              textvariable=tk.StringVar(value="09"),
+                                              command=lambda: self._sync_time_from_spins())
+        self.schedule_hour_spin.set("09")
+        self.schedule_hour_spin.pack(side=tk.LEFT)
+        ttk.Label(time_line, text=":", style="Card.TLabel").pack(side=tk.LEFT)
+        self.schedule_min_spin = ttk.Spinbox(time_line, from_=0, to=59, format="%02.0f", width=4,
+                                             command=lambda: self._sync_time_from_spins())
+        self.schedule_min_spin.set("00")
+        self.schedule_min_spin.pack(side=tk.LEFT)
+        # 高级：直接写 cron（5 段）。填写后以 cron 为准。
+        self.schedule_cron_var = tk.StringVar(value="")
+        ttk.Label(strip, text="高级cron:", style="Muted.TLabel").pack(side=tk.LEFT, padx=(14, 2))
+        ttk.Entry(strip, textvariable=self.schedule_cron_var, width=13).pack(side=tk.LEFT)
+        self.schedule_start_button = ttk.Button(strip, text="启动定时", style="Primary.TButton", command=self._schedule_builtin_start)
+        self.schedule_start_button.pack(side=tk.LEFT, padx=(8, 2))
         self.schedule_stop_button = ttk.Button(strip, text="停止定时", style="Danger.TButton", command=self._schedule_builtin_stop,
                                                state=tk.DISABLED)
         self.schedule_stop_button.pack(side=tk.LEFT, padx=2)
-        self.schedule_status_var = tk.StringVar(value="定时器未启动 · 示例 0 9 * * 1-5 = 工作日 9:00")
+        self.schedule_status_var = tk.StringVar(value="定时器未启动 · 默认每天 09:00")
         ttk.Label(strip, textvariable=self.schedule_status_var, style="Muted.TLabel").pack(side=tk.LEFT, padx=12)
+
+    def _sync_time_from_spins(self) -> None:
+        try:
+            hour = int(float(self.schedule_hour_spin.get()))
+            minute = int(float(self.schedule_min_spin.get()))
+        except ValueError:
+            return
+        self.schedule_time_var.set(f"{hour:02d}:{minute:02d}")
+
+    def _resolve_schedule_cron(self) -> str | None:
+        """优先取高级 cron；为空则按时间转每天 cron。返回 None 表示输入非法。"""
+        cron = self.schedule_cron_var.get().strip()
+        if cron:
+            return cron
+        try:
+            hour = int(float(self.schedule_hour_spin.get()))
+            minute = int(float(self.schedule_min_spin.get()))
+        except ValueError:
+            return None
+        if not (0 <= hour <= 23 and 0 <= minute <= 59):
+            return None
+        return f"{minute} {hour} * * *"
 
     # ================================================================ 单账号手动
     def _build_single_tab(self) -> None:
@@ -361,16 +421,28 @@ class AutoListerApp:
                                       state=tk.DISABLED)
         self.stop_button.pack(side=tk.LEFT, padx=4, pady=4)
 
-        tree_box = ttk.LabelFrame(left, text="处理类目", style="Panel.TFrame", padding=8)
+        tree_box = ttk.LabelFrame(left, text="处理类目（默认全选）", style="Panel.TFrame", padding=8)
         tree_box.pack(fill=tk.BOTH, expand=True)
         self.category_vars: dict[str, tk.BooleanVar] = {}
         cat_grid = ttk.Frame(tree_box, style="Panel.TFrame")
         cat_grid.pack(fill=tk.BOTH, expand=True)
+        # 与批量语义一致：默认全选（批量中类目留空 = 处理全部）。
         for index, path in enumerate(SELECTABLE_CATEGORY_PATHS):
-            var = tk.BooleanVar(value=False)
+            var = tk.BooleanVar(value=True)
             self.category_vars[path.display] = var
             ttk.Checkbutton(cat_grid, text=path.level3, variable=var).grid(row=index // 2, column=index % 2, sticky="w", pady=2)
+        cat_row = ttk.Frame(tree_box, style="Panel.TFrame")
+        cat_row.pack(fill=tk.X, pady=(4, 0))
+        ttk.Button(cat_row, text="全选", style="Ghost.TButton", command=lambda: self._set_all_categories(True)).pack(side=tk.LEFT, padx=2)
+        ttk.Button(cat_row, text="全不选", style="Ghost.TButton", command=lambda: self._set_all_categories(False)).pack(side=tk.LEFT, padx=2)
 
+        self._build_current_panel(right)
+
+    def _set_all_categories(self, checked: bool) -> None:
+        for var in self.category_vars.values():
+            var.set(checked)
+
+    def _build_current_panel(self, right: ttk.Frame) -> None:
         current = ttk.Frame(right, style="Panel.TFrame", padding=16)
         current.pack(fill=tk.BOTH, expand=True)
         ttk.Label(current, text="当前商品", style="Section.TLabel", font=("Microsoft YaHei UI", 12, "bold")).pack(anchor=tk.W)
@@ -412,11 +484,6 @@ class AutoListerApp:
         dialog.configure(bg=INK)
         dialog.transient(self.root)
         dialog.resizable(False, False)
-        dialog.update_idletasks()
-        w, h = dialog.winfo_reqwidth() + 40, dialog.winfo_reqheight() + 20
-        x = self.root.winfo_rootx() + (self.root.winfo_width() - w) // 2
-        y = self.root.winfo_rooty() + (self.root.winfo_height() - h) // 2
-        dialog.geometry(f"{w}x{h}+{x}+{y}")
         result: dict = {}
         confirmed = {"ok": False}
 
@@ -502,6 +569,15 @@ class AutoListerApp:
         btns.pack(fill=tk.X, pady=(10, 0))
         ttk.Button(btns, text="取消", command=dialog.destroy).pack(side=tk.RIGHT, padx=4)
         ttk.Button(btns, text="保存账号", style="Primary.TButton", command=on_ok).pack(side=tk.RIGHT, padx=4)
+        # 内容全部创建完成后再计算尺寸：先按内容自然大小，再居中到主窗口。
+        dialog.update_idletasks()
+        w, h = dialog.winfo_reqwidth(), dialog.winfo_reqheight()
+        screen_w, screen_h = dialog.winfo_screenwidth(), dialog.winfo_screenheight()
+        x = self.root.winfo_rootx() + (self.root.winfo_width() - w) // 2
+        y = self.root.winfo_rooty() + (self.root.winfo_height() - h) // 2
+        x = max(0, min(x, screen_w - w))
+        y = max(0, min(y, screen_h - h))
+        dialog.geometry(f"+{x}+{y}")
         self.root.wait_window(dialog)
         return result, confirmed["ok"]
 
@@ -610,7 +686,7 @@ class AutoListerApp:
         except Exception as exc:
             result = ("未连接", DANGER, f"检测失败: {exc}")
         finally:
-            self.messages.put(("connection", operation_id, result))
+            self.messages.put(("connection", operation_id, result[:2]))
             self.messages.put(("browser_done", operation_id, result[2]))
 
     def _start_browser(self) -> None:
@@ -783,9 +859,9 @@ class AutoListerApp:
 
     # ================================================================ 定时任务
     def _schedule_builtin_start(self) -> None:
-        cron = self.schedule_cron_var.get().strip()
-        if not cron:
-            messagebox.showerror("参数错误", "Cron 表达式不能为空。")
+        cron = self._resolve_schedule_cron()
+        if cron is None:
+            messagebox.showerror("参数错误", "定时时间不合法：小时 0–23、分钟 0–59。")
             return
         try:
             from croniter import croniter
@@ -905,36 +981,41 @@ class AutoListerApp:
                 break
             if operation_id != self.operation_id:
                 continue
-            if kind == "log":
-                logs.append(str(value))
-            elif kind == "mode":
+            try:
+                if kind == "log":
+                    logs.append(str(value))
+                elif kind == "mode":
+                    flush_logs()
+                    new_mode, note = value
+                    if new_mode == "batch":
+                        self.active_mode = "batch"
+                        if note:
+                            self._set_status(note, MEITUAN)
+                    else:
+                        self.active_mode = "idle"
+                elif kind == "event":
+                    flush_logs()
+                    self._handle_run_event(value)
+                elif kind == "connection":
+                    flush_logs()
+                    text, color = value
+                    self.connection_var.set(str(text))
+                    self.connection_dot.configure(foreground=str(color))
+                elif kind == "schedule_status":
+                    flush_logs()
+                    self.schedule_status_var.set(str(value))
+                elif kind == "browser_done":
+                    flush_logs()
+                    self._append_log(f"{value}\n")
+                    self._set_running(False, "idle", str(value), cancellable=False)
+                elif kind == "done":
+                    flush_logs()
+                    code, error = value
+                    self._handle_worker_done(int(code), str(error))
+            except Exception as exc:  # noqa: BLE001
+                # 单条消息处理失败不得杀死消息泵（after 回调链断掉 = 界面假死）。
                 flush_logs()
-                new_mode, note = value
-                if new_mode == "batch":
-                    self.active_mode = "batch"
-                    if note:
-                        self._set_status(note, MEITUAN)
-                else:
-                    self.active_mode = "idle"
-            elif kind == "event":
-                flush_logs()
-                self._handle_run_event(value)
-            elif kind == "connection":
-                flush_logs()
-                text, color = value
-                self.connection_var.set(str(text))
-                self.connection_dot.configure(foreground=str(color))
-            elif kind == "schedule_status":
-                flush_logs()
-                self.schedule_status_var.set(str(value))
-            elif kind == "browser_done":
-                flush_logs()
-                self._append_log(f"{value}\n")
-                self._set_running(False, "idle", str(value), cancellable=False)
-            elif kind == "done":
-                flush_logs()
-                code, error = value
-                self._handle_worker_done(int(code), str(error))
+                self._append_log(f"[界面] 消息处理异常：{type(exc).__name__}: {exc}\n")
         flush_logs()
         self.root.after(50, self._drain_messages)
 
