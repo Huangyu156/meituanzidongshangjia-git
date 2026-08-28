@@ -1,0 +1,1752 @@
+{
+  "url": "https://yiyao.meituan.com/page/product/list/single?wmPoiId=32105909&region_id=1000341200&region_version=1773036601",
+  "activeTab": {
+    "text": "已下架 203",
+    "cls": "tab-item active",
+    "selector": "div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item.active:nth-of-type(3)"
+  },
+  "tabs": [
+    {
+      "text": "全部商品 654",
+      "cls": "tab-item",
+      "active": false,
+      "selector": "div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(1)"
+    },
+    {
+      "text": "售卖中 451",
+      "cls": "tab-item",
+      "active": false,
+      "selector": "div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(2)"
+    },
+    {
+      "text": "已下架 203",
+      "cls": "tab-item active",
+      "active": true,
+      "selector": "div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item.active:nth-of-type(3)"
+    },
+    {
+      "text": "已售罄 28",
+      "cls": "tab-item",
+      "active": false,
+      "selector": "div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(4)"
+    },
+    {
+      "text": "可售 432",
+      "cls": "tab-item",
+      "active": false,
+      "selector": "div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(5)"
+    },
+    {
+      "text": "商品优化 20",
+      "cls": "tab-item",
+      "active": false,
+      "selector": "div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(6)"
+    },
+    {
+      "text": "优化记录",
+      "cls": "tab-item",
+      "active": false,
+      "selector": "div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(7)"
+    }
+  ],
+  "tableSelector": "div:nth-of-type(3) > div.roo-tableNew-wrapper:nth-of-type(1) > div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table",
+  "listContainerCandidates": [
+    "div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(2) > div.content-wrap.content-wrap-left > div._content_c0j0x_95 > div._content-product-list_c0j0x_106:nth-of-type(2) > div._tablist_1o42l_208 > div > div._tableList_5gjp6_5",
+    "div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(2) > div.content-wrap.content-wrap-left > div._content_c0j0x_95 > div._content-product-list_c0j0x_106:nth-of-type(2)",
+    "div._tablist_1o42l_208 > div > div._tableList_5gjp6_5 > div > div.crud-table.undefined > div:nth-of-type(3) > div.roo-tableNew-wrapper:nth-of-type(1)",
+    "div._content_c0j0x_95 > div._content-product-list_c0j0x_106:nth-of-type(2) > div._tablist_1o42l_208 > div > div._tableList_5gjp6_5 > div > div.crud-table.undefined"
+  ],
+  "rows": [
+    {
+      "idx": 0,
+      "rowCls": "roo-tableNew-row roo-tableNew-row-level-0",
+      "rowAttrs": {
+        "data-row-key": "26693761194",
+        "class": "roo-tableNew-row roo-tableNew-row-level-0"
+      },
+      "rowSelector": "div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2)",
+      "rowText": "已下架 租电动轮椅同城出游｜养伤｜短期轮椅需求租电动轮椅【4款随机发】【必须先咨询后再下单】 超出类目经营范围，禁止售卖 UPC：690640298136 SKUID：49924257758 店内码/货号：7706140009 批准文号：详见包装 原价： ￥80-400 最低活动价： - 495/0 优质 修改问题项 > 0 创建时间： 2026-07-07 10:10:25 编辑 上架 删除",
+      "cells": [
+        {
+          "i": 0,
+          "text": "",
+          "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left\" style=\"position: sticky; left: 0px;\"><label class=\"roo-checkbox\"><input type=\"checkbox\" class=\"\" value=\"\"><span class=\"custom-checkbox\"></span><span class=\"custom-checkbox-label\"></span></label></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 1,
+          "text": "已下架",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last\" style=\"text-align: left; position: sticky; left: 59.375px;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_product-info-image_10837_13\"><img src=\"http://p0.meituan.net/sgopen/1cb533abc9d24854d424696178ac88fc510380.jpg@100w_100h.webp\"><span class=\"_bottom-marker_10837_38\"",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 2,
+          "text": "租电动轮椅同城出游｜养伤｜短期轮椅需求租电动轮椅【4款随机发】【必须先咨询后再下单】 超出类目经营范围，禁止售卖 UPC：690640298136 SKUID：49924257758 店内码/货号：7706140009 批准文号：详见包装",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell:nth-of-type(3)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_meta_10837_120\"><div class=\"_title_10837_117\"><div class=\"_name_10837_129 nameShow\"><span class=\"_name-text-click_10837_184\">租电动轮椅同城出游｜养伤｜短期轮椅需求租电动轮椅【4款随机发】【必须先咨询后再下单】</span></div><div><i class=\"roo-icon roo-iconfont _hover_10837_191 iconshow\" style=\"height",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 3,
+          "text": "原价： ￥80-400 最低活动价： -",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell:nth-of-type(4)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceColumn_1o42l_169\"><div class=\"_originalPrice_1o42l_174\"><span>原价：</span><div class=\"_show_1vyss_26\"><div><span>￥</span>80-400<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 4,
+          "text": "495/0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell:nth-of-type(5)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_show_1vyss_26 _isClear_1vyss_59\"><div>495/0<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></svg></i></div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 5,
+          "text": "优质 修改问题项 >",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell:nth-of-type(6)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_task-tag_10er8_1\"><div class=\"_default-tag_10er8_44\"><div class=\"_success_10er8_16\">优质</div></div></div><div><div class=\"_revise_ocnc5_12\">修改问题项 &gt;</div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 6,
+          "text": "0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell:nth-of-type(7)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div>0</div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 7,
+          "text": "创建时间： 2026-07-07 10:10:25",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell:nth-of-type(8)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div>创建时间：</div><div style=\"margin-top: 4px;\">2026-07-07 10:10:25</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 8,
+          "text": "编辑 上架 删除",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first\" style=\"text-align: center; position: sticky; right: 0px;\"><div class=\"_opreation_159ug_5\"><div class=\"_item_159ug_8\">编辑</div><div class=\"_item_159ug_8\">上架</div><div class=\"_item_159ug_8\">删除</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first"
+          },
+          "childAttrs": []
+        }
+      ],
+      "ops": [
+        {
+          "text": "编辑",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "上架",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "删除",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(3)",
+          "parentCls": "_opreation_159ug_5"
+        }
+      ],
+      "titleCandidates": [
+        {
+          "text": "租电动轮椅同城出游｜养伤｜短期轮椅需求租电动轮椅【4款随机发】【必须先咨询后再下单】",
+          "cls": "_title_10837_117",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1)"
+        },
+        {
+          "text": "租电动轮椅同城出游｜养伤｜短期轮椅需求租电动轮椅【4款随机发】【必须先咨询后再下单】",
+          "cls": "_name_10837_129 nameShow",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1)"
+        },
+        {
+          "text": "租电动轮椅同城出游｜养伤｜短期轮椅需求租电动轮椅【4款随机发】【必须先咨询后再下单】",
+          "cls": "_name-text-click_10837_184",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1) > span._name-text-click_10837_184"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc_10837_249",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2)"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc-item_10837_256",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256 > div"
+        },
+        {
+          "text": "UPC：690640298136",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1)"
+        },
+        {
+          "text": "UPC：690640298136",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span"
+        },
+        {
+          "text": "UPC：690640298136",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span > div._break_10837_114"
+        },
+        {
+          "text": "SKUID：49924257758",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2)"
+        },
+        {
+          "text": "SKUID：49924257758",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span"
+        },
+        {
+          "text": "SKUID：49924257758",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span > div._break_10837_114"
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "rowCls": "roo-tableNew-row roo-tableNew-row-level-0 roo-tableNew-row--even",
+      "rowAttrs": {
+        "data-row-key": "26693761193",
+        "class": "roo-tableNew-row roo-tableNew-row-level-0 roo-tableNew-row--even"
+      },
+      "rowSelector": "div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3)",
+      "rowText": "已下架 【必须先咨询后再下单】租豪华版胎心监护仪器院线同款老师在线真人判断免押金｜全新配件 超出类目经营范围，禁止售卖 UPC：690640297634 SKUID：49924257755 店内码/货号：7706140031 批准文号：详见包装 原价： ￥315-855 最低活动价： - 297/0 及格 修改问题项 > 0 创建时间： 2026-07-07 10:10:25 编辑 上架 删除",
+      "cells": [
+        {
+          "i": 0,
+          "text": "",
+          "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left\" style=\"position: sticky; left: 0px;\"><label class=\"roo-checkbox\"><input type=\"checkbox\" class=\"\" value=\"\"><span class=\"custom-checkbox\"></span><span class=\"custom-checkbox-label\"></span></label></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 1,
+          "text": "已下架",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last\" style=\"text-align: left; position: sticky; left: 59.375px;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_product-info-image_10837_13\"><img src=\"http://p1.meituan.net/sgopen/5a351be994c57994999111465661f0c582381.jpg@100w_100h.webp\"><span class=\"_bottom-marker_10837_38\">",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 2,
+          "text": "【必须先咨询后再下单】租豪华版胎心监护仪器院线同款老师在线真人判断免押金｜全新配件 超出类目经营范围，禁止售卖 UPC：690640297634 SKUID：49924257755 店内码/货号：7706140031 批准文号：详见包装",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell:nth-of-type(3)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_meta_10837_120\"><div class=\"_title_10837_117\"><div class=\"_name_10837_129 nameShow\"><span class=\"_name-text-click_10837_184\">【必须先咨询后再下单】租豪华版胎心监护仪器院线同款老师在线真人判断免押金｜全新配件</span></div><div><i class=\"roo-icon roo-iconfont _hover_10837_191 iconshow\" style=\"height:",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 3,
+          "text": "原价： ￥315-855 最低活动价： -",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell:nth-of-type(4)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceColumn_1o42l_169\"><div class=\"_originalPrice_1o42l_174\"><span>原价：</span><div class=\"_show_1vyss_26\"><div><span>￥</span>315-855<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 4,
+          "text": "297/0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell:nth-of-type(5)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_show_1vyss_26 _isClear_1vyss_59\"><div>297/0<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></svg></i></div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 5,
+          "text": "及格 修改问题项 >",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell:nth-of-type(6)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_task-tag_10er8_1\"><div class=\"_default-tag_10er8_44\"><div class=\"_info_10er8_150\">及格</div></div></div><div><div class=\"_revise_ocnc5_12\">修改问题项 &gt;</div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 6,
+          "text": "0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell:nth-of-type(7)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div>0</div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 7,
+          "text": "创建时间： 2026-07-07 10:10:25",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell:nth-of-type(8)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div>创建时间：</div><div style=\"margin-top: 4px;\">2026-07-07 10:10:25</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 8,
+          "text": "编辑 上架 删除",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first\" style=\"text-align: center; position: sticky; right: 0px;\"><div class=\"_opreation_159ug_5\"><div class=\"_item_159ug_8\">编辑</div><div class=\"_item_159ug_8\">上架</div><div class=\"_item_159ug_8\">删除</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first"
+          },
+          "childAttrs": []
+        }
+      ],
+      "ops": [
+        {
+          "text": "编辑",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "上架",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "删除",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(3)",
+          "parentCls": "_opreation_159ug_5"
+        }
+      ],
+      "titleCandidates": [
+        {
+          "text": "【必须先咨询后再下单】租豪华版胎心监护仪器院线同款老师在线真人判断免押金｜全新配件",
+          "cls": "_title_10837_117",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1)"
+        },
+        {
+          "text": "【必须先咨询后再下单】租豪华版胎心监护仪器院线同款老师在线真人判断免押金｜全新配件",
+          "cls": "_name_10837_129 nameShow",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1)"
+        },
+        {
+          "text": "【必须先咨询后再下单】租豪华版胎心监护仪器院线同款老师在线真人判断免押金｜全新配件",
+          "cls": "_name-text-click_10837_184",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1) > span._name-text-click_10837_184"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc_10837_249",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2)"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc-item_10837_256",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256 > div"
+        },
+        {
+          "text": "UPC：690640297634",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1)"
+        },
+        {
+          "text": "UPC：690640297634",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span"
+        },
+        {
+          "text": "UPC：690640297634",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span > div._break_10837_114"
+        },
+        {
+          "text": "SKUID：49924257755",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2)"
+        },
+        {
+          "text": "SKUID：49924257755",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span"
+        },
+        {
+          "text": "SKUID：49924257755",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span > div._break_10837_114"
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "rowCls": "roo-tableNew-row roo-tableNew-row-level-0",
+      "rowAttrs": {
+        "data-row-key": "26666730184",
+        "class": "roo-tableNew-row roo-tableNew-row-level-0"
+      },
+      "rowSelector": "div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4)",
+      "rowText": "已下架 御源医用加厚镊子不锈钢有齿镊12.5-14cm不带钩敷料镊子鼠齿镊皮镊医院用夹持镊子 超出类目经营范围，禁止售卖 UPC：498919680619 SKUID：49866066462 店内码/货号：7706113184 批准文号：详见包装 原价： ￥15.4 最低活动价： - 4/0 及格 修改问题项 > 0 创建时间： 2026-07-04 16:10:03 编辑 上架 删除",
+      "cells": [
+        {
+          "i": 0,
+          "text": "",
+          "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left\" style=\"position: sticky; left: 0px;\"><label class=\"roo-checkbox\"><input type=\"checkbox\" class=\"\" value=\"\"><span class=\"custom-checkbox\"></span><span class=\"custom-checkbox-label\"></span></label></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 1,
+          "text": "已下架",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last\" style=\"text-align: left; position: sticky; left: 59.375px;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_product-info-image_10837_13\"><img src=\"http://p0.meituan.net/sgopen/0bc21a5bb146c64bb79edcf395f6deaf193076.jpg@100w_100h.webp\"><span class=\"_bottom-marker_10837_38\"",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 2,
+          "text": "御源医用加厚镊子不锈钢有齿镊12.5-14cm不带钩敷料镊子鼠齿镊皮镊医院用夹持镊子 超出类目经营范围，禁止售卖 UPC：498919680619 SKUID：49866066462 店内码/货号：7706113184 批准文号：详见包装",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell:nth-of-type(3)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_meta_10837_120\"><div class=\"_title_10837_117\"><div class=\"_name_10837_129 nameShow\"><span class=\"_name-text-click_10837_184\">御源医用加厚镊子不锈钢有齿镊12.5-14cm不带钩敷料镊子鼠齿镊皮镊医院用夹持镊子</span></div><div><i class=\"roo-icon roo-iconfont _hover_10837_191 iconshow\" style=\"height",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 3,
+          "text": "原价： ￥15.4 最低活动价： -",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell:nth-of-type(4)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceColumn_1o42l_169\"><div class=\"_originalPrice_1o42l_174\"><span>原价：</span><div class=\"_show_1vyss_26\"><div><span>￥</span>15.4<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 4,
+          "text": "4/0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell:nth-of-type(5)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_show_1vyss_26 _isClear_1vyss_59\"><div>4/0<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></svg></i></div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 5,
+          "text": "及格 修改问题项 >",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell:nth-of-type(6)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_task-tag_10er8_1\"><div class=\"_default-tag_10er8_44\"><div class=\"_info_10er8_150\">及格</div></div></div><div><div class=\"_revise_ocnc5_12\">修改问题项 &gt;</div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 6,
+          "text": "0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell:nth-of-type(7)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div>0</div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 7,
+          "text": "创建时间： 2026-07-04 16:10:03",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell:nth-of-type(8)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div>创建时间：</div><div style=\"margin-top: 4px;\">2026-07-04 16:10:03</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 8,
+          "text": "编辑 上架 删除",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first\" style=\"text-align: center; position: sticky; right: 0px;\"><div class=\"_opreation_159ug_5\"><div class=\"_item_159ug_8\">编辑</div><div class=\"_item_159ug_8\">上架</div><div class=\"_item_159ug_8\">删除</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first"
+          },
+          "childAttrs": []
+        }
+      ],
+      "ops": [
+        {
+          "text": "编辑",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "上架",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "删除",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(3)",
+          "parentCls": "_opreation_159ug_5"
+        }
+      ],
+      "titleCandidates": [
+        {
+          "text": "御源医用加厚镊子不锈钢有齿镊12.5-14cm不带钩敷料镊子鼠齿镊皮镊医院用夹持镊子",
+          "cls": "_title_10837_117",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1)"
+        },
+        {
+          "text": "御源医用加厚镊子不锈钢有齿镊12.5-14cm不带钩敷料镊子鼠齿镊皮镊医院用夹持镊子",
+          "cls": "_name_10837_129 nameShow",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1)"
+        },
+        {
+          "text": "御源医用加厚镊子不锈钢有齿镊12.5-14cm不带钩敷料镊子鼠齿镊皮镊医院用夹持镊子",
+          "cls": "_name-text-click_10837_184",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1) > span._name-text-click_10837_184"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc_10837_249",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2)"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc-item_10837_256",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256 > div"
+        },
+        {
+          "text": "UPC：498919680619",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1)"
+        },
+        {
+          "text": "UPC：498919680619",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span"
+        },
+        {
+          "text": "UPC：498919680619",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span > div._break_10837_114"
+        },
+        {
+          "text": "SKUID：49866066462",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2)"
+        },
+        {
+          "text": "SKUID：49866066462",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span"
+        },
+        {
+          "text": "SKUID：49866066462",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span > div._break_10837_114"
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "rowCls": "roo-tableNew-row roo-tableNew-row-level-0 roo-tableNew-row--even",
+      "rowAttrs": {
+        "data-row-key": "26382524180",
+        "class": "roo-tableNew-row roo-tableNew-row-level-0 roo-tableNew-row--even"
+      },
+      "rowSelector": "div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5)",
+      "rowText": "已下架 [海氏海诺]英诺威牌碘伏消毒液0.15ml*20支/盒 超出类目经营范围，禁止售卖 UPC：322528354473 SKUID：49289533403 店内码/货号：7706120898 批准文号：详见包装 原价： ￥12.8 最低活动价： 6.8 活动中 2/0 不及格 搜索流量正在降权... 修改问题项 > 0 创建时间： 2026-06-14 15:43:29 编辑 上架 删除",
+      "cells": [
+        {
+          "i": 0,
+          "text": "",
+          "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left\" style=\"position: sticky; left: 0px;\"><label class=\"roo-checkbox\"><input type=\"checkbox\" class=\"\" value=\"\"><span class=\"custom-checkbox\"></span><span class=\"custom-checkbox-label\"></span></label></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 1,
+          "text": "已下架",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last\" style=\"text-align: left; position: sticky; left: 59.375px;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_product-info-image_10837_13\"><img src=\"http://p0.meituan.net/sgopen/5fd11b539c5ac6c6225338453c7fe613109708.jpg@100w_100h.webp\"><span class=\"_bottom-marker_10837_38\"",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 2,
+          "text": "[海氏海诺]英诺威牌碘伏消毒液0.15ml*20支/盒 超出类目经营范围，禁止售卖 UPC：322528354473 SKUID：49289533403 店内码/货号：7706120898 批准文号：详见包装",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell:nth-of-type(3)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_meta_10837_120\"><div class=\"_title_10837_117\"><div class=\"_name_10837_129 nameShow\"><span class=\"_name-text-click_10837_184\">[海氏海诺]英诺威牌碘伏消毒液0.15ml*20支/盒</span></div><div><i class=\"roo-icon roo-iconfont _hover_10837_191 iconshow\" style=\"height: 14px; width: ",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 3,
+          "text": "原价： ￥12.8 最低活动价： 6.8 活动中",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell:nth-of-type(4)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceColumn_1o42l_169\"><div class=\"_originalPrice_1o42l_174\"><span>原价：</span><div class=\"_show_1vyss_26\"><div><span>￥</span>12.8<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 4,
+          "text": "2/0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell:nth-of-type(5)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_show_1vyss_26 _isClear_1vyss_59\"><div>2/0<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></svg></i></div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 5,
+          "text": "不及格 搜索流量正在降权... 修改问题项 >",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell:nth-of-type(6)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_task-tag_10er8_1\"><div class=\"_default-tag_10er8_44\"><div class=\"_danger_10er8_129\">不及格</div></div></div><div><div class=\"_text_ocnc5_5\">搜索流量正在降权...</div><div class=\"_revise_ocnc5_12\">修改问题项 &gt;</div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 6,
+          "text": "0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell:nth-of-type(7)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div>0</div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 7,
+          "text": "创建时间： 2026-06-14 15:43:29",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell:nth-of-type(8)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div>创建时间：</div><div style=\"margin-top: 4px;\">2026-06-14 15:43:29</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 8,
+          "text": "编辑 上架 删除",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first\" style=\"text-align: center; position: sticky; right: 0px;\"><div class=\"_opreation_159ug_5\"><div class=\"_item_159ug_8\">编辑</div><div class=\"_item_159ug_8\">上架</div><div class=\"_item_159ug_8\">删除</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first"
+          },
+          "childAttrs": []
+        }
+      ],
+      "ops": [
+        {
+          "text": "编辑",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "上架",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "删除",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(3)",
+          "parentCls": "_opreation_159ug_5"
+        }
+      ],
+      "titleCandidates": [
+        {
+          "text": "[海氏海诺]英诺威牌碘伏消毒液0.15ml*20支/盒",
+          "cls": "_title_10837_117",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1)"
+        },
+        {
+          "text": "[海氏海诺]英诺威牌碘伏消毒液0.15ml*20支/盒",
+          "cls": "_name_10837_129 nameShow",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1)"
+        },
+        {
+          "text": "[海氏海诺]英诺威牌碘伏消毒液0.15ml*20支/盒",
+          "cls": "_name-text-click_10837_184",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1) > span._name-text-click_10837_184"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc_10837_249",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2)"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc-item_10837_256",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256 > div"
+        },
+        {
+          "text": "UPC：322528354473",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1)"
+        },
+        {
+          "text": "UPC：322528354473",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span"
+        },
+        {
+          "text": "UPC：322528354473",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span > div._break_10837_114"
+        },
+        {
+          "text": "SKUID：49289533403",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2)"
+        },
+        {
+          "text": "SKUID：49289533403",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span"
+        },
+        {
+          "text": "SKUID：49289533403",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span > div._break_10837_114"
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "rowCls": "roo-tableNew-row roo-tableNew-row-level-0",
+      "rowAttrs": {
+        "data-row-key": "26380821661",
+        "class": "roo-tableNew-row roo-tableNew-row-level-0"
+      },
+      "rowSelector": "div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6)",
+      "rowText": "已下架 [左点]骨传导助听器G4503*1个/盒 超出类目经营范围，禁止售卖 UPC：322528354466 SKUID：49287158313 店内码/货号：7706136659 批准文号：详见包装 原价： ￥2999 最低活动价： - 1/0 及格 修改问题项 > 0 创建时间： 2026-06-14 15:42:46 编辑 上架 删除",
+      "cells": [
+        {
+          "i": 0,
+          "text": "",
+          "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left\" style=\"position: sticky; left: 0px;\"><label class=\"roo-checkbox\"><input type=\"checkbox\" class=\"\" value=\"\"><span class=\"custom-checkbox\"></span><span class=\"custom-checkbox-label\"></span></label></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 1,
+          "text": "已下架",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last\" style=\"text-align: left; position: sticky; left: 59.375px;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_product-info-image_10837_13\"><img src=\"http://p0.meituan.net/sgopen/02d471d1446f73424d6815f5c8c70e9546018.jpg@100w_100h.webp\"><span class=\"_bottom-marker_10837_38\">",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 2,
+          "text": "[左点]骨传导助听器G4503*1个/盒 超出类目经营范围，禁止售卖 UPC：322528354466 SKUID：49287158313 店内码/货号：7706136659 批准文号：详见包装",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell:nth-of-type(3)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_meta_10837_120\"><div class=\"_title_10837_117\"><div class=\"_name_10837_129 nameShow\"><span class=\"_name-text-click_10837_184\">[左点]骨传导助听器G4503*1个/盒</span></div><div><i class=\"roo-icon roo-iconfont _hover_10837_191 iconshow\" style=\"height: 14px; width: 14px; f",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 3,
+          "text": "原价： ￥2999 最低活动价： -",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell:nth-of-type(4)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceColumn_1o42l_169\"><div class=\"_originalPrice_1o42l_174\"><span>原价：</span><div class=\"_show_1vyss_26\"><div><span>￥</span>2999<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 4,
+          "text": "1/0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell:nth-of-type(5)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_show_1vyss_26 _isClear_1vyss_59\"><div>1/0<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></svg></i></div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 5,
+          "text": "及格 修改问题项 >",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell:nth-of-type(6)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_task-tag_10er8_1\"><div class=\"_default-tag_10er8_44\"><div class=\"_info_10er8_150\">及格</div></div></div><div><div class=\"_revise_ocnc5_12\">修改问题项 &gt;</div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 6,
+          "text": "0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell:nth-of-type(7)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div>0</div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 7,
+          "text": "创建时间： 2026-06-14 15:42:46",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell:nth-of-type(8)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div>创建时间：</div><div style=\"margin-top: 4px;\">2026-06-14 15:42:46</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 8,
+          "text": "编辑 上架 删除",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first\" style=\"text-align: center; position: sticky; right: 0px;\"><div class=\"_opreation_159ug_5\"><div class=\"_item_159ug_8\">编辑</div><div class=\"_item_159ug_8\">上架</div><div class=\"_item_159ug_8\">删除</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first"
+          },
+          "childAttrs": []
+        }
+      ],
+      "ops": [
+        {
+          "text": "编辑",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "上架",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "删除",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(3)",
+          "parentCls": "_opreation_159ug_5"
+        }
+      ],
+      "titleCandidates": [
+        {
+          "text": "[左点]骨传导助听器G4503*1个/盒",
+          "cls": "_title_10837_117",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1)"
+        },
+        {
+          "text": "[左点]骨传导助听器G4503*1个/盒",
+          "cls": "_name_10837_129 nameShow",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1)"
+        },
+        {
+          "text": "[左点]骨传导助听器G4503*1个/盒",
+          "cls": "_name-text-click_10837_184",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1) > span._name-text-click_10837_184"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc_10837_249",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2)"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc-item_10837_256",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256 > div"
+        },
+        {
+          "text": "UPC：322528354466",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1)"
+        },
+        {
+          "text": "UPC：322528354466",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span"
+        },
+        {
+          "text": "UPC：322528354466",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span > div._break_10837_114"
+        },
+        {
+          "text": "SKUID：49287158313",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2)"
+        },
+        {
+          "text": "SKUID：49287158313",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span"
+        },
+        {
+          "text": "SKUID：49287158313",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span > div._break_10837_114"
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "rowCls": "roo-tableNew-row roo-tableNew-row-level-0 roo-tableNew-row--even",
+      "rowAttrs": {
+        "data-row-key": "26382287863",
+        "class": "roo-tableNew-row roo-tableNew-row-level-0 roo-tableNew-row--even"
+      },
+      "rowSelector": "div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7)",
+      "rowText": "已下架 [左点]骨传导助听器G4601*1副/盒 超出类目经营范围，禁止售卖 UPC：322528354435 SKUID：49288706005 店内码/货号：7706136661 批准文号：详见包装 原价： ￥1999 最低活动价： - 1/0 及格 修改问题项 > 0 创建时间： 2026-06-14 15:42:01 编辑 上架 删除",
+      "cells": [
+        {
+          "i": 0,
+          "text": "",
+          "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left\" style=\"position: sticky; left: 0px;\"><label class=\"roo-checkbox\"><input type=\"checkbox\" class=\"\" value=\"\"><span class=\"custom-checkbox\"></span><span class=\"custom-checkbox-label\"></span></label></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 1,
+          "text": "已下架",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last\" style=\"text-align: left; position: sticky; left: 59.375px;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_product-info-image_10837_13\"><img src=\"http://p0.meituan.net/sgopen/02d471d1446f73424d6815f5c8c70e9546018.jpg@100w_100h.webp\"><span class=\"_bottom-marker_10837_38\">",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 2,
+          "text": "[左点]骨传导助听器G4601*1副/盒 超出类目经营范围，禁止售卖 UPC：322528354435 SKUID：49288706005 店内码/货号：7706136661 批准文号：详见包装",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell:nth-of-type(3)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_meta_10837_120\"><div class=\"_title_10837_117\"><div class=\"_name_10837_129 nameShow\"><span class=\"_name-text-click_10837_184\">[左点]骨传导助听器G4601*1副/盒</span></div><div><i class=\"roo-icon roo-iconfont _hover_10837_191 iconshow\" style=\"height: 14px; width: 14px; f",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 3,
+          "text": "原价： ￥1999 最低活动价： -",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell:nth-of-type(4)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceColumn_1o42l_169\"><div class=\"_originalPrice_1o42l_174\"><span>原价：</span><div class=\"_show_1vyss_26\"><div><span>￥</span>1999<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 4,
+          "text": "1/0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell:nth-of-type(5)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_show_1vyss_26 _isClear_1vyss_59\"><div>1/0<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></svg></i></div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 5,
+          "text": "及格 修改问题项 >",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell:nth-of-type(6)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_task-tag_10er8_1\"><div class=\"_default-tag_10er8_44\"><div class=\"_info_10er8_150\">及格</div></div></div><div><div class=\"_revise_ocnc5_12\">修改问题项 &gt;</div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 6,
+          "text": "0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell:nth-of-type(7)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div>0</div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 7,
+          "text": "创建时间： 2026-06-14 15:42:01",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell:nth-of-type(8)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div>创建时间：</div><div style=\"margin-top: 4px;\">2026-06-14 15:42:01</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 8,
+          "text": "编辑 上架 删除",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first\" style=\"text-align: center; position: sticky; right: 0px;\"><div class=\"_opreation_159ug_5\"><div class=\"_item_159ug_8\">编辑</div><div class=\"_item_159ug_8\">上架</div><div class=\"_item_159ug_8\">删除</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first"
+          },
+          "childAttrs": []
+        }
+      ],
+      "ops": [
+        {
+          "text": "编辑",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "上架",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "删除",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(3)",
+          "parentCls": "_opreation_159ug_5"
+        }
+      ],
+      "titleCandidates": [
+        {
+          "text": "[左点]骨传导助听器G4601*1副/盒",
+          "cls": "_title_10837_117",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1)"
+        },
+        {
+          "text": "[左点]骨传导助听器G4601*1副/盒",
+          "cls": "_name_10837_129 nameShow",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1)"
+        },
+        {
+          "text": "[左点]骨传导助听器G4601*1副/盒",
+          "cls": "_name-text-click_10837_184",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1) > span._name-text-click_10837_184"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc_10837_249",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2)"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc-item_10837_256",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256 > div"
+        },
+        {
+          "text": "UPC：322528354435",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1)"
+        },
+        {
+          "text": "UPC：322528354435",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span"
+        },
+        {
+          "text": "UPC：322528354435",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span > div._break_10837_114"
+        },
+        {
+          "text": "SKUID：49288706005",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2)"
+        },
+        {
+          "text": "SKUID：49288706005",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span"
+        },
+        {
+          "text": "SKUID：49288706005",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span > div._break_10837_114"
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "rowCls": "roo-tableNew-row roo-tableNew-row-level-0",
+      "rowAttrs": {
+        "data-row-key": "26380188113",
+        "class": "roo-tableNew-row roo-tableNew-row-level-0"
+      },
+      "rowSelector": "div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8)",
+      "rowText": "已下架 久光小泽 膏药贴日本四面弹力布贴贴肩颈膝盖 超出类目经营范围，禁止售卖 UPC：6975583723469 SKUID：49288303372 店内码/货号：7706105918 批准文号：详见包装 原价： ￥32.8 最低活动价： - 2/0 - 0 创建时间： 2026-06-14 15:40:26 编辑 上架 删除",
+      "cells": [
+        {
+          "i": 0,
+          "text": "",
+          "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left\" style=\"position: sticky; left: 0px;\"><label class=\"roo-checkbox\"><input type=\"checkbox\" class=\"\" value=\"\"><span class=\"custom-checkbox\"></span><span class=\"custom-checkbox-label\"></span></label></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 1,
+          "text": "已下架",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last\" style=\"text-align: left; position: sticky; left: 59.375px;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_product-info-image_10837_13\"><img src=\"http://p0.meituan.net/sgopen/0702f393e5748db099083467bc58dee2126463.jpg@100w_100h.webp\"><span class=\"_bottom-marker_10837_38\"",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 2,
+          "text": "久光小泽 膏药贴日本四面弹力布贴贴肩颈膝盖 超出类目经营范围，禁止售卖 UPC：6975583723469 SKUID：49288303372 店内码/货号：7706105918 批准文号：详见包装",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell:nth-of-type(3)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_meta_10837_120\"><div class=\"_title_10837_117\"><div class=\"_name_10837_129 nameShow\"><span class=\"_name-text-click_10837_184\">久光小泽 膏药贴日本四面弹力布贴贴肩颈膝盖</span></div><div><i class=\"roo-icon roo-iconfont _hover_10837_191 iconshow\" style=\"height: 14px; width: 14px; ",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 3,
+          "text": "原价： ￥32.8 最低活动价： -",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell:nth-of-type(4)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceColumn_1o42l_169\"><div class=\"_originalPrice_1o42l_174\"><span>原价：</span><div class=\"_show_1vyss_26\"><div><span>￥</span>32.8<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 4,
+          "text": "2/0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell:nth-of-type(5)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_show_1vyss_26 _isClear_1vyss_59\"><div>2/0<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></svg></i></div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 5,
+          "text": "-",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell:nth-of-type(6)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_task-tag_10er8_1\"><div class=\"_default-tag_10er8_44\"><div class=\"_invalid_10er8_28\">-</div></div></div><div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 6,
+          "text": "0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell:nth-of-type(7)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div>0</div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 7,
+          "text": "创建时间： 2026-06-14 15:40:26",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell:nth-of-type(8)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div>创建时间：</div><div style=\"margin-top: 4px;\">2026-06-14 15:40:26</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 8,
+          "text": "编辑 上架 删除",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first\" style=\"text-align: center; position: sticky; right: 0px;\"><div class=\"_opreation_159ug_5\"><div class=\"_item_159ug_8\">编辑</div><div class=\"_item_159ug_8\">上架</div><div class=\"_item_159ug_8\">删除</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first"
+          },
+          "childAttrs": []
+        }
+      ],
+      "ops": [
+        {
+          "text": "编辑",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "上架",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "删除",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(3)",
+          "parentCls": "_opreation_159ug_5"
+        }
+      ],
+      "titleCandidates": [
+        {
+          "text": "久光小泽 膏药贴日本四面弹力布贴贴肩颈膝盖",
+          "cls": "_title_10837_117",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1)"
+        },
+        {
+          "text": "久光小泽 膏药贴日本四面弹力布贴贴肩颈膝盖",
+          "cls": "_name_10837_129 nameShow",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1)"
+        },
+        {
+          "text": "久光小泽 膏药贴日本四面弹力布贴贴肩颈膝盖",
+          "cls": "_name-text-click_10837_184",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1) > span._name-text-click_10837_184"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc_10837_249",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2)"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc-item_10837_256",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256 > div"
+        },
+        {
+          "text": "UPC：6975583723469",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1)"
+        },
+        {
+          "text": "UPC：6975583723469",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span"
+        },
+        {
+          "text": "UPC：6975583723469",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span > div._break_10837_114"
+        },
+        {
+          "text": "SKUID：49288303372",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2)"
+        },
+        {
+          "text": "SKUID：49288303372",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span"
+        },
+        {
+          "text": "SKUID：49288303372",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span > div._break_10837_114"
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "rowCls": "roo-tableNew-row roo-tableNew-row-level-0 roo-tableNew-row--even",
+      "rowAttrs": {
+        "data-row-key": "26199298960",
+        "class": "roo-tableNew-row roo-tableNew-row-level-0 roo-tableNew-row--even"
+      },
+      "rowSelector": "div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9)",
+      "rowText": "已下架 [科大讯飞]耳内式助听器(尊享版·星火款)(HB-03)1台/盒 超出类目经营范围，禁止售卖 UPC：686056850372 SKUID：48965541651 店内码/货号：7706138606 批准文号：详见包装 原价： ￥2099 最低活动价： - 1/0 - 0 创建时间： 2026-06-02 10:16:27 编辑 上架 删除",
+      "cells": [
+        {
+          "i": 0,
+          "text": "",
+          "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left\" style=\"position: sticky; left: 0px;\"><label class=\"roo-checkbox\"><input type=\"checkbox\" class=\"\" value=\"\"><span class=\"custom-checkbox\"></span><span class=\"custom-checkbox-label\"></span></label></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 1,
+          "text": "已下架",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last\" style=\"text-align: left; position: sticky; left: 59.375px;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_product-info-image_10837_13\"><img src=\"http://p1.meituan.net/sgopen/8e7ef153fece338567b1e310db55ca9943176.jpg@100w_100h.webp\"><span class=\"_bottom-marker_10837_38\">",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 2,
+          "text": "[科大讯飞]耳内式助听器(尊享版·星火款)(HB-03)1台/盒 超出类目经营范围，禁止售卖 UPC：686056850372 SKUID：48965541651 店内码/货号：7706138606 批准文号：详见包装",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell:nth-of-type(3)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_table-info_2kkkv_17\"><div class=\"_product-info-card_10837_2\"><div class=\"_meta_10837_120\"><div class=\"_title_10837_117\"><div class=\"_name_10837_129 nameShow\"><span class=\"_name-text-click_10837_184\">[科大讯飞]耳内式助听器(尊享版·星火款)(HB-03)1台/盒</span></div><div><i class=\"roo-icon roo-iconfont _hover_10837_191 iconshow\" style=\"height: 14px; wi",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 3,
+          "text": "原价： ￥2099 最低活动价： -",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell:nth-of-type(4)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceColumn_1o42l_169\"><div class=\"_originalPrice_1o42l_174\"><span>原价：</span><div class=\"_show_1vyss_26\"><div><span>￥</span>2099<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 4,
+          "text": "1/0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell:nth-of-type(5)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_show_1vyss_26 _isClear_1vyss_59\"><div>1/0<i class=\"roo-icon roo-iconfont _item_1vyss_51 _iconshow_1vyss_46 iconshow\" style=\"color: rgb(255, 106, 0);\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-yyfe-bianji\"></use></svg></i></div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 5,
+          "text": "-",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell:nth-of-type(6)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div class=\"_task-tag_10er8_1\"><div class=\"_default-tag_10er8_44\"><div class=\"_invalid_10er8_28\">-</div></div></div><div></div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 6,
+          "text": "0",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell:nth-of-type(7)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div>0</div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 7,
+          "text": "创建时间： 2026-06-02 10:16:27",
+          "cls": "roo-tableNew-cell",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell:nth-of-type(8)",
+          "html": "<td class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div><div>创建时间：</div><div style=\"margin-top: 4px;\">2026-06-02 10:16:27</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell"
+          },
+          "childAttrs": []
+        },
+        {
+          "i": 8,
+          "text": "编辑 上架 删除",
+          "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first",
+          "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+          "html": "<td class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first\" style=\"text-align: center; position: sticky; right: 0px;\"><div class=\"_opreation_159ug_5\"><div class=\"_item_159ug_8\">编辑</div><div class=\"_item_159ug_8\">上架</div><div class=\"_item_159ug_8\">删除</div></div></td>",
+          "attrs": {
+            "class": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first"
+          },
+          "childAttrs": []
+        }
+      ],
+      "ops": [
+        {
+          "text": "编辑",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "上架",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)",
+          "parentCls": "_opreation_159ug_5"
+        },
+        {
+          "text": "删除",
+          "tag": "div",
+          "cls": "_item_159ug_8",
+          "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(3)",
+          "parentCls": "_opreation_159ug_5"
+        }
+      ],
+      "titleCandidates": [
+        {
+          "text": "[科大讯飞]耳内式助听器(尊享版·星火款)(HB-03)1台/盒",
+          "cls": "_title_10837_117",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1)"
+        },
+        {
+          "text": "[科大讯飞]耳内式助听器(尊享版·星火款)(HB-03)1台/盒",
+          "cls": "_name_10837_129 nameShow",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1)"
+        },
+        {
+          "text": "[科大讯飞]耳内式助听器(尊享版·星火款)(HB-03)1台/盒",
+          "cls": "_name-text-click_10837_184",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._title_10837_117:nth-of-type(1) > div._name_10837_129.nameShow:nth-of-type(1) > span._name-text-click_10837_184"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc_10837_249",
+          "selector": "tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2)"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "_desc-item_10837_256",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256"
+        },
+        {
+          "text": "超出类目经营范围，禁止售卖",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div._desc_10837_249:nth-of-type(2) > div._desc-item_10837_256 > div"
+        },
+        {
+          "text": "UPC：686056850372",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1)"
+        },
+        {
+          "text": "UPC：686056850372",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span"
+        },
+        {
+          "text": "UPC：686056850372",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(1) > span > div._break_10837_114"
+        },
+        {
+          "text": "SKUID：48965541651",
+          "cls": "_desc_10837_249 _paddingRight_10837_199",
+          "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2)"
+        },
+        {
+          "text": "SKUID：48965541651",
+          "cls": "",
+          "selector": "td.roo-tableNew-cell:nth-of-type(3) > div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span"
+        },
+        {
+          "text": "SKUID：48965541651",
+          "cls": "_break_10837_114",
+          "selector": "div._table-info_2kkkv_17 > div._product-info-card_10837_2 > div._meta_10837_120 > div:nth-of-type(3) > div._desc_10837_249._paddingRight_10837_199:nth-of-type(2) > span > div._break_10837_114"
+        }
+      ]
+    }
+  ],
+  "batch": [
+    {
+      "text": "上架",
+      "cls": "roo-btn roo-btn-default roo-btn-sm roo-btn-normal _operate-btn_5gjp6_39",
+      "inRow": false,
+      "selector": "div.crud-table.undefined > div:nth-of-type(2) > div > div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > div._batchOperation_5gjp6_70 > button.roo-btn.roo-btn-default.roo-btn-sm:nth-of-type(1)"
+    },
+    {
+      "text": "上架",
+      "cls": "",
+      "inRow": false,
+      "selector": "div:nth-of-type(2) > div > div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > div._batchOperation_5gjp6_70 > button.roo-btn.roo-btn-default.roo-btn-sm:nth-of-type(1) > span"
+    },
+    {
+      "text": "上架",
+      "cls": "",
+      "inRow": false,
+      "selector": "div > div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > div._batchOperation_5gjp6_70 > button.roo-btn.roo-btn-default.roo-btn-sm:nth-of-type(1) > span > span"
+    },
+    {
+      "text": "下架",
+      "cls": "roo-btn roo-btn-default roo-btn-sm roo-btn-normal _operate-btn_5gjp6_39",
+      "inRow": false,
+      "selector": "div.crud-table.undefined > div:nth-of-type(2) > div > div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > div._batchOperation_5gjp6_70 > button.roo-btn.roo-btn-default.roo-btn-sm:nth-of-type(2)"
+    },
+    {
+      "text": "下架",
+      "cls": "",
+      "inRow": false,
+      "selector": "div:nth-of-type(2) > div > div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > div._batchOperation_5gjp6_70 > button.roo-btn.roo-btn-default.roo-btn-sm:nth-of-type(2) > span"
+    },
+    {
+      "text": "下架",
+      "cls": "",
+      "inRow": false,
+      "selector": "div > div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > div._batchOperation_5gjp6_70 > button.roo-btn.roo-btn-default.roo-btn-sm:nth-of-type(2) > span > span"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(10) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(11) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(12) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(13) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(14) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    },
+    {
+      "text": "上架",
+      "cls": "_item_159ug_8",
+      "inRow": true,
+      "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(15) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+    }
+  ],
+  "bodySample": "优货盘 优化商品结构与价格带，增长利润双丰收！ 商品新建 发现商机，上架新品 新建单个商品 批量建品 新建组包 商品成长 合规审核，优化质量 达标率 37.15% 商品审核 标品审核 商品违规 商品体检 商品维护 批量工具，让繁琐变简单 批量操作 新 任务进度 商品系列 其他操作 新 重置 查询 展开 全部商品 654 售卖中 451 已下架 203 已售罄 28 可售 432 商品优化 20 优化记录 新建分类 管理排序 智能排序开启 全部商品 654 招商/公告 0 进店福利 6 家居家清 104 养生食补 37 营养补充 9 养生茶饮 16 名贵滋补 11 日用百货 26 医用美护 71 器官卫士 7 骨骼健康 2 居家防护 214 功效食饮 16 普通膳食 0 个护清洁 56 矿维物质 17 养颜塑性 12 保健食品 0 改善睡眠 9 母婴用品 31 脂肪酸和鱼油 2 性福生活 8 全选本页 上架 下架 修改分类 更多 导出查询结果 商品信息 价格 库存/预占 信息质量分 30天销量 操作时间 操作 已下架 租电动轮椅同城出游｜养伤｜短期轮椅需求租电动轮椅【4款随机发】【必须先"
+}

@@ -1,0 +1,907 @@
+{
+  "page": {
+    "title": "美团买药.商家中心",
+    "url": "https://yiyao.meituan.com/main/frame#/page/home"
+  },
+  "frames": [
+    {
+      "i": 0,
+      "name": "",
+      "url": "https://yiyao.meituan.com/main/frame#/page/home",
+      "data": {
+        "url": "https://yiyao.meituan.com/main/frame#/page/home",
+        "title": "美团买药.商家中心",
+        "body": "AI小医管家 健享美年健康生活馆（阜阳店） 仅接受预订 mt567745qp 99+ 首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看经营 经营指导 经营首页 需求洞察 商品分析 营销分析 新 流量分析 顾客分析 服务分析 服务分 报表下载 上品激励 增客流 门店推广 优货盘 商品管理 商品列表 批量管理 商品审核 新 商品体检 商品违规 医保业务 新 促转化 营销活动 销量机会 新 美团追补 新 活动提报 店铺活动 我的活动 活动管理 精准营销 营销分析 新 提效能 账号管理 账号设置 财务管理 账单对账 财务统计 订单查询 发票申请 下载专区 账户管理 涉税信息 新 配送服务 配送信息 跑腿配送 骑手黑名单 规则中心 规则学习 违规记录 新 平台规则 即时零售商学院 沉资产 门店管理 门店信息 门店装修 物料管理-新 新 退店管理 新 代运营服务 服务市场 协议管理 技术合作中心 企业管理 我的应用 门店授权 申请记录 应用市场 服务市场 全部服务 我的服务 优惠券 处方服务管理 处方开通 新 服务数据 新 设",
+        "interesting": [
+          {
+            "text": "常用 管理 商品列表",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-sub",
+            "selector": "li#app_menu_common_use"
+          },
+          {
+            "text": "常用 管理",
+            "tag": "div",
+            "href": "",
+            "cls": "roo-plus-menu-sub-title",
+            "selector": "li#app_menu_common_use>div.roo-plus-menu-sub-title"
+          },
+          {
+            "text": "管理",
+            "tag": "button",
+            "href": "",
+            "cls": "roo-btn roo-btn-link roo-btn-xs roo-btn-xs roo-btn-normal",
+            "selector": "button#app_menu_guide_new"
+          },
+          {
+            "text": "管理",
+            "tag": "span",
+            "href": "",
+            "cls": "",
+            "selector": "button#app_menu_guide_new>span"
+          },
+          {
+            "text": "商品列表",
+            "tag": "div",
+            "href": "",
+            "cls": "roo-plus-menu-sub-items",
+            "selector": "li#app_menu_common_use>div.roo-plus-menu-sub-items"
+          },
+          {
+            "text": "商品列表",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "li#app_menu_common_use>div.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "商品列表",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "li#app_menu_common_use>div.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "订单管理",
+            "tag": "div",
+            "href": "",
+            "cls": "roo-plus-menu-sub-title",
+            "selector": "div.yyfe-menu-inner>div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title"
+          },
+          {
+            "text": "订单管理",
+            "tag": "span",
+            "href": "",
+            "cls": "",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span"
+          },
+          {
+            "text": "订单管理",
+            "tag": "div",
+            "href": "",
+            "cls": "yyfe-new-sub-label",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span>div.yyfe-new-sub-label"
+          },
+          {
+            "text": "订单管理",
+            "tag": "div",
+            "href": "",
+            "cls": "tag-menu-w",
+            "selector": "li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span>div.yyfe-new-sub-label>div.tag-menu-w"
+          },
+          {
+            "text": "评价管理",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "评价管理",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "发票管理 新",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "发票管理 新",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "发票管理 新",
+            "tag": "div",
+            "href": "",
+            "cls": "tag-menu-w",
+            "selector": "li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label>div.tag-menu-w"
+          },
+          {
+            "text": "商品分析",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "商品分析",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "门店推广",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-wrapper.yyfe-new-menu-wrapper>div.yyfe-menu-inner>div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "门店推广",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-inner>div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label.yyfe-new-sub-label"
+          },
+          {
+            "text": "商品管理",
+            "tag": "div",
+            "href": "",
+            "cls": "roo-plus-menu-sub-title",
+            "selector": "div.yyfe-menu-inner>div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title"
+          },
+          {
+            "text": "商品管理",
+            "tag": "span",
+            "href": "",
+            "cls": "",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span"
+          },
+          {
+            "text": "商品管理",
+            "tag": "div",
+            "href": "",
+            "cls": "yyfe-new-sub-label",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span>div.yyfe-new-sub-label"
+          },
+          {
+            "text": "商品管理",
+            "tag": "div",
+            "href": "",
+            "cls": "tag-menu-w",
+            "selector": "li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span>div.yyfe-new-sub-label>div.tag-menu-w"
+          },
+          {
+            "text": "商品列表",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "商品列表",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "批量管理",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "批量管理",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "商品审核 新",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "商品审核 新",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "商品审核 新",
+            "tag": "div",
+            "href": "",
+            "cls": "tag-menu-w",
+            "selector": "li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label>div.tag-menu-w"
+          },
+          {
+            "text": "商品体检",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "商品体检",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "商品违规",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "商品违规",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "活动管理",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "活动管理",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "账号管理 账号设置",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-sub",
+            "selector": "div.yyfe-menu-wrapper.yyfe-new-menu-wrapper>div.yyfe-menu-inner>div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub"
+          },
+          {
+            "text": "账号管理",
+            "tag": "div",
+            "href": "",
+            "cls": "roo-plus-menu-sub-title",
+            "selector": "div.yyfe-menu-inner>div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title"
+          },
+          {
+            "text": "账号管理",
+            "tag": "span",
+            "href": "",
+            "cls": "",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span"
+          },
+          {
+            "text": "账号管理",
+            "tag": "div",
+            "href": "",
+            "cls": "yyfe-new-sub-label",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span>div.yyfe-new-sub-label"
+          },
+          {
+            "text": "财务管理",
+            "tag": "div",
+            "href": "",
+            "cls": "roo-plus-menu-sub-title",
+            "selector": "div.yyfe-menu-inner>div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title"
+          },
+          {
+            "text": "财务管理",
+            "tag": "span",
+            "href": "",
+            "cls": "",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span"
+          },
+          {
+            "text": "财务管理",
+            "tag": "div",
+            "href": "",
+            "cls": "yyfe-new-sub-label",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span>div.yyfe-new-sub-label"
+          },
+          {
+            "text": "财务管理",
+            "tag": "div",
+            "href": "",
+            "cls": "tag-menu-w",
+            "selector": "li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span>div.yyfe-new-sub-label>div.tag-menu-w"
+          },
+          {
+            "text": "账户管理",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "账户管理",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "门店管理",
+            "tag": "div",
+            "href": "",
+            "cls": "roo-plus-menu-sub-title",
+            "selector": "div.yyfe-menu-inner>div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title"
+          },
+          {
+            "text": "门店管理",
+            "tag": "span",
+            "href": "",
+            "cls": "",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span"
+          },
+          {
+            "text": "门店管理",
+            "tag": "div",
+            "href": "",
+            "cls": "yyfe-new-sub-label",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span>div.yyfe-new-sub-label"
+          },
+          {
+            "text": "门店管理",
+            "tag": "div",
+            "href": "",
+            "cls": "tag-menu-w",
+            "selector": "li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span>div.yyfe-new-sub-label>div.tag-menu-w"
+          },
+          {
+            "text": "门店信息",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "门店信息",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "门店装修",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "门店装修",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "物料管理-新 新",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "物料管理-新 新",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "物料管理-新 新",
+            "tag": "div",
+            "href": "",
+            "cls": "tag-menu-w",
+            "selector": "li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label>div.tag-menu-w"
+          },
+          {
+            "text": "退店管理 新",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "退店管理 新",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "退店管理 新",
+            "tag": "div",
+            "href": "",
+            "cls": "tag-menu-w",
+            "selector": "li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label>div.tag-menu-w"
+          },
+          {
+            "text": "代运营服务 服务市场 协议管理",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-sub",
+            "selector": "div.yyfe-menu-wrapper.yyfe-new-menu-wrapper>div.yyfe-menu-inner>div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub"
+          },
+          {
+            "text": "协议管理",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "协议管理",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "企业管理",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "企业管理",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "门店授权",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item"
+          },
+          {
+            "text": "门店授权",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>ul.roo-plus-menu-sub-items>li.roo-plus-menu-item.yyfe-new-menu-item>span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "处方服务管理 处方开通 新 服务数据 新",
+            "tag": "li",
+            "href": "",
+            "cls": "roo-plus-menu-sub",
+            "selector": "div.yyfe-menu-wrapper.yyfe-new-menu-wrapper>div.yyfe-menu-inner>div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub"
+          },
+          {
+            "text": "处方服务管理",
+            "tag": "div",
+            "href": "",
+            "cls": "roo-plus-menu-sub-title",
+            "selector": "div.yyfe-menu-inner>div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title"
+          },
+          {
+            "text": "处方服务管理",
+            "tag": "span",
+            "href": "",
+            "cls": "",
+            "selector": "div.yyfe-menu-box>ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span"
+          },
+          {
+            "text": "处方服务管理",
+            "tag": "div",
+            "href": "",
+            "cls": "yyfe-new-sub-label",
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light>li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span>div.yyfe-new-sub-label"
+          },
+          {
+            "text": "处方服务管理",
+            "tag": "div",
+            "href": "",
+            "cls": "tag-menu-w",
+            "selector": "li.roo-plus-menu-sub>div.roo-plus-menu-sub-title>span>div.yyfe-new-sub-label>div.tag-menu-w"
+          },
+          {
+            "text": "商品类目",
+            "tag": "div",
+            "href": "",
+            "cls": "food-recommend-head",
+            "selector": "div#sg-im-dialog>div.wm-im-dialog-modal.posa>div.dialog-modal-content.food-recommend-wrapper>div.food-recommend-head"
+          },
+          {
+            "text": "商品类目",
+            "tag": "div",
+            "href": "",
+            "cls": "clearfix",
+            "selector": "div#sg-im-dialog>div.wm-im-dialog-modal.posa>div.dialog-modal-content.food-recommend-wrapper>div.food-recommend-head>div.clearfix"
+          },
+          {
+            "text": "商品类目",
+            "tag": "div",
+            "href": "",
+            "cls": "food-dropdown-select clearfix pull-right",
+            "selector": "div.wm-im-dialog-modal.posa>div.dialog-modal-content.food-recommend-wrapper>div.food-recommend-head>div.clearfix>div.food-dropdown-select.clearfix"
+          },
+          {
+            "text": "商品类目",
+            "tag": "div",
+            "href": "",
+            "cls": "dropdown-select text dpib mr10 mt10",
+            "selector": "div.dialog-modal-content.food-recommend-wrapper>div.food-recommend-head>div.clearfix>div.food-dropdown-select.clearfix>div.dropdown-select.text"
+          },
+          {
+            "text": "商品类目",
+            "tag": "span",
+            "href": "",
+            "cls": "names dpib no-wrap cursor",
+            "selector": "div.food-recommend-head>div.clearfix>div.food-dropdown-select.clearfix>div.dropdown-select.text>span.names.dpib"
+          },
+          {
+            "text": "该分类下暂无商品 可尝试切换其他分类",
+            "tag": "div",
+            "href": "",
+            "cls": "food-recommend-body",
+            "selector": "div#sg-im-dialog>div.wm-im-dialog-modal.posa>div.dialog-modal-content.food-recommend-wrapper>div.food-recommend-body"
+          },
+          {
+            "text": "该分类下暂无商品 可尝试切换其他分类",
+            "tag": "div",
+            "href": "",
+            "cls": "no-session posa text-center",
+            "selector": "div#sg-im-dialog>div.wm-im-dialog-modal.posa>div.dialog-modal-content.food-recommend-wrapper>div.food-recommend-body>div.no-session.posa"
+          }
+        ],
+        "iframes": [
+          {
+            "src": "",
+            "id": "hashframe",
+            "name": "hashframe",
+            "cls": "",
+            "selector": "iframe#hashframe"
+          },
+          {
+            "src": "",
+            "id": "",
+            "name": "",
+            "cls": "",
+            "selector": "div.boo-modal-wrap.boo-modal-hidden>div.boo-modal>div.boo-modal-content>div.boo-modal-body>iframe"
+          }
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "name": "hashframe",
+      "url": "https://yiyao.meituan.com/page/home?wmPoiId=32105909&region_id=0&region_version=0",
+      "data": {
+        "url": "https://yiyao.meituan.com/page/home?wmPoiId=32105909&region_id=0&region_version=0",
+        "title": "美团买药 | 首页",
+        "body": "订单待办 今日预约单 0 异常配送 0 到期预约单 0 用户催单 0 售后待办 用户申请退款 0 货损赔付 0 营销待办 未补贴商品 4 即将到期活动 0 待调价商品 0 合规待办 资质异常 0 待查看违规单 2 待处理违规单 0 店铺待办 未回复差评 0 待优化商品 191 经营数据 统计时间 2026-07-20 21:46:48 刷新 经营首页 市场洞察 流量分析 商品分析 服务分析 营销分析 今日成交金额 0 .0 元 较昨日同时段100.0% 小时趋势 昨日美团补贴金额 0 .0 元 较前一日- 补贴详情 昨日曝光人数 236 人 较前一日11.94% 点金推广 昨日搜索平均排名 18 名 较前一日3名 搜索词分析 营销活动 折扣 【直营】-保健品-医疗器械-补充upc 美团补贴 促转化 活动时间：2026-07-01 至 2026-07-31 活动介绍 2026-07-31（11日后）截止报名 立即报名 折扣 【直营】-保健品-医疗器械 美团补贴 促转化 活动时间：2026-07-01 至 2026-07-31 活动介绍 2026-07-31（11日后）截止报名 立即报名 ",
+        "interesting": [
+          {
+            "text": "未补贴商品 4",
+            "tag": "div",
+            "href": "",
+            "cls": "item",
+            "selector": "div.zero-node-item.zero-node>div.todo-card>div.todo-card-content>div.group>div.item"
+          },
+          {
+            "text": "未补贴商品",
+            "tag": "div",
+            "href": "",
+            "cls": "label label-column-max-than-3",
+            "selector": "div.todo-card>div.todo-card-content>div.group>div.item>div.label.label-column-max-than-3"
+          },
+          {
+            "text": "待调价商品 0",
+            "tag": "div",
+            "href": "",
+            "cls": "item",
+            "selector": "div.zero-node-item.zero-node>div.todo-card>div.todo-card-content>div.group>div.item"
+          },
+          {
+            "text": "待调价商品",
+            "tag": "div",
+            "href": "",
+            "cls": "label label-column-max-than-3",
+            "selector": "div.todo-card>div.todo-card-content>div.group>div.item>div.label.label-column-max-than-3"
+          },
+          {
+            "text": "待优化商品 191",
+            "tag": "div",
+            "href": "",
+            "cls": "item",
+            "selector": "div.zero-node-item.zero-node>div.todo-card>div.todo-card-content>div.group>div.item"
+          },
+          {
+            "text": "待优化商品",
+            "tag": "div",
+            "href": "",
+            "cls": "label label-column-max-than-3",
+            "selector": "div.todo-card>div.todo-card-content>div.group>div.item>div.label.label-column-max-than-3"
+          },
+          {
+            "text": "商品分析",
+            "tag": "div",
+            "href": "",
+            "cls": "jump-box has-url-jump-box link-jump-box",
+            "selector": "div._title-box_mdfya_6>div.url-list>div.zero-node-item.zero-node>div.url-list>div.jump-box.has-url-jump-box"
+          },
+          {
+            "text": "商品分析",
+            "tag": "div",
+            "href": "",
+            "cls": "jump-to",
+            "selector": "div.url-list>div.zero-node-item.zero-node>div.url-list>div.jump-box.has-url-jump-box>div.jump-to"
+          },
+          {
+            "text": "商品分析",
+            "tag": "div",
+            "href": "",
+            "cls": "url",
+            "selector": "div.zero-node-item.zero-node>div.url-list>div.jump-box.has-url-jump-box>div.jump-to>div.url"
+          },
+          {
+            "text": "商品券 【直营】-7月维矿品类券",
+            "tag": "div",
+            "href": "",
+            "cls": "_name-main-wrap_9p6qn_22",
+            "selector": "div#activity-manage-list-wrap>div.card-list-wrap>div.item-crrd-wrap>div._sign-activity-card-wrap_9p6qn_1>div._name-main-wrap_9p6qn_22"
+          },
+          {
+            "text": "商品券",
+            "tag": "div",
+            "href": "",
+            "cls": "_type-tag-wrap_9p6qn_25",
+            "selector": "div.card-list-wrap>div.item-crrd-wrap>div._sign-activity-card-wrap_9p6qn_1>div._name-main-wrap_9p6qn_22>div._type-tag-wrap_9p6qn_25"
+          },
+          {
+            "text": "商品券",
+            "tag": "span",
+            "href": "",
+            "cls": "yyfe-activity-tag-wrap",
+            "selector": "div.item-crrd-wrap>div._sign-activity-card-wrap_9p6qn_1>div._name-main-wrap_9p6qn_22>div._type-tag-wrap_9p6qn_25>span.yyfe-activity-tag-wrap"
+          },
+          {
+            "text": "门店ID：32105909",
+            "tag": "div",
+            "href": "",
+            "cls": "poi",
+            "selector": "div#guide_ea534a40>div.top>div.poi"
+          },
+          {
+            "text": "规则解读 什么是“混淆商品”",
+            "tag": "div",
+            "href": "",
+            "cls": "rule-item",
+            "selector": "div.zero-node-item.zero-node>div._yyfe-http-container_mdfya_1.rule-card>div>div.rule-todo>div.rule-item"
+          },
+          {
+            "text": "什么是“混淆商品”",
+            "tag": "div",
+            "href": "",
+            "cls": "title-content",
+            "selector": "div._yyfe-http-container_mdfya_1.rule-card>div>div.rule-todo>div.rule-item>div.title-content"
+          },
+          {
+            "text": "商品列表 商品管理 创建活动 活动管理",
+            "tag": "div",
+            "href": "",
+            "cls": "row row",
+            "selector": "div#guide_fc3b55e0>div.row.row"
+          },
+          {
+            "text": "商品列表",
+            "tag": "div",
+            "href": "",
+            "cls": "col-md-3 offset-md-0 card-col",
+            "selector": "div#guide_fc3b55e0>div.row.row>div.col-md-3.offset-md-0"
+          },
+          {
+            "text": "商品列表",
+            "tag": "div",
+            "href": "",
+            "cls": "",
+            "selector": "div#guide_fc3b55e0>div.row.row>div.col-md-3.offset-md-0>div"
+          },
+          {
+            "text": "商品列表",
+            "tag": "div",
+            "href": "",
+            "cls": "jump-box has-url-jump-box undefined",
+            "selector": "div#guide_fc3b55e0>div.row.row>div.col-md-3.offset-md-0>div>div.jump-box.has-url-jump-box"
+          },
+          {
+            "text": "商品列表",
+            "tag": "div",
+            "href": "",
+            "cls": "jump-to",
+            "selector": "div.row.row>div.col-md-3.offset-md-0>div>div.jump-box.has-url-jump-box>div.jump-to"
+          },
+          {
+            "text": "商品列表",
+            "tag": "div",
+            "href": "",
+            "cls": "common-used-data",
+            "selector": "div.col-md-3.offset-md-0>div>div.jump-box.has-url-jump-box>div.jump-to>div.common-used-data"
+          },
+          {
+            "text": "商品列表",
+            "tag": "span",
+            "href": "",
+            "cls": "",
+            "selector": "div>div.jump-box.has-url-jump-box>div.jump-to>div.common-used-data>span"
+          },
+          {
+            "text": "商品管理",
+            "tag": "div",
+            "href": "",
+            "cls": "col-md-3 offset-md-0 card-col",
+            "selector": "div#guide_fc3b55e0>div.row.row>div.col-md-3.offset-md-0"
+          },
+          {
+            "text": "商品管理",
+            "tag": "div",
+            "href": "",
+            "cls": "",
+            "selector": "div#guide_fc3b55e0>div.row.row>div.col-md-3.offset-md-0>div"
+          },
+          {
+            "text": "商品管理",
+            "tag": "div",
+            "href": "",
+            "cls": "jump-box has-url-jump-box undefined",
+            "selector": "div#guide_fc3b55e0>div.row.row>div.col-md-3.offset-md-0>div>div.jump-box.has-url-jump-box"
+          },
+          {
+            "text": "商品管理",
+            "tag": "div",
+            "href": "",
+            "cls": "jump-to",
+            "selector": "div.row.row>div.col-md-3.offset-md-0>div>div.jump-box.has-url-jump-box>div.jump-to"
+          },
+          {
+            "text": "商品管理",
+            "tag": "div",
+            "href": "",
+            "cls": "common-used-data",
+            "selector": "div.col-md-3.offset-md-0>div>div.jump-box.has-url-jump-box>div.jump-to>div.common-used-data"
+          },
+          {
+            "text": "商品管理",
+            "tag": "span",
+            "href": "",
+            "cls": "",
+            "selector": "div>div.jump-box.has-url-jump-box>div.jump-to>div.common-used-data>span"
+          },
+          {
+            "text": "活动管理",
+            "tag": "div",
+            "href": "",
+            "cls": "col-md-3 offset-md-0 card-col",
+            "selector": "div#guide_fc3b55e0>div.row.row>div.col-md-3.offset-md-0"
+          },
+          {
+            "text": "活动管理",
+            "tag": "div",
+            "href": "",
+            "cls": "",
+            "selector": "div#guide_fc3b55e0>div.row.row>div.col-md-3.offset-md-0>div"
+          },
+          {
+            "text": "活动管理",
+            "tag": "div",
+            "href": "",
+            "cls": "jump-box has-url-jump-box undefined",
+            "selector": "div#guide_fc3b55e0>div.row.row>div.col-md-3.offset-md-0>div>div.jump-box.has-url-jump-box"
+          },
+          {
+            "text": "活动管理",
+            "tag": "div",
+            "href": "",
+            "cls": "jump-to",
+            "selector": "div.row.row>div.col-md-3.offset-md-0>div>div.jump-box.has-url-jump-box>div.jump-to"
+          },
+          {
+            "text": "活动管理",
+            "tag": "div",
+            "href": "",
+            "cls": "common-used-data",
+            "selector": "div.col-md-3.offset-md-0>div>div.jump-box.has-url-jump-box>div.jump-to>div.common-used-data"
+          },
+          {
+            "text": "活动管理",
+            "tag": "span",
+            "href": "",
+            "cls": "",
+            "selector": "div>div.jump-box.has-url-jump-box>div.jump-to>div.common-used-data>span"
+          }
+        ],
+        "iframes": []
+      }
+    },
+    {
+      "i": 2,
+      "name": "",
+      "url": "about:blank",
+      "data": {
+        "url": "about:blank",
+        "title": "",
+        "body": "",
+        "interesting": [],
+        "iframes": []
+      }
+    },
+    {
+      "i": 3,
+      "name": "",
+      "url": "about:blank",
+      "data": {
+        "url": "about:blank",
+        "title": "",
+        "body": "",
+        "interesting": [],
+        "iframes": []
+      }
+    },
+    {
+      "i": 4,
+      "name": "",
+      "url": "about:blank",
+      "data": {
+        "url": "about:blank",
+        "title": "",
+        "body": "",
+        "interesting": [],
+        "iframes": []
+      }
+    },
+    {
+      "i": 5,
+      "name": "find-goods-iframe",
+      "url": "about:blank",
+      "data": {
+        "url": "about:blank",
+        "title": "",
+        "body": "",
+        "interesting": [],
+        "iframes": []
+      }
+    },
+    {
+      "i": 6,
+      "name": "",
+      "url": "about:blank",
+      "data": {
+        "url": "about:blank",
+        "title": "",
+        "body": "",
+        "interesting": [],
+        "iframes": []
+      }
+    }
+  ]
+}

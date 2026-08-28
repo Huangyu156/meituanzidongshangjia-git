@@ -1,0 +1,2808 @@
+{
+  "page": {
+    "title": "美团买药.商家中心",
+    "url": "https://yiyao.meituan.com/main/frame#/page/product/list/single"
+  },
+  "frames": [
+    {
+      "i": 0,
+      "name": "",
+      "url": "https://yiyao.meituan.com/main/frame#/page/product/list/single",
+      "data": {
+        "url": "https://yiyao.meituan.com/main/frame#/page/product/list/single",
+        "title": "美团买药.商家中心",
+        "body": "AI小医管家 健享美年健康生活馆（阜阳店） 营业中 mt567745qp 99+ 首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看经营 经营指导 经营首页 需求洞察 商品分析 营销分析 新 流量分析 顾客分析 服务分析 服务分 报表下载 上品激励 增客流 门店推广 优货盘 商品管理 商品列表 批量管理 商品审核 新 商品体检 商品违规 医保业务 新 促转化 营销活动 销量机会 新 美团追补 新 活动提报 店铺活动 我的活动 活动管理 精准营销 营销分析 新 提效能 账号管理 账号设置 财务管理 账单对账 财务统计 订单查询 发票申请 下载专区 账户管理 涉税信息 新 配送服务 配送信息 跑腿配送 骑手黑名单 规则中心 规则学习 违规记录 新 平台规则 即时零售商学院 沉资产 门店管理 门店信息 门店装修 物料管理-新 新 退店管理 新 代运营服务 服务市场 协议管理 技术合作中心 企业管理 我的应用 门店授权 申请记录 应用市场 服务市场 全部服务 我的服务 优惠券 处方服务管理 处方开通 新 服务数据 新 设置 消息中心 系统设置 向左收起 AI小医管家 商家服务中心 反馈 扫码",
+        "iframes": [
+          {
+            "src": "https://yiyao.meituan.com/main/frame",
+            "id": "hashframe",
+            "name": "hashframe",
+            "cls": "",
+            "selector": "iframe#hashframe"
+          },
+          {
+            "src": "https://yiyao.meituan.com/main/frame",
+            "id": "",
+            "name": "",
+            "cls": "",
+            "selector": "div:nth-of-type(7) > div.boo-modal-wrap.boo-modal-hidden.big-img-modal:nth-of-type(2) > div.boo-modal > div.boo-modal-content > div.boo-modal-body > iframe"
+          }
+        ],
+        "tabs": [
+          {
+            "text": "AI小医管家 健享美年健康生活馆（阜阳店） 营业中 mt567745qp 99+ 首页 常用 管理 商品列表 订单管理 ",
+            "tag": "div",
+            "cls": "root",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root"
+          },
+          {
+            "text": "AI小医管家 健享美年健康生活馆（阜阳店） 营业中 mt567745qp 99+ 首页 常用 管理 商品列表 订单管理 ",
+            "tag": "div",
+            "cls": "root-container",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.root-container:nth-of-type(2)"
+          },
+          {
+            "text": "首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看",
+            "tag": "div",
+            "cls": "root-wrapper",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.root-container:nth-of-type(2) > div.root-wrapper:nth-of-type(2)"
+          },
+          {
+            "text": "首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看",
+            "tag": "div",
+            "cls": "yyfe-menu-wrapper yyfe-new-menu-wrapper",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.root-container:nth-of-type(2) > div.root-wrapper:nth-of-type(2) > div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1)"
+          },
+          {
+            "text": "首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看",
+            "tag": "div",
+            "cls": "yyfe-menu-inner",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.root-container:nth-of-type(2) > div.root-wrapper:nth-of-type(2) > div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner"
+          },
+          {
+            "text": "首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看",
+            "tag": "div",
+            "cls": "yyfe-menu-box",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.root-container:nth-of-type(2) > div.root-wrapper:nth-of-type(2) > div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1)"
+          },
+          {
+            "text": "首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看",
+            "tag": "ul",
+            "cls": "roo-plus-menu roo-plus-menu-light yyfe-menu",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.root-container:nth-of-type(2) > div.root-wrapper:nth-of-type(2) > div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu"
+          },
+          {
+            "text": "订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新",
+            "tag": "li",
+            "cls": "roo-plus-menu-sub",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.root-wrapper:nth-of-type(2) > div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(3)"
+          },
+          {
+            "text": "今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新",
+            "tag": "ul",
+            "cls": "roo-plus-menu-sub-items",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(3) > ul.roo-plus-menu-sub-items"
+          },
+          {
+            "text": "全部订单 新",
+            "tag": "li",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(3) > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item:nth-of-type(3)"
+          },
+          {
+            "text": "全部订单 新",
+            "tag": "span",
+            "cls": "yyfe-new-menu-item-label ",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(3) > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item:nth-of-type(3) > span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "全部订单 新",
+            "tag": "div",
+            "cls": "tag-menu-w",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(3) > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item:nth-of-type(3) > span.yyfe-new-menu-item-label > div.tag-menu-w"
+          },
+          {
+            "text": "服务市场 全部服务 我的服务 优惠券",
+            "tag": "li",
+            "cls": "roo-plus-menu-sub",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.root-wrapper:nth-of-type(2) > div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(16)"
+          },
+          {
+            "text": "全部服务 我的服务 优惠券",
+            "tag": "ul",
+            "cls": "roo-plus-menu-sub-items",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(16) > ul.roo-plus-menu-sub-items"
+          },
+          {
+            "text": "全部服务",
+            "tag": "li",
+            "cls": "roo-plus-menu-item yyfe-new-menu-item",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(16) > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item:nth-of-type(1)"
+          },
+          {
+            "text": "全部服务",
+            "tag": "span",
+            "cls": "yyfe-new-menu-item-label ",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(16) > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item:nth-of-type(1) > span.yyfe-new-menu-item-label"
+          },
+          {
+            "text": "暂无评分 近7日消息服务分 回复率评分 -- 平均回复率 -- 高于同行 -- 回复时效评分 -- 平均回复时效 -- ",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#sg-im"
+          },
+          {
+            "text": "暂无评分 近7日消息服务分 回复率评分 -- 平均回复率 -- 高于同行 -- 回复时效评分 -- 平均回复时效 -- ",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#garfish_app_for_yiyao-im_7p28sd9b"
+          },
+          {
+            "text": "暂无评分 近7日消息服务分 回复率评分 -- 平均回复率 -- 高于同行 -- 回复时效评分 -- 平均回复时效 -- ",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#garfish_app_for_yiyao-im_7p28sd9b > div"
+          },
+          {
+            "text": "暂无评分 近7日消息服务分 回复率评分 -- 平均回复率 -- 高于同行 -- 回复时效评分 -- 平均回复时效 -- ",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#garfish_app_for_yiyao-im_7p28sd9b > div > div:nth-of-type(2)"
+          },
+          {
+            "text": "清理历史会话 全部 未读 智能机器人回复 只看顾客发起 暂无顾客消息 去开启智能机器人回复 顾客订单 转接 结束会话 ×",
+            "tag": "div",
+            "cls": "wm-im-dialog posa bg-white shadow",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#sg-im-dialog"
+          },
+          {
+            "text": "清理历史会话 全部 未读 智能机器人回复 只看顾客发起 暂无顾客消息 去开启智能机器人回复",
+            "tag": "div",
+            "cls": "wm-im-dialog-left posa",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-left.posa:nth-of-type(1)"
+          },
+          {
+            "text": "全部 未读 智能机器人回复 只看顾客发起 暂无顾客消息 去开启智能机器人回复",
+            "tag": "div",
+            "cls": "wm-im-list-wrapper posr im-list-box",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-left.posa:nth-of-type(1) > div.wm-im-list-wrapper.posr.im-list-box:nth-of-type(2)"
+          },
+          {
+            "text": "全部 未读 智能机器人回复 只看顾客发起 暂无顾客消息 去开启智能机器人回复",
+            "tag": "div",
+            "cls": "wm-im-list",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#sgImList"
+          },
+          {
+            "text": "全部 未读 智能机器人回复",
+            "tag": "ul",
+            "cls": "session-tab-nav-wrap",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#sgImList > ul.session-tab-nav-wrap"
+          },
+          {
+            "text": "全部",
+            "tag": "li",
+            "cls": "session-tab-nav-item session-tab-nav-item-active",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#sgImList > ul.session-tab-nav-wrap > li.session-tab-nav-item.session-tab-nav-item-active:nth-of-type(1)"
+          },
+          {
+            "text": "全部",
+            "tag": "span",
+            "cls": "item-label",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#sgImList > ul.session-tab-nav-wrap > li.session-tab-nav-item.session-tab-nav-item-active:nth-of-type(1) > span.item-label"
+          }
+        ],
+        "down": [],
+        "tables": [
+          {
+            "tag": "button",
+            "cls": "btn btn-primary btn-sm btn-stable pull-right",
+            "id": "",
+            "rows": 0,
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-right.posr:nth-of-type(2) > div.wm-im-chat-enter.posa:nth-of-type(3) > div.send-message.clearfix:nth-of-type(4) > button.btn.btn-primary.btn-sm",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "div",
+            "cls": "transfer-table",
+            "id": "",
+            "rows": 2,
+            "selector": "div.transfer-account:nth-of-type(5) > div.boo-modal-wrap.boo-modal-hidden:nth-of-type(2) > div.boo-modal > div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div.transfer-table",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"boo-table-column-left\"><div class=\"boo-table-cell\"><span class=\"\">客服账号</span> <!----> <!----></div></th><th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">正在接待用户数</span> <!----> <!----></div></th><th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">操作</span> <!----> <!----></div></th> <!----></tr>",
+            "cells": [
+              {
+                "i": 0,
+                "text": "客服账号",
+                "cls": "boo-table-column-left",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1)",
+                "html": "<th class=\"boo-table-column-left\"><div class=\"boo-table-cell\"><span class=\"\">客服账号</span> <!----> <!----></div></th>"
+              },
+              {
+                "i": 1,
+                "text": "正在接待用户数",
+                "cls": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2)",
+                "html": "<th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">正在接待用户数</span> <!----> <!----></div></th>"
+              },
+              {
+                "i": 2,
+                "text": "操作",
+                "cls": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3)",
+                "html": "<th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">操作</span> <!----> <!----></div></th>"
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "cls": "acct-table boo-table-wrapper",
+            "id": "",
+            "rows": 2,
+            "selector": "div.boo-modal-wrap.boo-modal-hidden:nth-of-type(2) > div.boo-modal > div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"boo-table-column-left\"><div class=\"boo-table-cell\"><span class=\"\">客服账号</span> <!----> <!----></div></th><th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">正在接待用户数</span> <!----> <!----></div></th><th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">操作</span> <!----> <!----></div></th> <!----></tr>",
+            "cells": [
+              {
+                "i": 0,
+                "text": "客服账号",
+                "cls": "boo-table-column-left",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1)",
+                "html": "<th class=\"boo-table-column-left\"><div class=\"boo-table-cell\"><span class=\"\">客服账号</span> <!----> <!----></div></th>"
+              },
+              {
+                "i": 1,
+                "text": "正在接待用户数",
+                "cls": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2)",
+                "html": "<th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">正在接待用户数</span> <!----> <!----></div></th>"
+              },
+              {
+                "i": 2,
+                "text": "操作",
+                "cls": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3)",
+                "html": "<th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">操作</span> <!----> <!----></div></th>"
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "cls": "boo-table boo-table-default boo-table-stripe",
+            "id": "",
+            "rows": 2,
+            "selector": "div.boo-modal > div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"boo-table-column-left\"><div class=\"boo-table-cell\"><span class=\"\">客服账号</span> <!----> <!----></div></th><th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">正在接待用户数</span> <!----> <!----></div></th><th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">操作</span> <!----> <!----></div></th> <!----></tr>",
+            "cells": [
+              {
+                "i": 0,
+                "text": "客服账号",
+                "cls": "boo-table-column-left",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1)",
+                "html": "<th class=\"boo-table-column-left\"><div class=\"boo-table-cell\"><span class=\"\">客服账号</span> <!----> <!----></div></th>"
+              },
+              {
+                "i": 1,
+                "text": "正在接待用户数",
+                "cls": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2)",
+                "html": "<th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">正在接待用户数</span> <!----> <!----></div></th>"
+              },
+              {
+                "i": 2,
+                "text": "操作",
+                "cls": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3)",
+                "html": "<th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">操作</span> <!----> <!----></div></th>"
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "cls": "boo-table-header",
+            "id": "",
+            "rows": 1,
+            "selector": "div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"boo-table-column-left\"><div class=\"boo-table-cell\"><span class=\"\">客服账号</span> <!----> <!----></div></th><th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">正在接待用户数</span> <!----> <!----></div></th><th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">操作</span> <!----> <!----></div></th> <!----></tr>",
+            "cells": [
+              {
+                "i": 0,
+                "text": "客服账号",
+                "cls": "boo-table-column-left",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1)",
+                "html": "<th class=\"boo-table-column-left\"><div class=\"boo-table-cell\"><span class=\"\">客服账号</span> <!----> <!----></div></th>"
+              },
+              {
+                "i": 1,
+                "text": "正在接待用户数",
+                "cls": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2)",
+                "html": "<th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">正在接待用户数</span> <!----> <!----></div></th>"
+              },
+              {
+                "i": 2,
+                "text": "操作",
+                "cls": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3)",
+                "html": "<th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">操作</span> <!----> <!----></div></th>"
+              }
+            ]
+          },
+          {
+            "tag": "table",
+            "cls": "",
+            "id": "",
+            "rows": 1,
+            "selector": "div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"boo-table-column-left\"><div class=\"boo-table-cell\"><span class=\"\">客服账号</span> <!----> <!----></div></th><th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">正在接待用户数</span> <!----> <!----></div></th><th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">操作</span> <!----> <!----></div></th> <!----></tr>",
+            "cells": [
+              {
+                "i": 0,
+                "text": "客服账号",
+                "cls": "boo-table-column-left",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1)",
+                "html": "<th class=\"boo-table-column-left\"><div class=\"boo-table-cell\"><span class=\"\">客服账号</span> <!----> <!----></div></th>"
+              },
+              {
+                "i": 1,
+                "text": "正在接待用户数",
+                "cls": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2)",
+                "html": "<th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">正在接待用户数</span> <!----> <!----></div></th>"
+              },
+              {
+                "i": 2,
+                "text": "操作",
+                "cls": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3)",
+                "html": "<th class=\"boo-table-column-center\"><div class=\"boo-table-cell\"><span class=\"\">操作</span> <!----> <!----></div></th>"
+              }
+            ]
+          },
+          {
+            "tag": "th",
+            "cls": "boo-table-column-left",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "div",
+            "cls": "boo-table-cell",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1) > div.boo-table-cell",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "th",
+            "cls": "boo-table-column-center",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "div",
+            "cls": "boo-table-cell",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2) > div.boo-table-cell",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "th",
+            "cls": "boo-table-column-center",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "div",
+            "cls": "boo-table-cell",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3) > div.boo-table-cell",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "div",
+            "cls": "boo-table-body",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-body:nth-of-type(2)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "table",
+            "cls": "",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-body:nth-of-type(2) > table",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "tbody",
+            "cls": "boo-table-tbody",
+            "id": "",
+            "rows": 0,
+            "selector": "div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-body:nth-of-type(2) > table > tbody.boo-table-tbody",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          }
+        ],
+        "buttons": [
+          {
+            "text": "群公告编辑",
+            "tag": "div",
+            "cls": "group-notice-head",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div.boo-scroll-wrapper:nth-of-type(1) > div.boo-scroll-container > div.boo-scroll-content:nth-of-type(2) > div.group-setting:nth-of-type(1) > div.group-notice > div.group-notice-head:nth-of-type(1)"
+          },
+          {
+            "text": "编辑",
+            "tag": "span",
+            "cls": "group-btn",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div.boo-scroll-container > div.boo-scroll-content:nth-of-type(2) > div.group-setting:nth-of-type(1) > div.group-notice > div.group-notice-head:nth-of-type(1) > span.group-btn"
+          }
+        ],
+        "inputs": [
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "订单序号/订单号/手机号后4位/地址",
+            "aria": "",
+            "cls": "roo-input roo-input-plaintext",
+            "selector": "div.root-header-container:nth-of-type(1) > div.right.operation-area:nth-of-type(2) > div.order-search-contaier:nth-of-type(1) > div > div.roo-input-group.has-icon > input.roo-input.roo-input-plaintext"
+          },
+          {
+            "type": "hidden",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "div:nth-of-type(2) > div.draggable-im.shadow:nth-of-type(1) > div.c-rate-card.shadow.posr:nth-of-type(2) > div.rate-overview.tac.mb10:nth-of-type(2) > div.boo-rate.boo-rate-disabled > input"
+          },
+          {
+            "type": "file",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "posa cursor",
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-right.posr:nth-of-type(2) > div.wm-im-chat-enter.posa:nth-of-type(3) > div.shortcut-ope.color-666.font-18:nth-of-type(1) > div.pull-left.shortcut-img.posr:nth-of-type(1) > input.posa.cursor"
+          },
+          {
+            "type": "textarea",
+            "name": "",
+            "placeholder": "说点什么....",
+            "aria": "",
+            "cls": "form-control",
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-right.posr:nth-of-type(2) > div.wm-im-chat-enter.posa:nth-of-type(3) > div.textarea:nth-of-type(3) > textarea.form-control"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "商品名称/品牌/条码/货号",
+            "aria": "",
+            "cls": "form-control",
+            "selector": "div.wm-im-dialog-modal.posa:nth-of-type(5) > div.dialog-modal-content.food-recommend-wrapper > div.food-recommend-head:nth-of-type(1) > div.clearfix > div.input-group.pull-right:nth-of-type(2) > input.form-control"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "最大输入100",
+            "aria": "",
+            "cls": "boo-input boo-input-default",
+            "selector": "form.boo-form.boo-form-label-right > div.boo-form-item:nth-of-type(1) > div.boo-form-item-content > div.prefix-cny.boo-input-wrapper.boo-input-wrapper-default > div.boo-input-inner-wrapper > input.boo-input.boo-input-default"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "最大输入100",
+            "aria": "",
+            "cls": "boo-input boo-input-default",
+            "selector": "form.boo-form.boo-form-label-right > div.boo-form-item:nth-of-type(2) > div.boo-form-item-content > div.prefix-cny.boo-input-wrapper.boo-input-wrapper-default > div.boo-input-inner-wrapper > input.boo-input.boo-input-default"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "最大输入31",
+            "aria": "",
+            "cls": "boo-input-number-input",
+            "selector": "form.boo-form.boo-form-label-right > div.boo-form-item:nth-of-type(3) > div.boo-form-item-content > div.boo-input-number.boo-input-number-default > div.boo-input-number-input-wrap:nth-of-type(2) > input.boo-input-number-input"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "最大输入500",
+            "aria": "",
+            "cls": "boo-input-number-input",
+            "selector": "form.boo-form.boo-form-label-right > div.boo-form-item:nth-of-type(4) > div.boo-form-item-content > div.boo-input-number.boo-input-number-default > div.boo-input-number-input-wrap:nth-of-type(2) > input.boo-input-number-input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "boo-checkbox-input",
+            "selector": "div.c-im-poi-coupon-form > form.boo-form.boo-form-label-right > div:nth-of-type(5) > label.boo-checkbox-wrapper.boo-checkbox-default > span.boo-checkbox:nth-of-type(1) > input.boo-checkbox-input"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入转接原因(非必填)",
+            "aria": "",
+            "cls": "boo-input boo-input-default",
+            "selector": "div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div > div.boo-input-wrapper.boo-input-wrapper-default.boo-input-type > div.boo-input-inner-wrapper > input.boo-input.boo-input-default"
+          },
+          {
+            "type": "file",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "div._chatContainer_xabet_1 > div._senderPane_xabet_96:nth-of-type(3) > div._sender_xabet_19 > div._senderOpt_xabet_27:nth-of-type(1) > div._container_1c6p4_1:nth-of-type(1) > input"
+          },
+          {
+            "type": "textarea",
+            "name": "",
+            "placeholder": "请输入消息",
+            "aria": "",
+            "cls": "_senderTextarea_xabet_68",
+            "selector": "div#workbench-sender-body > textarea._senderTextarea_xabet_68"
+          }
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "name": "hashframe",
+      "url": "https://yiyao.meituan.com/page/product/list/single?wmPoiId=32105909&region_id=1000341200&region_version=1773036601",
+      "data": {
+        "url": "https://yiyao.meituan.com/page/product/list/single?wmPoiId=32105909&region_id=1000341200&region_version=1773036601",
+        "title": "新版商品管理",
+        "body": "优货盘 优化商品结构与价格带，增长利润双丰收！ 商品新建 发现商机，上架新品 新建单个商品 批量建品 新建组包 商品成长 合规审核，优化质量 达标率 41.30% 商品审核 标品审核 商品违规 商品体检 商品维护 批量工具，让繁琐变简单 批量操作 新 任务进度 商品系列 其他操作 新 重置 查询 展开 全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录 新建分类 管理排序 智能排序开启 全部商品 654 招商/公告 0 进店福利 6 家居家清 104 养生食补 37 营养补充 9 养生茶饮 16 名贵滋补 11 日用百货 26 医用美护 71 器官卫士 7 骨骼健康 2 居家防护 214 功效食饮 16 普通膳食 0 个护清洁 56 矿维物质 17 养颜塑性 12 保健食品 0 改善睡眠 9 母婴用品 31 脂肪酸和鱼油 2 性福生活 8 全选本页 上架 下架 修改分类 更多 导出查询结果 商品信息 价格 库存/预占 信息质量分 30天销量 操作时间 操作 部分售罄 格美研盐水 格美研抑菌液 盐水（多规格可选） UPC：6921168598052 SKUID：50176539126 店内码/货号：7706101734 批准文号：详见包装 原价： ￥7.8-13.8 最低活动价： 6.8 活动中 5/0 - 0 创建时间： 2026-07-15 14:41:05 编辑 下架 删除 已售罄 【超级快充线】中性 加粗适用于120W快充线数据线安卓华为荣耀Type-C接口充电线/条 UPC：880882117535 SKUID：50057917025 店内码/货号：7706140247 批准文号：详见包装 原价： ￥9.8 最低活动价： - 0/0 - 0 创建时间： 2026-07-10 17:51:56 编辑 下架 删除 已售罄 [纯耕]黑枸杞原浆30ml/袋熬夜党活力浓缩精华，百分百纯正 UPC：925406484684 SKUID：50059373537 店内码/货号：7706140246 批准文号：详见包装 原价： ￥5.9 最低活动价： - 0/0 不及格 搜索流量正在降权... 修改问题项 > 0 创建时间： 2026-07-10 17:38:08 编辑 下架 删除 已售罄 [纯耕]枸杞原浆30ml/袋女神浓",
+        "iframes": [],
+        "tabs": [
+          {
+            "text": "优货盘 优化商品结构与价格带，增长利润双丰收！ 商品新建 发现商机，上架新品 新建单个商品 批量建品 新建组包 商品成长",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root"
+          },
+          {
+            "text": "优货盘 优化商品结构与价格带，增长利润双丰收！ 商品新建 发现商机，上架新品 新建单个商品 批量建品 新建组包 商品成长",
+            "tag": "div",
+            "cls": "App",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.App"
+          },
+          {
+            "text": "优货盘 优化商品结构与价格带，增长利润双丰收！ 商品新建 发现商机，上架新品 新建单个商品 批量建品 新建组包 商品成长",
+            "tag": "div",
+            "cls": "_wrapper_c0j0x_5",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.App > div._wrapper_c0j0x_5"
+          },
+          {
+            "text": "优货盘 优化商品结构与价格带，增长利润双丰收！ 商品新建 发现商机，上架新品 新建单个商品 批量建品 新建组包 商品成长",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.App > div._wrapper_c0j0x_5 > div"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录 新建分类 管理排",
+            "tag": "div",
+            "cls": "\n      yiyao-fe-card-container-wrap\n      \n      yiyao-card-brand-all\n      \n      ",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.App > div._wrapper_c0j0x_5 > div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4)"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录 新建分类 管理排",
+            "tag": "div",
+            "cls": "content-wrap content-wrap-left",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.App > div._wrapper_c0j0x_5 > div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.App > div._wrapper_c0j0x_5 > div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div:nth-of-type(1)"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div._wrapper_c0j0x_5 > div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div:nth-of-type(1) > div"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "_tab-container_1i3n9_5",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div:nth-of-type(1) > div > div._tab-container_1i3n9_5"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "roo-tabs roo-tabs-line",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div:nth-of-type(1) > div > div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "roo-tabs-container",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.content-wrap.content-wrap-left > div:nth-of-type(1) > div > div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1)"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "roo-tabs-nav-wrap",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div:nth-of-type(1) > div > div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2)"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div > div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "ul",
+            "cls": "roo-tabs-nav",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav"
+          },
+          {
+            "text": "全部商品 654",
+            "tag": "li",
+            "cls": "tab-item active",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item.active:nth-of-type(1)"
+          },
+          {
+            "text": "全部商品 654",
+            "tag": "a",
+            "cls": "tab-item-line ",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item.active:nth-of-type(1) > a.tab-item-line"
+          },
+          {
+            "text": "全部商品 654",
+            "tag": "span",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item.active:nth-of-type(1) > a.tab-item-line > span"
+          },
+          {
+            "text": "全部商品 654",
+            "tag": "div",
+            "cls": "_tipTabItem_1i3n9_59",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div > ul.roo-tabs-nav > li.tab-item.active:nth-of-type(1) > a.tab-item-line > span > div._tipTabItem_1i3n9_59"
+          },
+          {
+            "text": "全部商品 654",
+            "tag": "div",
+            "cls": "_tabLabelContent_1i3n9_65",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "ul.roo-tabs-nav > li.tab-item.active:nth-of-type(1) > a.tab-item-line > span > div._tipTabItem_1i3n9_59 > div._tabLabelContent_1i3n9_65"
+          },
+          {
+            "text": "全部商品",
+            "tag": "span",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "li.tab-item.active:nth-of-type(1) > a.tab-item-line > span > div._tipTabItem_1i3n9_59 > div._tabLabelContent_1i3n9_65 > span:nth-of-type(1)"
+          },
+          {
+            "text": "售卖中 523",
+            "tag": "li",
+            "cls": "tab-item",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(2)"
+          },
+          {
+            "text": "售卖中 523",
+            "tag": "a",
+            "cls": "tab-item-line ",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(2) > a.tab-item-line"
+          },
+          {
+            "text": "售卖中 523",
+            "tag": "span",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(2) > a.tab-item-line > span"
+          },
+          {
+            "text": "售卖中 523",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div > ul.roo-tabs-nav > li.tab-item:nth-of-type(2) > a.tab-item-line > span > div"
+          },
+          {
+            "text": "售卖中 523",
+            "tag": "span",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "ul.roo-tabs-nav > li.tab-item:nth-of-type(2) > a.tab-item-line > span > div > span"
+          },
+          {
+            "text": "售卖中 523",
+            "tag": "div",
+            "cls": "_tipTabItem_1i3n9_59",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "li.tab-item:nth-of-type(2) > a.tab-item-line > span > div > span > div._tipTabItem_1i3n9_59"
+          },
+          {
+            "text": "售卖中 523",
+            "tag": "div",
+            "cls": "_tabLabelContent_1i3n9_65",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "a.tab-item-line > span > div > span > div._tipTabItem_1i3n9_59 > div._tabLabelContent_1i3n9_65"
+          },
+          {
+            "text": "售卖中",
+            "tag": "span",
+            "cls": "_tab-name-with-tip_1i3n9_108",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "span > div > span > div._tipTabItem_1i3n9_59 > div._tabLabelContent_1i3n9_65 > span._tab-name-with-tip_1i3n9_108:nth-of-type(1)"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "li",
+            "cls": "tab-item",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(3)"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "a",
+            "cls": "tab-item-line ",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(3) > a.tab-item-line"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "span",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(3) > a.tab-item-line > span"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "div",
+            "cls": "_tipTabItem_1i3n9_59",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div > ul.roo-tabs-nav > li.tab-item:nth-of-type(3) > a.tab-item-line > span > div._tipTabItem_1i3n9_59"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "div",
+            "cls": "_tabLabelContent_1i3n9_65",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "ul.roo-tabs-nav > li.tab-item:nth-of-type(3) > a.tab-item-line > span > div._tipTabItem_1i3n9_59 > div._tabLabelContent_1i3n9_65"
+          },
+          {
+            "text": "已下架",
+            "tag": "span",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "li.tab-item:nth-of-type(3) > a.tab-item-line > span > div._tipTabItem_1i3n9_59 > div._tabLabelContent_1i3n9_65 > span:nth-of-type(1)"
+          },
+          {
+            "text": "新建分类 管理排序 智能排序开启 全部商品 654 招商/公告 0 进店福利 6 家居家清 104 养生食补 37 营养",
+            "tag": "div",
+            "cls": "\n      yiyao-fe-card-container-wrap\n      \n      yiyao-card-brand-all\n      \n      ",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.App > div._wrapper_c0j0x_5 > div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(2)"
+          },
+          {
+            "text": "新建分类 管理排序 智能排序开启 全部商品 654 招商/公告 0 进店福利 6 家居家清 104 养生食补 37 营养",
+            "tag": "div",
+            "cls": "content-wrap content-wrap-left",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div._wrapper_c0j0x_5 > div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(2) > div.content-wrap.content-wrap-left"
+          },
+          {
+            "text": "新建分类 管理排序 智能排序开启 全部商品 654 招商/公告 0 进店福利 6 家居家清 104 养生食补 37 营养",
+            "tag": "div",
+            "cls": "_content_c0j0x_95",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(2) > div.content-wrap.content-wrap-left > div._content_c0j0x_95"
+          },
+          {
+            "text": "新建分类 管理排序 智能排序开启 全部商品 654 招商/公告 0 进店福利 6 家居家清 104 养生食补 37 营养",
+            "tag": "div",
+            "cls": "_content-tag-list_c0j0x_102",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(2) > div.content-wrap.content-wrap-left > div._content_c0j0x_95 > div._content-tag-list_c0j0x_102:nth-of-type(1)"
+          },
+          {
+            "text": "新建分类 管理排序 智能排序开启 全部商品 654 招商/公告 0 进店福利 6 家居家清 104 养生食补 37 营养",
+            "tag": "div",
+            "cls": "_unsorting-wrapper_1aqqn_73",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.content-wrap.content-wrap-left > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(2) > div.content-wrap.content-wrap-left > div._content_c0j0x_95 > div._content-tag-list_c0j0x_102:nth-of-type(1) > div._unsorting-wrapper_1aqqn_73"
+          },
+          {
+            "text": "全部商品 654 招商/公告 0 进店福利 6 家居家清 104 养生食补 37 营养补充 9 养生茶饮 16 名贵滋补",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(2) > div.content-wrap.content-wrap-left > div._content_c0j0x_95 > div._content-tag-list_c0j0x_102:nth-of-type(1) > div._unsorting-wrapper_1aqqn_73 > div:nth-of-type(2)"
+          }
+        ],
+        "down": [
+          {
+            "text": "优货盘 优化商品结构与价格带，增长利润双丰收！ 商品新建 发现商机，上架新品 新建单个商品 批量建品 新建组包 商品成长",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root"
+          },
+          {
+            "text": "优货盘 优化商品结构与价格带，增长利润双丰收！ 商品新建 发现商机，上架新品 新建单个商品 批量建品 新建组包 商品成长",
+            "tag": "div",
+            "cls": "App",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.App"
+          },
+          {
+            "text": "优货盘 优化商品结构与价格带，增长利润双丰收！ 商品新建 发现商机，上架新品 新建单个商品 批量建品 新建组包 商品成长",
+            "tag": "div",
+            "cls": "_wrapper_c0j0x_5",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.App > div._wrapper_c0j0x_5"
+          },
+          {
+            "text": "优货盘 优化商品结构与价格带，增长利润双丰收！ 商品新建 发现商机，上架新品 新建单个商品 批量建品 新建组包 商品成长",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.App > div._wrapper_c0j0x_5 > div"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录 新建分类 管理排",
+            "tag": "div",
+            "cls": "\n      yiyao-fe-card-container-wrap\n      \n      yiyao-card-brand-all\n      \n      ",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.App > div._wrapper_c0j0x_5 > div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4)"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录 新建分类 管理排",
+            "tag": "div",
+            "cls": "content-wrap content-wrap-left",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div#root > div.App > div._wrapper_c0j0x_5 > div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.App > div._wrapper_c0j0x_5 > div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div:nth-of-type(1)"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div._wrapper_c0j0x_5 > div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div:nth-of-type(1) > div"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "_tab-container_1i3n9_5",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div > div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div:nth-of-type(1) > div > div._tab-container_1i3n9_5"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "roo-tabs roo-tabs-line",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.yiyao-fe-card-container-wrap.yiyao-card-brand-all:nth-of-type(4) > div.content-wrap.content-wrap-left > div:nth-of-type(1) > div > div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "roo-tabs-container",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.content-wrap.content-wrap-left > div:nth-of-type(1) > div > div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1)"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "roo-tabs-nav-wrap",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div:nth-of-type(1) > div > div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2)"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "div",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div > div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div"
+          },
+          {
+            "text": "全部商品 654 售卖中 523 已下架 131 已售罄 34 可售 504 商品优化 20 优化记录",
+            "tag": "ul",
+            "cls": "roo-tabs-nav",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div._tab-container_1i3n9_5 > div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "li",
+            "cls": "tab-item",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.roo-tabs.roo-tabs-line > div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(3)"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "a",
+            "cls": "tab-item-line ",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(3) > a.tab-item-line"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "span",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(3) > a.tab-item-line > span"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "div",
+            "cls": "_tipTabItem_1i3n9_59",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "div > ul.roo-tabs-nav > li.tab-item:nth-of-type(3) > a.tab-item-line > span > div._tipTabItem_1i3n9_59"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "div",
+            "cls": "_tabLabelContent_1i3n9_65",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "ul.roo-tabs-nav > li.tab-item:nth-of-type(3) > a.tab-item-line > span > div._tipTabItem_1i3n9_59 > div._tabLabelContent_1i3n9_65"
+          },
+          {
+            "text": "已下架",
+            "tag": "span",
+            "cls": "",
+            "role": "",
+            "ariaSelected": "",
+            "ariaChecked": "",
+            "data": {},
+            "selector": "li.tab-item:nth-of-type(3) > a.tab-item-line > span > div._tipTabItem_1i3n9_59 > div._tabLabelContent_1i3n9_65 > span:nth-of-type(1)"
+          }
+        ],
+        "tables": [
+          {
+            "tag": "div",
+            "cls": "_tableList_5gjp6_5",
+            "id": "",
+            "rows": 22,
+            "selector": "div.content-wrap.content-wrap-left > div._content_c0j0x_95 > div._content-product-list_c0j0x_106:nth-of-type(2) > div._tablist_1o42l_208 > div > div._tableList_5gjp6_5",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th><th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14px; font-size: 14px;\"></i></span></div></div",
+            "cells": [
+              {
+                "i": 0,
+                "text": "",
+                "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th>"
+              },
+              {
+                "i": 1,
+                "text": "商品信息",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th>"
+              },
+              {
+                "i": 2,
+                "text": "",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(3)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th>"
+              },
+              {
+                "i": 3,
+                "text": "价格",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(4)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14"
+              },
+              {
+                "i": 4,
+                "text": "库存/预占",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(5)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">库存/预占</span></th>"
+              },
+              {
+                "i": 5,
+                "text": "信息质量分",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(6)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">信息质量分</"
+              },
+              {
+                "i": 6,
+                "text": "30天销量",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(7)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">30天销量</"
+              },
+              {
+                "i": 7,
+                "text": "操作时间",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(8)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">操作时间</s"
+              },
+              {
+                "i": 8,
+                "text": "操作",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky\" style=\"text-align: center; position: sticky; right: 0px;\">操作</th>"
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "cls": "crud-table undefined",
+            "id": "",
+            "rows": 22,
+            "selector": "div._content-product-list_c0j0x_106:nth-of-type(2) > div._tablist_1o42l_208 > div > div._tableList_5gjp6_5 > div > div.crud-table.undefined",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th><th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14px; font-size: 14px;\"></i></span></div></div",
+            "cells": [
+              {
+                "i": 0,
+                "text": "",
+                "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th>"
+              },
+              {
+                "i": 1,
+                "text": "商品信息",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th>"
+              },
+              {
+                "i": 2,
+                "text": "",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(3)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th>"
+              },
+              {
+                "i": 3,
+                "text": "价格",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(4)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14"
+              },
+              {
+                "i": 4,
+                "text": "库存/预占",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(5)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">库存/预占</span></th>"
+              },
+              {
+                "i": 5,
+                "text": "信息质量分",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(6)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">信息质量分</"
+              },
+              {
+                "i": 6,
+                "text": "30天销量",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(7)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">30天销量</"
+              },
+              {
+                "i": 7,
+                "text": "操作时间",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(8)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">操作时间</s"
+              },
+              {
+                "i": 8,
+                "text": "操作",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky\" style=\"text-align: center; position: sticky; right: 0px;\">操作</th>"
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "cls": "roo-tableNew-wrapper",
+            "id": "",
+            "rows": 22,
+            "selector": "div > div._tableList_5gjp6_5 > div > div.crud-table.undefined > div:nth-of-type(3) > div.roo-tableNew-wrapper:nth-of-type(1)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th><th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14px; font-size: 14px;\"></i></span></div></div",
+            "cells": [
+              {
+                "i": 0,
+                "text": "",
+                "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th>"
+              },
+              {
+                "i": 1,
+                "text": "商品信息",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th>"
+              },
+              {
+                "i": 2,
+                "text": "",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(3)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th>"
+              },
+              {
+                "i": 3,
+                "text": "价格",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(4)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14"
+              },
+              {
+                "i": 4,
+                "text": "库存/预占",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(5)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">库存/预占</span></th>"
+              },
+              {
+                "i": 5,
+                "text": "信息质量分",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(6)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">信息质量分</"
+              },
+              {
+                "i": 6,
+                "text": "30天销量",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(7)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">30天销量</"
+              },
+              {
+                "i": 7,
+                "text": "操作时间",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(8)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">操作时间</s"
+              },
+              {
+                "i": 8,
+                "text": "操作",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky\" style=\"text-align: center; position: sticky; right: 0px;\">操作</th>"
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "cls": "roo-tableNew roo-tableNew-hover roo-tableNew-fixed-column roo-tableNew-scroll-horizontal roo-tableNew-has-fix-left roo-tableNew-has-fix-right",
+            "id": "",
+            "rows": 22,
+            "selector": "div > div.crud-table.undefined > div:nth-of-type(3) > div.roo-tableNew-wrapper:nth-of-type(1) > div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th><th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14px; font-size: 14px;\"></i></span></div></div",
+            "cells": [
+              {
+                "i": 0,
+                "text": "",
+                "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th>"
+              },
+              {
+                "i": 1,
+                "text": "商品信息",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th>"
+              },
+              {
+                "i": 2,
+                "text": "",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(3)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th>"
+              },
+              {
+                "i": 3,
+                "text": "价格",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(4)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14"
+              },
+              {
+                "i": 4,
+                "text": "库存/预占",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(5)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">库存/预占</span></th>"
+              },
+              {
+                "i": 5,
+                "text": "信息质量分",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(6)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">信息质量分</"
+              },
+              {
+                "i": 6,
+                "text": "30天销量",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(7)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">30天销量</"
+              },
+              {
+                "i": 7,
+                "text": "操作时间",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(8)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">操作时间</s"
+              },
+              {
+                "i": 8,
+                "text": "操作",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky\" style=\"text-align: center; position: sticky; right: 0px;\">操作</th>"
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "cls": "roo-tableNew-container",
+            "id": "",
+            "rows": 22,
+            "selector": "div.crud-table.undefined > div:nth-of-type(3) > div.roo-tableNew-wrapper:nth-of-type(1) > div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th><th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14px; font-size: 14px;\"></i></span></div></div",
+            "cells": [
+              {
+                "i": 0,
+                "text": "",
+                "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th>"
+              },
+              {
+                "i": 1,
+                "text": "商品信息",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th>"
+              },
+              {
+                "i": 2,
+                "text": "",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(3)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th>"
+              },
+              {
+                "i": 3,
+                "text": "价格",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(4)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14"
+              },
+              {
+                "i": 4,
+                "text": "库存/预占",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(5)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">库存/预占</span></th>"
+              },
+              {
+                "i": 5,
+                "text": "信息质量分",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(6)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">信息质量分</"
+              },
+              {
+                "i": 6,
+                "text": "30天销量",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(7)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">30天销量</"
+              },
+              {
+                "i": 7,
+                "text": "操作时间",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(8)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">操作时间</s"
+              },
+              {
+                "i": 8,
+                "text": "操作",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky\" style=\"text-align: center; position: sticky; right: 0px;\">操作</th>"
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "cls": "roo-tableNew-header roo-tableNew-sticky-holder",
+            "id": "",
+            "rows": 1,
+            "selector": "div:nth-of-type(3) > div.roo-tableNew-wrapper:nth-of-type(1) > div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th><th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14px; font-size: 14px;\"></i></span></div></div",
+            "cells": [
+              {
+                "i": 0,
+                "text": "",
+                "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th>"
+              },
+              {
+                "i": 1,
+                "text": "商品信息",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th>"
+              },
+              {
+                "i": 2,
+                "text": "",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(3)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th>"
+              },
+              {
+                "i": 3,
+                "text": "价格",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(4)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14"
+              },
+              {
+                "i": 4,
+                "text": "库存/预占",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(5)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">库存/预占</span></th>"
+              },
+              {
+                "i": 5,
+                "text": "信息质量分",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(6)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">信息质量分</"
+              },
+              {
+                "i": 6,
+                "text": "30天销量",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(7)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">30天销量</"
+              },
+              {
+                "i": 7,
+                "text": "操作时间",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(8)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">操作时间</s"
+              },
+              {
+                "i": 8,
+                "text": "操作",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky\" style=\"text-align: center; position: sticky; right: 0px;\">操作</th>"
+              }
+            ]
+          },
+          {
+            "tag": "table",
+            "cls": "",
+            "id": "",
+            "rows": 1,
+            "selector": "div.roo-tableNew-wrapper:nth-of-type(1) > div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th><th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14px; font-size: 14px;\"></i></span></div></div",
+            "cells": [
+              {
+                "i": 0,
+                "text": "",
+                "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th>"
+              },
+              {
+                "i": 1,
+                "text": "商品信息",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th>"
+              },
+              {
+                "i": 2,
+                "text": "",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(3)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th>"
+              },
+              {
+                "i": 3,
+                "text": "价格",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(4)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14"
+              },
+              {
+                "i": 4,
+                "text": "库存/预占",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(5)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">库存/预占</span></th>"
+              },
+              {
+                "i": 5,
+                "text": "信息质量分",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(6)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">信息质量分</"
+              },
+              {
+                "i": 6,
+                "text": "30天销量",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(7)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">30天销量</"
+              },
+              {
+                "i": 7,
+                "text": "操作时间",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(8)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">操作时间</s"
+              },
+              {
+                "i": 8,
+                "text": "操作",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky\" style=\"text-align: center; position: sticky; right: 0px;\">操作</th>"
+              }
+            ]
+          },
+          {
+            "tag": "col",
+            "cls": "roo-tableNew-selection-col",
+            "id": "",
+            "rows": 0,
+            "selector": "div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > colgroup > col.roo-tableNew-selection-col:nth-of-type(1)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "thead",
+            "cls": "roo-tableNew-thead",
+            "id": "",
+            "rows": 1,
+            "selector": "div > div.roo-tableNew.roo-tableNew-hover.roo-tableNew-fixed-column > div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "<tr><th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th><th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th><th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14px; font-size: 14px;\"></i></span></div></div",
+            "cells": [
+              {
+                "i": 0,
+                "text": "",
+                "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky\" style=\"position: sticky; left: 0px;\"></th>"
+              },
+              {
+                "i": 1,
+                "text": "商品信息",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky\" style=\"text-align: left; position: sticky; left: 59.375px;\"><span class=\"_columns-title_1o42l_136\">商品信息</span></th>"
+              },
+              {
+                "i": 2,
+                "text": "",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(3)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"></th>"
+              },
+              {
+                "i": 3,
+                "text": "价格",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(4)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><div class=\"_priceHeader_1o42l_191\"><div style=\"display: inline-block;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146 _priceDropdown_1o42l_196\">价格<i class=\"roo-icon roo-icon-chevron-down\" style=\"height: 14px; width: 14"
+              },
+              {
+                "i": 4,
+                "text": "库存/预占",
+                "cls": "roo-tableNew-cell",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(5)",
+                "html": "<th class=\"roo-tableNew-cell\" style=\"text-align: left;\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">库存/预占</span></th>"
+              },
+              {
+                "i": 5,
+                "text": "信息质量分",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(6)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">信息质量分</"
+              },
+              {
+                "i": 6,
+                "text": "30天销量",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(7)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">30天销量</"
+              },
+              {
+                "i": 7,
+                "text": "操作时间",
+                "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(8)",
+                "html": "<th aria-label=\"[object Object] sortable\" class=\"roo-tableNew-cell roo-tableNew-column-has-sorters\" tabindex=\"0\" style=\"text-align: left;\"><div class=\"roo-tableNew-column-sorters\"><span class=\"roo-tableNew-column-title\"><span class=\"_columns-title_1o42l_136 _columns-title-with-tip_1o42l_146\">操作时间</s"
+              },
+              {
+                "i": 8,
+                "text": "操作",
+                "cls": "roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky",
+                "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9)",
+                "html": "<th class=\"roo-tableNew-cell roo-tableNew-cell-fix-right roo-tableNew-cell-fix-right-first roo-tableNew-cell-fix-sticky\" style=\"text-align: center; position: sticky; right: 0px;\">操作</th>"
+              }
+            ]
+          },
+          {
+            "tag": "th",
+            "cls": "roo-tableNew-cell roo-tableNew-selection-column roo-tableNew-cell-fix-left roo-tableNew-cell-fix-sticky",
+            "id": "",
+            "rows": 0,
+            "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "th",
+            "cls": "roo-tableNew-cell roo-tableNew-cell-fix-left roo-tableNew-cell-fix-left-last roo-tableNew-cell-fix-sticky",
+            "id": "",
+            "rows": 0,
+            "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last:nth-of-type(2)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "th",
+            "cls": "roo-tableNew-cell",
+            "id": "",
+            "rows": 0,
+            "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(3)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "th",
+            "cls": "roo-tableNew-cell",
+            "id": "",
+            "rows": 0,
+            "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(4)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "th",
+            "cls": "roo-tableNew-cell",
+            "id": "",
+            "rows": 0,
+            "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell:nth-of-type(5)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          },
+          {
+            "tag": "th",
+            "cls": "roo-tableNew-cell roo-tableNew-column-has-sorters",
+            "id": "",
+            "rows": 0,
+            "selector": "div.roo-tableNew-container > div.roo-tableNew-header.roo-tableNew-sticky-holder:nth-of-type(1) > table > thead.roo-tableNew-thead > tr > th.roo-tableNew-cell.roo-tableNew-column-has-sorters:nth-of-type(6)",
+            "sampleRowAttrs": {},
+            "sampleRowHtml": "",
+            "cells": []
+          }
+        ],
+        "buttons": [
+          {
+            "text": "重置",
+            "tag": "button",
+            "cls": "roo-btn roo-btn-default roo-btn-normal",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div > div.yyfe-layout-form_container._filter-wrapper_5pqln_5 > div.row > div.col-md-grid-24-12.offset-md-grid-24-0.roo-grid-order-md-grid-24-0:nth-of-type(2) > div > button.roo-btn.roo-btn-default.roo-btn-normal:nth-of-type(1)"
+          },
+          {
+            "text": "重置",
+            "tag": "span",
+            "cls": "",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div.yyfe-layout-form_container._filter-wrapper_5pqln_5 > div.row > div.col-md-grid-24-12.offset-md-grid-24-0.roo-grid-order-md-grid-24-0:nth-of-type(2) > div > button.roo-btn.roo-btn-default.roo-btn-normal:nth-of-type(1) > span"
+          },
+          {
+            "text": "重置",
+            "tag": "span",
+            "cls": "",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div.row > div.col-md-grid-24-12.offset-md-grid-24-0.roo-grid-order-md-grid-24-0:nth-of-type(2) > div > button.roo-btn.roo-btn-default.roo-btn-normal:nth-of-type(1) > span > span"
+          },
+          {
+            "text": "查询",
+            "tag": "button",
+            "cls": "roo-btn roo-btn-primary roo-btn-normal",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div > div.yyfe-layout-form_container._filter-wrapper_5pqln_5 > div.row > div.col-md-grid-24-12.offset-md-grid-24-0.roo-grid-order-md-grid-24-0:nth-of-type(2) > div > button.roo-btn.roo-btn-primary.roo-btn-normal:nth-of-type(2)"
+          },
+          {
+            "text": "查询",
+            "tag": "span",
+            "cls": "",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div.yyfe-layout-form_container._filter-wrapper_5pqln_5 > div.row > div.col-md-grid-24-12.offset-md-grid-24-0.roo-grid-order-md-grid-24-0:nth-of-type(2) > div > button.roo-btn.roo-btn-primary.roo-btn-normal:nth-of-type(2) > span"
+          },
+          {
+            "text": "查询",
+            "tag": "span",
+            "cls": "",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div.row > div.col-md-grid-24-12.offset-md-grid-24-0.roo-grid-order-md-grid-24-0:nth-of-type(2) > div > button.roo-btn.roo-btn-primary.roo-btn-normal:nth-of-type(2) > span > span"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "a",
+            "cls": "tab-item-line ",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div.roo-tabs-container:nth-of-type(1) > div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(3) > a.tab-item-line"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "span",
+            "cls": "",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div.roo-tabs-nav-wrap:nth-of-type(2) > div > ul.roo-tabs-nav > li.tab-item:nth-of-type(3) > a.tab-item-line > span"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "div",
+            "cls": "_tipTabItem_1i3n9_59",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div > ul.roo-tabs-nav > li.tab-item:nth-of-type(3) > a.tab-item-line > span > div._tipTabItem_1i3n9_59"
+          },
+          {
+            "text": "已下架 131",
+            "tag": "div",
+            "cls": "_tabLabelContent_1i3n9_65",
+            "inRow": false,
+            "disabled": false,
+            "selector": "ul.roo-tabs-nav > li.tab-item:nth-of-type(3) > a.tab-item-line > span > div._tipTabItem_1i3n9_59 > div._tabLabelContent_1i3n9_65"
+          },
+          {
+            "text": "已下架",
+            "tag": "span",
+            "cls": "",
+            "inRow": false,
+            "disabled": false,
+            "selector": "li.tab-item:nth-of-type(3) > a.tab-item-line > span > div._tipTabItem_1i3n9_59 > div._tabLabelContent_1i3n9_65 > span:nth-of-type(1)"
+          },
+          {
+            "text": "上架",
+            "tag": "button",
+            "cls": "roo-btn roo-btn-default roo-btn-sm roo-btn-normal _operate-btn_5gjp6_39",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div:nth-of-type(2) > div > div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > div._batchOperation_5gjp6_70 > button.roo-btn.roo-btn-default.roo-btn-sm:nth-of-type(1)"
+          },
+          {
+            "text": "上架",
+            "tag": "span",
+            "cls": "",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div > div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > div._batchOperation_5gjp6_70 > button.roo-btn.roo-btn-default.roo-btn-sm:nth-of-type(1) > span"
+          },
+          {
+            "text": "上架",
+            "tag": "span",
+            "cls": "",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > div._batchOperation_5gjp6_70 > button.roo-btn.roo-btn-default.roo-btn-sm:nth-of-type(1) > span > span"
+          },
+          {
+            "text": "下架",
+            "tag": "button",
+            "cls": "roo-btn roo-btn-default roo-btn-sm roo-btn-normal _operate-btn_5gjp6_39",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div:nth-of-type(2) > div > div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > div._batchOperation_5gjp6_70 > button.roo-btn.roo-btn-default.roo-btn-sm:nth-of-type(2)"
+          },
+          {
+            "text": "下架",
+            "tag": "span",
+            "cls": "",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div > div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > div._batchOperation_5gjp6_70 > button.roo-btn.roo-btn-default.roo-btn-sm:nth-of-type(2) > span"
+          },
+          {
+            "text": "下架",
+            "tag": "span",
+            "cls": "",
+            "inRow": false,
+            "disabled": false,
+            "selector": "div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > div._batchOperation_5gjp6_70 > button.roo-btn.roo-btn-default.roo-btn-sm:nth-of-type(2) > span > span"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(10) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(10) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(10) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(11) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(11) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(11) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(12) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(12) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(12) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(13) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(13) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(13) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(14) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(14) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(14) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(15) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(15) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(15) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(16) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(16) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(16) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(17) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(17) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(17) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(18) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(18) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(18) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(19) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(19) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(19) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(20) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(20) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(20) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          },
+          {
+            "text": "编辑 下架 删除",
+            "tag": "div",
+            "cls": "_opreation_159ug_5",
+            "inRow": true,
+            "disabled": false,
+            "selector": "div.roo-tableNew-body:nth-of-type(2) > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(21) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5"
+          },
+          {
+            "text": "编辑",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(21) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(1)"
+          },
+          {
+            "text": "下架",
+            "tag": "div",
+            "cls": "_item_159ug_8",
+            "inRow": true,
+            "disabled": false,
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(21) > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first:nth-of-type(9) > div._opreation_159ug_5 > div._item_159ug_8:nth-of-type(2)"
+          }
+        ],
+        "inputs": [
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "请选择",
+            "aria": "",
+            "cls": "roo-input roo-input roo-input-md",
+            "selector": "div > div:nth-of-type(1) > div.dropdown._filter-selector_5pqln_24 > div.roo-input-group.has-icon > div.roo-input.roo-input-md > input.roo-input.roo-input.roo-input-md"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "可录入商品名称/条码/货号",
+            "aria": "",
+            "cls": "roo-input",
+            "selector": "div.form-group-content.col-sm-12.offset-sm-0 > div.roo-input-group-compact > div._filter-info-info_5pqln_36 > div._sug-selector_qymla_1 > div.roo-input-group.has-icon > input.roo-input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "div:nth-of-type(2) > div > div._batch_5gjp6_61 > div._batchLeft_5gjp6_81:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(2) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(3) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(4) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(5) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(6) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(7) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(8) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(9) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(10) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(11) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(12) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(13) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(14) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(15) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(16) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(17) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(18) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(19) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0:nth-of-type(20) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "cls": "",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even:nth-of-type(21) > td.roo-tableNew-cell.roo-tableNew-selection-column.roo-tableNew-cell-fix-left:nth-of-type(1) > label.roo-checkbox > input"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "cls": "",
+            "selector": "ul.roo-pagination > div.roo-pagination-jump > div.roo-input-number-default.roo-input-number.roo-input-number-no-operator > div.roo-input-number-wrapper > div.roo-input-number-container > input"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "请选择",
+            "aria": "",
+            "cls": "roo-input roo-input roo-input-md",
+            "selector": "div:nth-of-type(3) > div.pagination-wrapper.tablePage:nth-of-type(2) > div.dropdown.page-select-wrapper > div.roo-input-group.has-icon > div.roo-input.roo-input-md > input.roo-input.roo-input.roo-input-md"
+          }
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "name": "",
+      "url": "about:blank",
+      "data": {
+        "url": "about:blank",
+        "title": "",
+        "body": "",
+        "iframes": [],
+        "tabs": [],
+        "down": [],
+        "tables": [],
+        "buttons": [],
+        "inputs": []
+      }
+    }
+  ]
+}

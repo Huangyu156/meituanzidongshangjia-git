@@ -1,0 +1,2393 @@
+{
+  "pages": [
+    {
+      "title": "美团买药.商家中心",
+      "url": "https://yiyao.meituan.com/main/frame#/page/product/detail/product/24835243897/edit?spuId=24835243897&queryFrom=4"
+    },
+    {
+      "title": "美团买药.商家中心",
+      "url": "https://yiyao.meituan.com/main/frame#/page/product/detail/product/24835243897/edit?spuId=24835243897&queryFrom=4"
+    }
+  ],
+  "frames": [
+    {
+      "name": "",
+      "url": "https://yiyao.meituan.com/main/frame#/page/product/detail/product/24835243897/edit?spuId=24835243897&queryFrom=4",
+      "data": {
+        "url": "https://yiyao.meituan.com/main/frame#/page/product/detail/product/24835243897/edit?spuId=24835243897&queryFrom=4",
+        "title": "美团买药.商家中心",
+        "body": "AI小医管家 健享美年健康生活馆（阜阳店） 仅接受预订 mt567745qp 99+ 首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看经营 经营指导 经营首页 需求洞察 商品分析 营销分析 新 流量分析 顾客分析 服务分析 服务分 报表下载 上品激励 增客流 门店推广 优货盘 商品管理 商品列表 批量管理 商品审核 新 商品体检 商品违规 医保业务 新 促转化 营销活动 销量机会 新 美团追补 新 活动提报 店铺活动 我的活动 活动管理 精准营销 营销分析 新 提效能 账号管理 账号设置 财务管理 账单对账 财务统计 订单查询 发票申请 下载专区 账户管理 涉税信息 新 配送服务 配送信息 跑腿配送 骑手黑名单 规则中心 规则学习 违规记录 新 平台规则 即时零售商学院 沉资产 门店管理 门店信息 门店装修 物料管理-新 新 退店管理 新 代运营服务 服务市场 协议管理 技术合作中心 企业管理 我的应用 门店授权 申请记录 应用市场 服务市场 全部服务 我的服务 优惠券 处方服务管理 处方开通 新 服务数据 新 设置 消息中心 系统设置 向左收起 AI小医管家 商家服务中心 反馈 扫码",
+        "labels": [
+          {
+            "text": "首页",
+            "cls": "yyfe-new-menu-item-label yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-wrapper.yyfe-new-menu-wrapper > div.yyfe-menu-inner > div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "常用",
+            "cls": "yyfe-new-sub-label",
+            "selector": "li#app_menu_common_use > div.roo-plus-menu-sub-title > span > span.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "商品列表",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "li#app_menu_common_use > div.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item.roo-plus-active > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "订单管理",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "今日待办",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "预订单",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "全部订单 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "医保订单",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "评价管理",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "发票管理 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "安心服务 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "经营指导",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "经营首页",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "需求洞察",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "商品分析",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "营销分析 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "流量分析",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "顾客分析",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "服务分析",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "服务分",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "报表下载",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "上品激励",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "门店推广",
+            "cls": "yyfe-new-menu-item-label yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-wrapper.yyfe-new-menu-wrapper > div.yyfe-menu-inner > div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "商品管理",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "商品列表",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item.roo-plus-active > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "批量管理",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "商品审核 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "商品体检",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "商品违规",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "医保业务 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "营销活动",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "销量机会 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "美团追补 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "活动提报",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "店铺活动",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "我的活动",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "活动管理",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "精准营销",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "营销分析 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "账号管理",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "账号设置",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "财务管理",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "账单对账",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "财务统计",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "订单查询",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "发票申请",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "下载专区",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "账户管理",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "涉税信息 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "配送服务",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "配送信息",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "跑腿配送",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "骑手黑名单",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "规则中心",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "规则学习",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "违规记录 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "平台规则",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "即时零售商学院",
+            "cls": "yyfe-new-menu-item-label yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-wrapper.yyfe-new-menu-wrapper > div.yyfe-menu-inner > div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "门店管理",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "门店信息",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "门店装修",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "物料管理-新 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "退店管理 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "代运营服务",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "服务市场",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "协议管理",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "技术合作中心",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "企业管理",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "我的应用",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "门店授权",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "申请记录",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "应用市场",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "服务市场",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "全部服务",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "我的服务",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "优惠券",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "处方服务管理",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "处方开通 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "服务数据 新",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "设置",
+            "cls": "yyfe-new-sub-label",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > div.roo-plus-menu-sub-title > span > div.yyfe-new-sub-label",
+            "required": false
+          },
+          {
+            "text": "消息中心",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "系统设置",
+            "cls": "yyfe-new-menu-item-label ",
+            "selector": "div.yyfe-menu-box > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item > span.yyfe-new-menu-item-label",
+            "required": false
+          },
+          {
+            "text": "全部",
+            "cls": "item-label",
+            "selector": "div#sgImList > ul.session-tab-nav-wrap > li.session-tab-nav-item.session-tab-nav-item-active > span.item-label",
+            "required": false
+          },
+          {
+            "text": "未读",
+            "cls": "item-label",
+            "selector": "div#sgImList > ul.session-tab-nav-wrap > li.session-tab-nav-item > span.item-label",
+            "required": false
+          },
+          {
+            "text": "智能机器人回复",
+            "cls": "item-label",
+            "selector": "div#sgImList > ul.session-tab-nav-wrap > li.session-tab-nav-item > span.item-label",
+            "required": false
+          },
+          {
+            "text": "只看顾客发起",
+            "cls": "like-radio-label",
+            "selector": "div#sgImList > div.im-filter-session-list-from-customer-wrap > span.like-radio-label",
+            "required": false
+          },
+          {
+            "text": "商家券金额",
+            "cls": "boo-form-item-label",
+            "selector": "div.dialog-modal-content > div.poi-coupon-content > div.c-im-poi-coupon-form > form.boo-form.boo-form-label-right > div.boo-form-item > label.boo-form-item-label",
+            "required": false
+          },
+          {
+            "text": "使用门槛满",
+            "cls": "boo-form-item-label",
+            "selector": "div.dialog-modal-content > div.poi-coupon-content > div.c-im-poi-coupon-form > form.boo-form.boo-form-label-right > div.boo-form-item > label.boo-form-item-label",
+            "required": false
+          },
+          {
+            "text": "有效期发券之日起",
+            "cls": "boo-form-item-label",
+            "selector": "div.dialog-modal-content > div.poi-coupon-content > div.c-im-poi-coupon-form > form.boo-form.boo-form-label-right > div.boo-form-item > label.boo-form-item-label",
+            "required": false
+          },
+          {
+            "text": "数量",
+            "cls": "boo-form-item-label",
+            "selector": "div.dialog-modal-content > div.poi-coupon-content > div.c-im-poi-coupon-form > form.boo-form.boo-form-label-right > div.boo-form-item > label.boo-form-item-label",
+            "required": false
+          },
+          {
+            "text": "我已同意 《商家自营销协议》",
+            "cls": "boo-checkbox-wrapper boo-checkbox-default",
+            "selector": "div.dialog-modal-content > div.poi-coupon-content > div.c-im-poi-coupon-form > form.boo-form.boo-form-label-right > div > label.boo-checkbox-wrapper.boo-checkbox-default",
+            "required": false
+          },
+          {
+            "text": "商家服务中心",
+            "cls": "icon-label",
+            "selector": "div#guide_5706ccf1 > ul.icon-ul > li > div.aside-tab-item > div.icon-label",
+            "required": false
+          },
+          {
+            "text": "反馈",
+            "cls": "icon-label",
+            "selector": "div#guide_5706ccf1 > ul.icon-ul > li > div.aside-tab-item > div.icon-label",
+            "required": false
+          },
+          {
+            "text": "扫码",
+            "cls": "icon-label",
+            "selector": "div#guide_5706ccf1 > ul.icon-ul > li > div.aside-tab-item > div.icon-label",
+            "required": false
+          }
+        ],
+        "interesting": [
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "商品名称/品牌/条码/货号",
+            "aria": "",
+            "text": "",
+            "cls": "form-control",
+            "selector": "div.wm-im-dialog-modal.posa > div.dialog-modal-content.food-recommend-wrapper > div.food-recommend-head > div.clearfix > div.input-group.pull-right > input.form-control"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "取消",
+            "cls": "boo-btn boo-btn-default",
+            "selector": "div > div.boo-modal-wrap.boo-modal-hidden > div.boo-modal > div.boo-modal-content > div.boo-modal-footer > button.boo-btn.boo-btn-default"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "确定",
+            "cls": "boo-btn boo-btn-primary",
+            "selector": "div > div.boo-modal-wrap.boo-modal-hidden > div.boo-modal > div.boo-modal-content > div.boo-modal-footer > button.boo-btn.boo-btn-primary"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "取消",
+            "cls": "boo-btn boo-btn-default",
+            "selector": "div.confirm-transfer-modal > div.boo-modal-wrap.boo-modal-hidden > div.boo-modal > div.boo-modal-content > div.boo-modal-footer > button.boo-btn.boo-btn-default"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "确定",
+            "cls": "boo-btn boo-btn-primary",
+            "selector": "div.confirm-transfer-modal > div.boo-modal-wrap.boo-modal-hidden > div.boo-modal > div.boo-modal-content > div.boo-modal-footer > button.boo-btn.boo-btn-primary"
+          }
+        ],
+        "controls": [
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "订单序号/订单号/手机号后4位/地址",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-plaintext",
+            "selector": "div.root-header-container > div.right.operation-area > div.order-search-contaier > div > div.roo-input-group.has-icon > input.roo-input.roo-input-plaintext"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "管理",
+            "cls": "roo-btn roo-btn-link roo-btn-xs roo-btn-xs roo-btn-normal",
+            "selector": "button#app_menu_guide_new"
+          },
+          {
+            "tag": "input",
+            "type": "hidden",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "",
+            "selector": "div > div.draggable-im.shadow > div.c-rate-card.shadow.posr > div.rate-overview.tac.mb10 > div.boo-rate.boo-rate-disabled > input"
+          },
+          {
+            "tag": "button",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "清理历史会话",
+            "cls": "btn btn-default btn-xs btn-100",
+            "selector": "div.wm-im-title.posa.session-header-im-title > div.posr.session-info-header.new-session-info-header > div.right > div.wm-im-item-con.clearfix.sg-im-refresh > div.no-wrap.pull-left.user-name > button.btn.btn-default.btn-xs"
+          },
+          {
+            "tag": "input",
+            "type": "file",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "posa cursor",
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-right.posr > div.wm-im-chat-enter.posa > div.shortcut-ope.color-666.font-18 > div.pull-left.shortcut-img.posr > input.posa.cursor"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "说点什么....",
+            "aria": "",
+            "text": "",
+            "cls": "form-control",
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-right.posr > div.wm-im-chat-enter.posa > div.textarea > textarea.form-control"
+          },
+          {
+            "tag": "button",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "发送",
+            "cls": "btn btn-primary btn-sm btn-stable pull-right",
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-right.posr > div.wm-im-chat-enter.posa > div.send-message.clearfix > button.btn.btn-primary.btn-sm"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "商品名称/品牌/条码/货号",
+            "aria": "",
+            "text": "",
+            "cls": "form-control",
+            "selector": "div.wm-im-dialog-modal.posa > div.dialog-modal-content.food-recommend-wrapper > div.food-recommend-head > div.clearfix > div.input-group.pull-right > input.form-control"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "发送",
+            "cls": "btn btn-primary pull-right mt20 mr20",
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-modal.posa > div.dialog-modal-content.food-recommend-wrapper > div.food-recommend-footer > button.btn.btn-primary.pull-right"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "最大输入100",
+            "aria": "",
+            "text": "",
+            "cls": "boo-input boo-input-default",
+            "selector": "form.boo-form.boo-form-label-right > div.boo-form-item > div.boo-form-item-content > div.prefix-cny.boo-input-wrapper.boo-input-wrapper-default > div.boo-input-inner-wrapper > input.boo-input.boo-input-default"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "最大输入100",
+            "aria": "",
+            "text": "",
+            "cls": "boo-input boo-input-default",
+            "selector": "form.boo-form.boo-form-label-right > div.boo-form-item > div.boo-form-item-content > div.prefix-cny.boo-input-wrapper.boo-input-wrapper-default > div.boo-input-inner-wrapper > input.boo-input.boo-input-default"
+          },
+          {
+            "tag": "input",
+            "type": "",
+            "name": "",
+            "placeholder": "最大输入31",
+            "aria": "",
+            "text": "",
+            "cls": "boo-input-number-input",
+            "selector": "form.boo-form.boo-form-label-right > div.boo-form-item > div.boo-form-item-content > div.boo-input-number.boo-input-number-default > div.boo-input-number-input-wrap > input.boo-input-number-input"
+          },
+          {
+            "tag": "input",
+            "type": "",
+            "name": "",
+            "placeholder": "最大输入500",
+            "aria": "",
+            "text": "",
+            "cls": "boo-input-number-input",
+            "selector": "form.boo-form.boo-form-label-right > div.boo-form-item > div.boo-form-item-content > div.boo-input-number.boo-input-number-default > div.boo-input-number-input-wrap > input.boo-input-number-input"
+          },
+          {
+            "tag": "input",
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "boo-checkbox-input",
+            "selector": "div.c-im-poi-coupon-form > form.boo-form.boo-form-label-right > div > label.boo-checkbox-wrapper.boo-checkbox-default > span.boo-checkbox > input.boo-checkbox-input"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "发送商家券",
+            "cls": "boo-btn boo-btn-primary",
+            "selector": "div.poi-coupon-content > div.c-im-poi-coupon-form > form.boo-form.boo-form-label-right > div.tac.boo-form-item > div.boo-form-item-content > button.boo-btn.boo-btn-primary"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "确认发送",
+            "cls": "boo-btn boo-btn-primary",
+            "selector": "div.boo-modal-wrap.boo-modal-hidden.confirm-modal > div.boo-modal > div.boo-modal-content > div.boo-modal-footer > div > button.boo-btn.boo-btn-primary"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "取消",
+            "cls": "boo-btn boo-btn-default",
+            "selector": "div > div.boo-modal-wrap.boo-modal-hidden > div.boo-modal > div.boo-modal-content > div.boo-modal-footer > button.boo-btn.boo-btn-default"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "确定",
+            "cls": "boo-btn boo-btn-primary",
+            "selector": "div > div.boo-modal-wrap.boo-modal-hidden > div.boo-modal > div.boo-modal-content > div.boo-modal-footer > button.boo-btn.boo-btn-primary"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入转接原因(非必填)",
+            "aria": "",
+            "text": "",
+            "cls": "boo-input boo-input-default",
+            "selector": "div.boo-modal-content > div.boo-modal-body > div > div.boo-input-wrapper.boo-input-wrapper-default.boo-input-type > div.boo-input-inner-wrapper > input.boo-input.boo-input-default"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "取消",
+            "cls": "boo-btn boo-btn-default",
+            "selector": "div.confirm-transfer-modal > div.boo-modal-wrap.boo-modal-hidden > div.boo-modal > div.boo-modal-content > div.boo-modal-footer > button.boo-btn.boo-btn-default"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "确定",
+            "cls": "boo-btn boo-btn-primary",
+            "selector": "div.confirm-transfer-modal > div.boo-modal-wrap.boo-modal-hidden > div.boo-modal > div.boo-modal-content > div.boo-modal-footer > button.boo-btn.boo-btn-primary"
+          },
+          {
+            "tag": "input",
+            "type": "file",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "",
+            "selector": "div._chatContainer_xabet_1 > div._senderPane_xabet_96 > div._sender_xabet_19 > div._senderOpt_xabet_27 > div._container_1c6p4_1 > input"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "请输入消息",
+            "aria": "",
+            "text": "",
+            "cls": "_senderTextarea_xabet_68",
+            "selector": "div#workbench-sender-body > textarea._senderTextarea_xabet_68"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "发送",
+            "cls": "roo-btn roo-btn-primary disabled roo-btn-normal _senderBtn_xabet_89",
+            "selector": "div#workbench-sender-body > div._senderSubmit_xabet_85 > button.roo-btn.roo-btn-primary.disabled"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "name": "hashframe",
+      "url": "https://yiyao.meituan.com/page/product/detail/product/24835243897/edit?spuId=24835243897&queryFrom=4&wmPoiId=32105909&region_id=1000341200&region_version=1773036601",
+      "data": {
+        "url": "https://yiyao.meituan.com/page/product/detail/product/24835243897/edit?spuId=24835243897&queryFrom=4&wmPoiId=32105909&region_id=1000341200&region_version=1773036601",
+        "title": "新版商品管理",
+        "body": "商品助手 修改建议 必填项 商品体检，提升质量 申诉误判 「未上传营销图」：营销图需要优化立即优化 「未上传封面视频」：视频需要优化立即优化 填写指导 商品资质图 - 医疗器械商品必上传医疗器械注册证或备案凭证图 - 保健食品请上传保健注册批件图 - 特殊医学用途配方食品、婴幼儿配方乳粉请上传注册证书图 - 注册证编号需与包装一致且在有效期内 - 图片支持1 : 1，格式：JPG/PNG/JPEG，最多上传3张图，每张图大小不可超过3M 基本信息 售卖信息 属性详情 高级设置 基本信息 商品名称 商品名称补充语 完整名称效果: 弘生医用一次性脱脂纱布块包扎灭菌消毒医疗外科伤口包扎绷带敷料 前置补充语 商品图片 *正面图展示位 主图 1 建议展示背面图 2 建议展示侧面图 3 建议展示侧面图 4 建议展示带UPC图 点击上传图片 商品类目 商品资质图 点击上传图片 批准日期 有效期至 长期有效 商品营销主图 营销首图 点击上传图片 店内分类 封面视频 上传视频 售卖信息 系统将默认排序为第一个规格的售价作为展示给用户的主价格；删除规格将影响商品的历史销量；点击查看具体规则 ¥ 批量修改 售卖规格 条形码 价格 库存 重量 店内码/货号 货架码/位置 操作 ¥ 约 删除 上移 下移 ¥ 约 删除 上移 下移 +添加规格 商品最近有效期 属性详情 重要属性2/2 填写完整商品才能上架售卖 产品名称 4 / 50 产地类型 其他属性2/18 收起 品牌 商标 注册证编号/备案凭证编号 0 / 1024 医疗器械生产许可证/备案编号 0 / 100 产品技术要求编号 0 / 50 医疗器械分类 注册人名称 0 / 1024 结构及组成 0 / 1024 适用范围 0 / 1024 用法用量 0 / 1024 产品储存条件 0 / 1024 有效期 4 / 1024 注意事项 0 / ",
+        "labels": [
+          {
+            "text": "商品名称",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "商品名称补充语",
+            "cls": "_marketing-name-label_10sgg_9",
+            "selector": "div#row_id_productNameSupplement > div > div._error-message-wrapper_1x0sa_1 > div._marketing-name-wrapper_10sgg_5 > div._marketing-name-label_10sgg_9",
+            "required": false
+          },
+          {
+            "text": "完整名称效果:",
+            "cls": "suggest-name-label",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div._product-name-wrapper_8qp1n_5 > div._market-name-box_8qp1n_112 > div._final-name_8qp1n_122 > div.name-desc-demo > span.suggest-name-label",
+            "required": false
+          },
+          {
+            "text": "商品图片",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "点击上传图片",
+            "cls": "",
+            "selector": "div > div > div.yyfe-image-upload__wrap > div.roo-upload-container > div.roo-upload-load > label",
+            "required": false
+          },
+          {
+            "text": "商品类目",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "商品资质图",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "点击上传图片",
+            "cls": "",
+            "selector": "div > div > div.yyfe-image-upload__wrap > div.roo-upload-container > div.roo-upload-load > label",
+            "required": false
+          },
+          {
+            "text": "长期有效",
+            "cls": "roo-radio",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div._qua-date_1e6v1_5 > div._qua-date-item_1e6v1_5 > div.roo-radio-group._end-date-radio-group_1e6v1_10 > div._qua-date-title_1e6v1_21 > label.roo-radio",
+            "required": false
+          },
+          {
+            "text": "长期有效",
+            "cls": "custom-radio-label",
+            "selector": "div._qua-date_1e6v1_5 > div._qua-date-item_1e6v1_5 > div.roo-radio-group._end-date-radio-group_1e6v1_10 > div._qua-date-title_1e6v1_21 > label.roo-radio > span.custom-radio-label",
+            "required": false
+          },
+          {
+            "text": "商品营销主图",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "营销首图 点击上传图片",
+            "cls": "",
+            "selector": "div > div > div.yyfe-image-upload__wrap > div.roo-upload-container > div.roo-upload-load > label",
+            "required": false
+          },
+          {
+            "text": "店内分类",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "封面视频",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "商品最近有效期",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "产品名称",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "产地类型",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "品牌",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "商标",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "注册证编号/备案凭证编号",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "医疗器械生产许可证/备案编号",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "产品技术要求编号",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "医疗器械分类",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "注册人名称",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "结构及组成",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "适用范围",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "用法用量",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "产品储存条件",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "有效期",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "注意事项",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "不良反应",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "禁忌",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "型号",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "是否灭菌",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "温馨提示",
+            "cls": "control-label col-sm-3 offset-sm-0",
+            "selector": "div > div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > label.control-label.col-sm-3.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "图片详情",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "商品标签",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "力荐",
+            "cls": "roo-checkbox",
+            "selector": "div#row_id_labelList > div > div._error-message-wrapper_1x0sa_1 > div._container_ry223_5 > div.roo-checkbox-group._radioGroup_ry223_12 > label.roo-checkbox",
+            "required": false
+          },
+          {
+            "text": "力荐",
+            "cls": "custom-checkbox-label",
+            "selector": "div > div._error-message-wrapper_1x0sa_1 > div._container_ry223_5 > div.roo-checkbox-group._radioGroup_ry223_12 > label.roo-checkbox > span.custom-checkbox-label",
+            "required": false
+          },
+          {
+            "text": "售卖时间",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "时间不限",
+            "cls": "roo-radio",
+            "selector": "div#row_id_shippingTime > div > div._error-message-wrapper_1x0sa_1 > div._sale-time-container_1xfps_1.undefined.no-roo-error > div.roo-radio-group > label.roo-radio",
+            "required": false
+          },
+          {
+            "text": "时间不限",
+            "cls": "custom-radio-label",
+            "selector": "div > div._error-message-wrapper_1x0sa_1 > div._sale-time-container_1xfps_1.undefined.no-roo-error > div.roo-radio-group > label.roo-radio > span.custom-radio-label",
+            "required": false
+          },
+          {
+            "text": "自定义",
+            "cls": "roo-radio",
+            "selector": "div#row_id_shippingTime > div > div._error-message-wrapper_1x0sa_1 > div._sale-time-container_1xfps_1.undefined.no-roo-error > div.roo-radio-group > label.roo-radio",
+            "required": false
+          },
+          {
+            "text": "自定义",
+            "cls": "custom-radio-label",
+            "selector": "div > div._error-message-wrapper_1x0sa_1 > div._sale-time-container_1xfps_1.undefined.no-roo-error > div.roo-radio-group > label.roo-radio > span.custom-radio-label",
+            "required": false
+          },
+          {
+            "text": "限购规则",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "不限购",
+            "cls": "roo-radio",
+            "selector": "div > div._error-message-wrapper_1x0sa_1 > div._wrapper_mnp4e_1.no-roo-error > div._content_mnp4e_8 > div.roo-radio-group > label.roo-radio",
+            "required": false
+          },
+          {
+            "text": "不限购",
+            "cls": "custom-radio-label",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div._wrapper_mnp4e_1.no-roo-error > div._content_mnp4e_8 > div.roo-radio-group > label.roo-radio > span.custom-radio-label",
+            "required": false
+          },
+          {
+            "text": "限购",
+            "cls": "roo-radio",
+            "selector": "div > div._error-message-wrapper_1x0sa_1 > div._wrapper_mnp4e_1.no-roo-error > div._content_mnp4e_8 > div.roo-radio-group > label.roo-radio",
+            "required": false
+          },
+          {
+            "text": "限购",
+            "cls": "custom-radio-label",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div._wrapper_mnp4e_1.no-roo-error > div._content_mnp4e_8 > div.roo-radio-group > label.roo-radio > span.custom-radio-label",
+            "required": false
+          },
+          {
+            "text": "商品属性",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "优先使用四轮配送",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "是",
+            "cls": "roo-radio",
+            "selector": "div#row_id_priorityFourWheelDelivery > div > div._error-message-wrapper_1x0sa_1 > div._container_ry223_5 > div.roo-radio-group._radioGroup_ry223_12 > label.roo-radio",
+            "required": false
+          },
+          {
+            "text": "是",
+            "cls": "custom-radio-label",
+            "selector": "div > div._error-message-wrapper_1x0sa_1 > div._container_ry223_5 > div.roo-radio-group._radioGroup_ry223_12 > label.roo-radio > span.custom-radio-label",
+            "required": false
+          },
+          {
+            "text": "否",
+            "cls": "roo-radio",
+            "selector": "div#row_id_priorityFourWheelDelivery > div > div._error-message-wrapper_1x0sa_1 > div._container_ry223_5 > div.roo-radio-group._radioGroup_ry223_12 > label.roo-radio",
+            "required": false
+          },
+          {
+            "text": "否",
+            "cls": "custom-radio-label",
+            "selector": "div > div._error-message-wrapper_1x0sa_1 > div._container_ry223_5 > div.roo-radio-group._radioGroup_ry223_12 > label.roo-radio > span.custom-radio-label",
+            "required": false
+          },
+          {
+            "text": "上/下架",
+            "cls": "control-label col-sm-1 offset-sm-0",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > label.control-label.col-sm-1.offset-sm-0",
+            "required": false
+          },
+          {
+            "text": "上架",
+            "cls": "roo-radio",
+            "selector": "div#row_id_sellStatus > div > div._error-message-wrapper_1x0sa_1 > div._container_ry223_5 > div.roo-radio-group._radioGroup_ry223_12 > label.roo-radio",
+            "required": false
+          },
+          {
+            "text": "上架",
+            "cls": "custom-radio-label",
+            "selector": "div > div._error-message-wrapper_1x0sa_1 > div._container_ry223_5 > div.roo-radio-group._radioGroup_ry223_12 > label.roo-radio > span.custom-radio-label",
+            "required": false
+          },
+          {
+            "text": "下架",
+            "cls": "roo-radio",
+            "selector": "div#row_id_sellStatus > div > div._error-message-wrapper_1x0sa_1 > div._container_ry223_5 > div.roo-radio-group._radioGroup_ry223_12 > label.roo-radio",
+            "required": false
+          },
+          {
+            "text": "下架",
+            "cls": "custom-radio-label",
+            "selector": "div > div._error-message-wrapper_1x0sa_1 > div._container_ry223_5 > div.roo-radio-group._radioGroup_ry223_12 > label.roo-radio > span.custom-radio-label",
+            "required": false
+          },
+          {
+            "text": "申报新属性值",
+            "cls": "col-md-3 offset-md-0 roo-grid-order-md-0 roo-grid-pull-md-0 roo-grid-push-md-0 roo-form-pro-item-label",
+            "selector": "div.roo-drawer-body > form.roo-form-pro.roo-form-pro-horizontal.roo-form-pro-normal > div._attributeValueApplyForm_11cgr_5 > div.roo-form-pro-item.textarea-attr-new > div.row.roo-form-pro-item-row > div.col-md-3.offset-md-0.roo-grid-order-md-0",
+            "required": false
+          },
+          {
+            "text": "申报新属性值",
+            "cls": "roo-form-pro-item-required",
+            "selector": "form.roo-form-pro.roo-form-pro-horizontal.roo-form-pro-normal > div._attributeValueApplyForm_11cgr_5 > div.roo-form-pro-item.textarea-attr-new > div.row.roo-form-pro-item-row > div.col-md-3.offset-md-0.roo-grid-order-md-0 > label.roo-form-pro-item-required",
+            "required": false
+          },
+          {
+            "text": "举证图片",
+            "cls": "col-md-3 offset-md-0 roo-grid-order-md-0 roo-grid-pull-md-0 roo-grid-push-md-0 roo-form-pro-item-label",
+            "selector": "div.roo-drawer-body > form.roo-form-pro.roo-form-pro-horizontal.roo-form-pro-normal > div._attributeValueApplyForm_11cgr_5 > div.roo-form-pro-item > div.row.roo-form-pro-item-row > div.col-md-3.offset-md-0.roo-grid-order-md-0",
+            "required": false
+          },
+          {
+            "text": "举证图片",
+            "cls": "roo-form-pro-item-required",
+            "selector": "form.roo-form-pro.roo-form-pro-horizontal.roo-form-pro-normal > div._attributeValueApplyForm_11cgr_5 > div.roo-form-pro-item > div.row.roo-form-pro-item-row > div.col-md-3.offset-md-0.roo-grid-order-md-0 > label.roo-form-pro-item-required",
+            "required": false
+          },
+          {
+            "text": "点击上传图片",
+            "cls": "",
+            "selector": "div > div > div.yyfe-image-upload__wrap > div.roo-upload-container > div.roo-upload-load > label",
+            "required": false
+          },
+          {
+            "text": "申报理由",
+            "cls": "col-md-3 offset-md-0 roo-grid-order-md-0 roo-grid-pull-md-0 roo-grid-push-md-0 roo-form-pro-item-label",
+            "selector": "div.roo-drawer-body > form.roo-form-pro.roo-form-pro-horizontal.roo-form-pro-normal > div._attributeValueApplyForm_11cgr_5 > div.roo-form-pro-item.textarea-attr-new > div.row.roo-form-pro-item-row > div.col-md-3.offset-md-0.roo-grid-order-md-0",
+            "required": false
+          },
+          {
+            "text": "申报理由",
+            "cls": "",
+            "selector": "form.roo-form-pro.roo-form-pro-horizontal.roo-form-pro-normal > div._attributeValueApplyForm_11cgr_5 > div.roo-form-pro-item.textarea-attr-new > div.row.roo-form-pro-item-row > div.col-md-3.offset-md-0.roo-grid-order-md-0 > label",
+            "required": false
+          }
+        ],
+        "interesting": [
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "品牌+品名+售卖规格品牌，最多45字",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "div._sp-title-container_8qp1n_20 > div._sp-title-selector_8qp1n_96 > div._sug-selector_qymla_1 > div > div.roo-input-group.has-icon > input.roo-input"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "建议展示带UPC图 点击上传图片",
+            "cls": "",
+            "selector": "div#guide_71dd6f50 > div._error-message-wrapper_1x0sa_1 > div._image-upload-container_awg7s_5 > div.yyfe-image-upload > div > div"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请搜索或点击选择至末级类目",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "div._pure-cascader_17u26_5 > div > div.dropdown > div > div.roo-cascader.roo-input-group.has-icon > input.roo-input"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "详见包装",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000159 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "详见包装",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000080 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "取消",
+            "cls": "roo-btn roo-btn-default roo-btn-lg roo-btn-normal _cancel-btn_ief1c_96",
+            "selector": "div.App > div > div._product-detail-wrapper_ief1c_5 > div._footer_ief1c_67 > div._right_ief1c_96 > button.roo-btn.roo-btn-default.roo-btn-lg"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "确认保存",
+            "cls": "roo-btn roo-btn-primary roo-btn-lg roo-btn-normal",
+            "selector": "div.App > div > div._product-detail-wrapper_ief1c_5 > div._footer_ief1c_67 > div._right_ief1c_96 > button.roo-btn.roo-btn-primary.roo-btn-lg"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "取消",
+            "cls": "roo-btn roo-btn-default roo-btn-normal",
+            "selector": "body > div.roo-drawer-portal > div.roo-drawer._drawerForApply_9khve_5 > div.roo-drawer-footer > div._footer_9khve_15 > button.roo-btn.roo-btn-default.roo-btn-normal"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "确定",
+            "cls": "roo-btn roo-btn-primary roo-btn-normal",
+            "selector": "body > div.roo-drawer-portal > div.roo-drawer._drawerForApply_9khve_5 > div.roo-drawer-footer > div._footer_9khve_15 > button.roo-btn.roo-btn-primary.roo-btn-normal"
+          }
+        ],
+        "controls": [
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "品牌+品名+售卖规格品牌，最多45字",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "div._sp-title-container_8qp1n_20 > div._sp-title-selector_8qp1n_96 > div._sug-selector_qymla_1 > div > div.roo-input-group.has-icon > input.roo-input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "商品名称补充语，最多15个字",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div._marketing-name-wrapper_10sgg_5 > div._marketing-name_10sgg_5 > div > div.roo-input-group.has-icon > input.roo-input"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "前置补充语",
+            "cls": "roo-btn roo-btn-link roo-btn-link-brand roo-btn-normal highlight-text suggest-name-btn",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div._product-name-wrapper_8qp1n_5 > div._market-name-box_8qp1n_112 > div._final-name_8qp1n_122 > div.name-desc-demo > button.roo-btn.roo-btn-link.roo-btn-link-brand"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "*正面图展示位 主图 1",
+            "cls": "",
+            "selector": "div#guide_71dd6f50 > div._error-message-wrapper_1x0sa_1 > div._image-upload-container_awg7s_5 > div.yyfe-image-upload > div > div"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "建议展示背面图 2",
+            "cls": "",
+            "selector": "div#guide_71dd6f50 > div._error-message-wrapper_1x0sa_1 > div._image-upload-container_awg7s_5 > div.yyfe-image-upload > div > div"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "建议展示侧面图 3",
+            "cls": "",
+            "selector": "div#guide_71dd6f50 > div._error-message-wrapper_1x0sa_1 > div._image-upload-container_awg7s_5 > div.yyfe-image-upload > div > div"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "建议展示侧面图 4",
+            "cls": "",
+            "selector": "div#guide_71dd6f50 > div._error-message-wrapper_1x0sa_1 > div._image-upload-container_awg7s_5 > div.yyfe-image-upload > div > div"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "建议展示带UPC图 点击上传图片",
+            "cls": "",
+            "selector": "div#guide_71dd6f50 > div._error-message-wrapper_1x0sa_1 > div._image-upload-container_awg7s_5 > div.yyfe-image-upload > div > div"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "点击上传图片",
+            "cls": "roo-btn roo-btn-primary roo-btn-normal yyfe-image-upload__button",
+            "selector": "div > div.yyfe-image-upload__wrap > div.roo-upload-container > div.roo-upload-load > label > button.roo-btn.roo-btn-primary.roo-btn-normal"
+          },
+          {
+            "tag": "input",
+            "type": "file",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "",
+            "selector": "div > div > div.yyfe-image-upload__wrap > div.roo-upload-container > div.roo-upload-load > input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请搜索或点击选择至末级类目",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "div._pure-cascader_17u26_5 > div > div.dropdown > div > div.roo-cascader.roo-input-group.has-icon > input.roo-input"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "点击上传图片",
+            "cls": "",
+            "selector": "div > div._error-message-wrapper_1x0sa_1 > div._image-upload-container_awg7s_5 > div.yyfe-image-upload > div > div"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "点击上传图片",
+            "cls": "roo-btn roo-btn-primary roo-btn-normal yyfe-image-upload__button",
+            "selector": "div > div.yyfe-image-upload__wrap > div.roo-upload-container > div.roo-upload-load > label > button.roo-btn.roo-btn-primary.roo-btn-normal"
+          },
+          {
+            "tag": "input",
+            "type": "file",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "",
+            "selector": "div > div > div.yyfe-image-upload__wrap > div.roo-upload-container > div.roo-upload-load > input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请选择",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "div._qua-date_1e6v1_5 > div._qua-date-item_1e6v1_5 > div.roo-input-wrap > div > div.roo-input-group.has-icon > input.roo-input"
+          },
+          {
+            "tag": "input",
+            "type": "radio",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "roo-radio-input",
+            "selector": "div._qua-date_1e6v1_5 > div._qua-date-item_1e6v1_5 > div.roo-radio-group._end-date-radio-group_1e6v1_10 > div._end-date-radio_1e6v1_10 > label.roo-radio > input.roo-radio-input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请选择",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "label.roo-radio > span.custom-radio-label > div.roo-input-wrap > div > div.roo-input-group.has-icon > input.roo-input"
+          },
+          {
+            "tag": "input",
+            "type": "radio",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "roo-radio-input",
+            "selector": "div._qua-date_1e6v1_5 > div._qua-date-item_1e6v1_5 > div.roo-radio-group._end-date-radio-group_1e6v1_10 > div._qua-date-title_1e6v1_21 > label.roo-radio > input.roo-radio-input"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "营销首图 点击上传图片",
+            "cls": "roo-btn roo-btn-primary roo-btn-normal yyfe-image-upload__button",
+            "selector": "div > div.yyfe-image-upload__wrap > div.roo-upload-container > div.roo-upload-load > label > button.roo-btn.roo-btn-primary.roo-btn-normal"
+          },
+          {
+            "tag": "input",
+            "type": "file",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "",
+            "selector": "div > div > div.yyfe-image-upload__wrap > div.roo-upload-container > div.roo-upload-load > input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请选择",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div > div > div.dropdown > div.roo-cascader.roo-input-group.has-icon > input.roo-input"
+          },
+          {
+            "tag": "input",
+            "type": "file",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "",
+            "selector": "div._product-video-container_1lufx_54 > div._video-wrapper-tooltip_1lufx_58 > div._video-wrapper-tooltip_1lufx_58 > div._wrapper_uxzel_5 > div._content_uxzel_11._pointer_uxzel_116 > input"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-tag roo-input-md",
+            "selector": "div.roo-tableNew-title > div._batch-edit_1c8bm_233 > div._filter-attr_1c8bm_254 > div.dropdown._attr-selector_1c8bm_257 > div.roo-input-group.has-icon > div.roo-input.roo-input-tag.roo-input-md"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "全部规格",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "div._filter-attr_1c8bm_254 > div.dropdown._attr-selector_1c8bm_257 > div.roo-input-group.has-icon > div.roo-input.roo-input-tag.roo-input-md > div.tags-box > input.roo-input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "价格",
+            "aria": "",
+            "text": "",
+            "cls": "",
+            "selector": "div._atom-component_1c8bm_293 > span > div.roo-input-number-default.roo-input-number > div.roo-input-number-wrapper > div.roo-input-number-container > input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "库存",
+            "aria": "",
+            "text": "",
+            "cls": "",
+            "selector": "div._atom-component_1c8bm_293 > span > div.roo-input-number-default.roo-input-number > div.roo-input-number-wrapper > div.roo-input-number-container > input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "重量",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input _atom-component_1c8bm_293",
+            "selector": "div.form-group.row > div.form-group-content.col-sm-12.offset-sm-0 > div._error-message-wrapper_1x0sa_1 > div > div > input.roo-input._atom-component_1c8bm_293"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "店内码/货号",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input _atom-component_1c8bm_293",
+            "selector": "div.form-group.row > div.form-group-content.col-sm-12.offset-sm-0 > div._error-message-wrapper_1x0sa_1 > div > div > input.roo-input._atom-component_1c8bm_293"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "货架码/位置",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input _atom-component_1c8bm_293",
+            "selector": "div.form-group.row > div.form-group-content.col-sm-12.offset-sm-0 > div._error-message-wrapper_1x0sa_1 > div > div > input.roo-input._atom-component_1c8bm_293"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "批量修改",
+            "cls": "roo-btn roo-btn-primary disabled roo-btn-normal _batch-submit_1c8bm_305",
+            "selector": "div.roo-tableNew-wrapper._attr-table_1c8bm_1 > div > div.roo-tableNew.roo-tableNew-bordered.roo-tableNew-fixed-header > div.roo-tableNew-title > div._batch-edit_1c8bm_233 > button.roo-btn.roo-btn-primary.disabled"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0 > td.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last > div._error-message-wrapper_1x0sa_1 > div > div > input.roo-input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0 > td.roo-tableNew-cell > div._error-message-wrapper_1x0sa_1 > div > div > input.roo-input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div > div.roo-input-number-default.roo-input-number.roo-input-number-vertical > div.roo-input-number-wrapper > div.roo-input-number-container > input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "",
+            "selector": "td.roo-tableNew-cell > div._error-message-wrapper_1x0sa_1 > div.roo-input-number-default.roo-input-number.roo-input-number-vertical > div.roo-input-number-wrapper > div.roo-input-number-container > input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div.roo-input-group-compact > div > div > div > input.roo-input"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-md",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div.roo-input-group-compact > div > div.dropdown > div.roo-input-group.has-icon > div.roo-input.roo-input-md"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请选择",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input roo-input-md",
+            "selector": "div.roo-input-group-compact > div > div.dropdown > div.roo-input-group.has-icon > div.roo-input.roo-input-md > input.roo-input.roo-input.roo-input-md"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0 > td.roo-tableNew-cell > div._error-message-wrapper_1x0sa_1 > div > div > input.roo-input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0 > td.roo-tableNew-cell > div._error-message-wrapper_1x0sa_1 > div > div > input.roo-input"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "删除",
+            "cls": "roo-btn roo-btn-link roo-btn-link-brand roo-btn-normal _op-btn_1c8bm_25",
+            "selector": "div.roo-tableNew-body > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0 > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first > button.roo-btn.roo-btn-link.roo-btn-link-brand"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "上移",
+            "cls": "roo-btn roo-btn-link roo-btn-link-brand disabled roo-btn-normal _op-btn_1c8bm_25",
+            "selector": "div.roo-tableNew-body > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0 > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first > button.roo-btn.roo-btn-link.roo-btn-link-brand"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "下移",
+            "cls": "roo-btn roo-btn-link roo-btn-link-brand roo-btn-normal _op-btn_1c8bm_25",
+            "selector": "div.roo-tableNew-body > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0 > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first > button.roo-btn.roo-btn-link.roo-btn-link-brand"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even > td.roo-tableNew-cell.roo-tableNew-cell-fix-left.roo-tableNew-cell-fix-left-last > div._error-message-wrapper_1x0sa_1 > div > div > input.roo-input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even > td.roo-tableNew-cell > div._error-message-wrapper_1x0sa_1 > div > div > input.roo-input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div > div.roo-input-number-default.roo-input-number.roo-input-number-vertical > div.roo-input-number-wrapper > div.roo-input-number-container > input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "",
+            "selector": "td.roo-tableNew-cell > div._error-message-wrapper_1x0sa_1 > div.roo-input-number-default.roo-input-number.roo-input-number-vertical > div.roo-input-number-wrapper > div.roo-input-number-container > input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div.roo-input-group-compact > div > div > div > input.roo-input"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-md",
+            "selector": "div._error-message-wrapper_1x0sa_1 > div.roo-input-group-compact > div > div.dropdown > div.roo-input-group.has-icon > div.roo-input.roo-input-md"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请选择",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input roo-input-md",
+            "selector": "div.roo-input-group-compact > div > div.dropdown > div.roo-input-group.has-icon > div.roo-input.roo-input-md > input.roo-input.roo-input.roo-input-md"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even > td.roo-tableNew-cell > div._error-message-wrapper_1x0sa_1 > div > div > input.roo-input"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even > td.roo-tableNew-cell > div._error-message-wrapper_1x0sa_1 > div > div > input.roo-input"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "删除",
+            "cls": "roo-btn roo-btn-link roo-btn-link-brand roo-btn-normal _op-btn_1c8bm_25",
+            "selector": "div.roo-tableNew-body > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first > button.roo-btn.roo-btn-link.roo-btn-link-brand"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "上移",
+            "cls": "roo-btn roo-btn-link roo-btn-link-brand roo-btn-normal _op-btn_1c8bm_25",
+            "selector": "div.roo-tableNew-body > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first > button.roo-btn.roo-btn-link.roo-btn-link-brand"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "下移",
+            "cls": "roo-btn roo-btn-link roo-btn-link-brand disabled roo-btn-normal _op-btn_1c8bm_25",
+            "selector": "div.roo-tableNew-body > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even > td.roo-tableNew-cell.roo-tableNew-cell-fix-right.roo-tableNew-cell-fix-right-first > button.roo-btn.roo-btn-link.roo-btn-link-brand"
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "+添加规格",
+            "cls": "roo-btn roo-btn-link roo-btn-link-brand roo-btn-normal",
+            "selector": "div#row_id_skuList > div > div._error-message-wrapper_1x0sa_1 > button.roo-btn.roo-btn-link.roo-btn-link-brand"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请选择时间",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input",
+            "selector": "div#row_id_expirationDate > div > div._error-message-wrapper_1x0sa_1 > div.roo-input-wrap > div.roo-input-group.has-icon > input.roo-input"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "详见包装",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000159 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-md",
+            "selector": "span#row_id_1200000085 > div > div.dropdown > div.roo-input-group.has-icon > div.roo-input.roo-input-md"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请选择",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input roo-input-md",
+            "selector": "span#row_id_1200000085 > div > div.dropdown > div.roo-input-group.has-icon > div.roo-input.roo-input-md > input.roo-input.roo-input.roo-input-md"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-md",
+            "selector": "span#row_id_1200000088 > div > div.dropdown > div.roo-input-group.has-icon > div.roo-input.roo-input-md"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请选择",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input roo-input-md",
+            "selector": "span#row_id_1200000088 > div > div.dropdown > div.roo-input-group.has-icon > div.roo-input.roo-input-md > input.roo-input.roo-input.roo-input-md"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input disabled roo-input-md",
+            "selector": "span#row_id_1200004423 > div > span > div.dropdown > div.roo-input-group.has-icon > div.roo-input.disabled.roo-input-md"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": " ",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input disabled roo-input-md",
+            "selector": "div > span > div.dropdown > div.roo-input-group.has-icon > div.roo-input.disabled.roo-input-md > input.roo-input.roo-input.disabled"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000313 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000314 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000171 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-md",
+            "selector": "span#row_id_1200000233 > div > div.dropdown > div.roo-input-group.has-icon > div.roo-input.roo-input-md"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请选择",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input roo-input-md",
+            "selector": "span#row_id_1200000233 > div > div.dropdown > div.roo-input-group.has-icon > div.roo-input.roo-input-md > input.roo-input.roo-input.roo-input-md"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000079 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000076 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000073 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000017 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000075 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "详见包装",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000080 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000005 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000013 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000010 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "textarea",
+            "type": "",
+            "name": "",
+            "placeholder": "仅支持输入中文、字母、数字、标点符号(含表情)",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-textarea",
+            "selector": "span#row_id_1200000370 > div.roo-input-textarea-wrapper > div > textarea.roo-input.roo-input-textarea"
+          },
+          {
+            "tag": "div",
+            "type": "",
+            "name": "",
+            "placeholder": "",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input-md",
+            "selector": "span#row_id_1200254201 > div > div.dropdown > div.roo-input-group.has-icon > div.roo-input.roo-input-md"
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "",
+            "placeholder": "请选择",
+            "aria": "",
+            "text": "",
+            "cls": "roo-input roo-input roo-input-md",
+            "selector": "span#row_id_1200254201 > div > div.dropdown > div.roo-input-group.has-icon > div.roo-input.roo-input-md > input.roo-input.roo-input.roo-input-md"
+          }
+        ],
+        "errors": [
+          {
+            "text": "商品名称补充语 完整名称效果: 弘生医用一次性脱脂纱布块包扎灭菌消毒医疗外科伤口包扎绷带敷料 前置补充语",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_spTitle > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "商品名称补充语",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_productNameSupplement > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "*正面图展示位 主图 1 建议展示背面图 2 建议展示侧面图 3 建议展示侧面图 4 建议展示带UPC图 点击上传图片",
+            "cls": "form-group-content col-sm-10 offset-sm-0 has-error",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > div.form-group-content.col-sm-10.offset-sm-0"
+          },
+          {
+            "text": "*正面图展示位 主图 1 建议展示背面图 2 建议展示侧面图 3 建议展示侧面图 4 建议展示带UPC图 点击上传图片",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#guide_71dd6f50 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "*",
+            "cls": "yyfe-error",
+            "selector": "div.yyfe-image-upload > div > div > div.yyfe-image-upload__wrap > div > span.yyfe-error"
+          },
+          {
+            "text": "点击上传图片",
+            "cls": "form-group-content col-sm-10 offset-sm-0 has-error",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > div.form-group-content.col-sm-10.offset-sm-0"
+          },
+          {
+            "text": "点击上传图片",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_quaPictures > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "批准日期 有效期至 长期有效",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_quaApprovalDate > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "营销首图 点击上传图片",
+            "cls": "form-group-content col-sm-10 offset-sm-0 has-error",
+            "selector": "div > div > div.detail-card > div > div.form-group.row > div.form-group-content.col-sm-10.offset-sm-0"
+          },
+          {
+            "text": "营销首图 点击上传图片",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_marketingPicture > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "上传视频",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_video > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "系统将默认排序为第一个规格的售价作为展示给用户的主价格；删除规格将影响商品的历史销量；点击查看具体规则 ¥ 批量修改 售卖规格 条形码 价格 库存 重量 店内码",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_skuList > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "¥",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._skus_1c8bm_270 > form > div > div.form-group.row > div.form-group-content.col-sm-12.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "¥",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div.roo-tableNew-body > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0 > td.roo-tableNew-cell > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "约",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0 > td.roo-tableNew-cell > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "¥",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div.roo-tableNew-body > table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even > td.roo-tableNew-cell > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "约",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "table > tbody.roo-tableNew-tbody > tr.roo-tableNew-row.roo-tableNew-row-level-0.roo-tableNew-row--even > td.roo-tableNew-cell > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "重要属性2/2 填写完整商品才能上架售卖 产品名称 4 / 50 产地类型 其他属性2/18 收起 品牌 商标 注册证编号/备案凭证编号 0 / 1024 医疗",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_normalAttributesValueMap > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "4 / 50",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "0 / 1024",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "0 / 100",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "0 / 50",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "0 / 1024",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "0 / 1024",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "0 / 1024",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "0 / 1024",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "0 / 1024",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "4 / 1024",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "0 / 1024",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "0 / 1024",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "0 / 1024",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "0 / 99",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "74 / 1024",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div._category-attr-list_jlwux_1 > div._attr-row-container_jlwux_32 > div._attr-item_jlwux_36 > div.form-group.row > div.form-group-content.col-sm-9.offset-sm-0 > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "+上传图片 建议图片宽度≥640像素，高度≤960像素；单张图片2M以内，最多可上传20张。 温馨提示：此处上传内容后，将立即在用户端生效。因此，我们强烈建议您",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_pictureContentList > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "力荐",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_labelList > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "时间不限 自定义",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_shippingTime > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "时间不限 自定义",
+            "cls": "_sale-time-container_1xfps_1 undefined no-roo-error",
+            "selector": "div#row_id_shippingTime > div > div._error-message-wrapper_1x0sa_1 > div._sale-time-container_1xfps_1.undefined.no-roo-error"
+          },
+          {
+            "text": "不限购 限购",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_limitSale > div > div._error-message-wrapper_1x0sa_1"
+          },
+          {
+            "text": "不限购 限购",
+            "cls": "_wrapper_mnp4e_1 no-roo-error",
+            "selector": "div#row_id_limitSale > div > div._error-message-wrapper_1x0sa_1 > div._wrapper_mnp4e_1.no-roo-error"
+          },
+          {
+            "text": "添加属性",
+            "cls": "_error-message-wrapper_1x0sa_1",
+            "selector": "div#row_id_attributeList > div > div._error-message-wrapper_1x0sa_1"
+          }
+        ]
+      }
+    }
+  ]
+}

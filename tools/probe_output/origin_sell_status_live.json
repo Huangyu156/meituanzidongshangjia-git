@@ -1,0 +1,22 @@
+{
+  "url": "https://yiyao.meituan.com/page/product/detail/product/24835243897/edit?spuId=24835243897&queryFrom=4&wmPoiId=32105909&region_id=1000341200&region_version=1773036601",
+  "origin": {
+    "label": "产地类型",
+    "text": "产地类型",
+    "html": "<div class=\"form-group row\"><label class=\"control-label col-sm-3 offset-sm-0\" for=\"1200000085\"><div class=\"_requiredLabel_jlwux_44\"><i class=\"roo-icon roo-iconfont _required-icon_jlwux_48\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\"><use xlink:href=\"#icon-ai_product_require\"></use></svg></i>产地类型</div></label><div class=\"form-group-content col-sm-9 offset-sm-0\"><div class=\"_error-message-wrapper_1x0sa_1\"><span id=\"row_id_1200000085\"><div><div class=\"dropdown\" style=\"width: 100%;\"><div class=\"roo-input-group has-icon\"><div class=\"roo-input roo-input-md\" style=\"overflow: hidden; padding: 0px;\"><input autocomplete=\"off\" type=\"text\" class=\"roo-input roo-input roo-input-md\" placeholder=\"请选择\" value=\"国产\" style=\"flex-basis: 0px; min-width: 20px; border: 0px;\"></div><i class=\"roo-icon addon-icon roo-icon-chevron-down\"></i></div></div></div></span></div></div></div>",
+    "inputs": [
+      {
+        "value": "国产",
+        "placeholder": "请选择",
+        "checked": false,
+        "type": "text",
+        "className": "roo-input roo-input roo-input-md"
+      }
+    ]
+  },
+  "sellStatus": {
+    "text": "上架 下架",
+    "html": "<div id=\"row_id_sellStatus\" data-field-key=\"sellStatus\" style=\"display: block;\"><div style=\"width: 400px;\"><div class=\"_error-message-wrapper_1x0sa_1\"><div class=\"_container_ry223_5\"><div class=\"roo-radio-group _radioGroup_ry223_12\"><label class=\"roo-radio\" title=\"上架\"><input type=\"radio\" class=\"roo-radio-input\" value=\"0\"><span class=\"custom-radio\"></span><span class=\"custom-radio-label\">上架</span></label><label class=\"roo-radio\" title=\"下架\"><input type=\"radio\" class=\"roo-radio-input\" value=\"1\" checked=\"\"><span class=\"custom-radio\"></span><span class=\"custom-radio-label\">下架</span></label></div></div></div></div></div>"
+  },
+  "visibleDomestic": []
+}

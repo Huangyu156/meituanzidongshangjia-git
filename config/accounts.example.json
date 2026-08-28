@@ -1,0 +1,40 @@
+{
+  "accounts": [
+    {
+      "id": "A",
+      "name": "门店一（主号）",
+      "enabled": true,
+      "profile_dir": "%LOCALAPPDATA%\\MeituanLister\\ChromeProfile-A",
+      "cdp_port": 9222,
+      "categories": [],
+      "credential": { "mode": "profile" },
+      "after_account_delay_seconds": 0,
+      "slider_retry": 3,
+      "slider_wait_human": 30
+    },
+    {
+      "id": "B",
+      "name": "门店二",
+      "enabled": true,
+      "profile_dir": "%LOCALAPPDATA%\\MeituanLister\\ChromeProfile-B",
+      "cdp_port": 9223,
+      "categories": [],
+      "credential": { "mode": "browser_saved" },
+      "after_account_delay_seconds": 60,
+      "slider_retry": 5,
+      "slider_wait_human": 60
+    }
+  ],
+  "policy": {
+    "on_login_failure": "skip",
+    "on_manual_block": "skip",
+    "on_account_crash_retry": 2,
+    "between_accounts_delay_seconds": 60,
+    "global_timeout_minutes": 240,
+    "list_tab": "已下架",
+    "on_slider_failure": "retry",
+    "auto_retry_login": true,
+    "schedule_enabled": false,
+    "schedule_cron": "0 9 * * 1-5"
+  }
+}

@@ -1,0 +1,907 @@
+{
+  "mode": "list",
+  "page": {
+    "title": "美团买药.商家中心",
+    "url": "https://yiyao.meituan.com/main/frame#/page/home"
+  },
+  "frames": [
+    {
+      "frame": "main",
+      "data": {
+        "url": "https://yiyao.meituan.com/main/frame#/page/home",
+        "title": "美团买药.商家中心",
+        "bodyTextSample": "AI小医管家 健享美年健康生活馆（阜阳店） 仅接受预订 mt567745qp 99+ 首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看经营 经营指导 经营首页 需求洞察 商品分析 营销分析 新 流量分析 顾客分析 服务分析 服务分 报表下载 上品激励 增客流 门店推广 优货盘 商品管理 商品列表 批量管理 商品审核 新 商品体检 商品违规 医保业务 新 促转化 营销活动 销量机会 新 美团追补 新 活动提报 店铺活动 我的活动 活动管理 精准营销 营销分析 新 提效能 账号管理 账号设置 财务管理 账单对账 财务统计 订单",
+        "iframes": [
+          {
+            "src": "",
+            "id": "hashframe",
+            "name": "hashframe",
+            "className": "",
+            "selector": "iframe#hashframe"
+          },
+          {
+            "src": "",
+            "id": "",
+            "name": "",
+            "className": "",
+            "selector": "div:nth-of-type(7) > div.boo-modal-wrap.boo-modal-hidden.big-img-modal:nth-of-type(2) > div.boo-modal > div.boo-modal-content > div.boo-modal-body > iframe"
+          }
+        ],
+        "tables": [
+          {
+            "tag": "button",
+            "className": "btn btn-primary btn-sm btn-stable pull-right",
+            "id": "",
+            "rows": 0,
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-right.posr:nth-of-type(2) > div.wm-im-chat-enter.posa:nth-of-type(3) > div.send-message.clearfix:nth-of-type(4) > button.btn.btn-primary.btn-sm",
+            "sampleRowAttrs": {},
+            "sampleCells": []
+          },
+          {
+            "tag": "div",
+            "className": "transfer-table",
+            "id": "",
+            "rows": 2,
+            "selector": "div.transfer-account:nth-of-type(5) > div.boo-modal-wrap.boo-modal-hidden:nth-of-type(2) > div.boo-modal > div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div.transfer-table",
+            "sampleRowAttrs": {},
+            "sampleCells": [
+              {
+                "i": 0,
+                "text": "客服账号",
+                "className": "boo-table-column-left",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1)"
+              },
+              {
+                "i": 1,
+                "text": "正在接待用户数",
+                "className": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2)"
+              },
+              {
+                "i": 2,
+                "text": "操作",
+                "className": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3)"
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "className": "acct-table boo-table-wrapper",
+            "id": "",
+            "rows": 2,
+            "selector": "div.boo-modal-wrap.boo-modal-hidden:nth-of-type(2) > div.boo-modal > div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper",
+            "sampleRowAttrs": {},
+            "sampleCells": [
+              {
+                "i": 0,
+                "text": "客服账号",
+                "className": "boo-table-column-left",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1)"
+              },
+              {
+                "i": 1,
+                "text": "正在接待用户数",
+                "className": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2)"
+              },
+              {
+                "i": 2,
+                "text": "操作",
+                "className": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3)"
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "className": "boo-table boo-table-default boo-table-stripe",
+            "id": "",
+            "rows": 2,
+            "selector": "div.boo-modal > div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe",
+            "sampleRowAttrs": {},
+            "sampleCells": [
+              {
+                "i": 0,
+                "text": "客服账号",
+                "className": "boo-table-column-left",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1)"
+              },
+              {
+                "i": 1,
+                "text": "正在接待用户数",
+                "className": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2)"
+              },
+              {
+                "i": 2,
+                "text": "操作",
+                "className": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3)"
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "className": "boo-table-header",
+            "id": "",
+            "rows": 1,
+            "selector": "div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1)",
+            "sampleRowAttrs": {},
+            "sampleCells": [
+              {
+                "i": 0,
+                "text": "客服账号",
+                "className": "boo-table-column-left",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1)"
+              },
+              {
+                "i": 1,
+                "text": "正在接待用户数",
+                "className": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2)"
+              },
+              {
+                "i": 2,
+                "text": "操作",
+                "className": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3)"
+              }
+            ]
+          },
+          {
+            "tag": "table",
+            "className": "",
+            "id": "",
+            "rows": 1,
+            "selector": "div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table",
+            "sampleRowAttrs": {},
+            "sampleCells": [
+              {
+                "i": 0,
+                "text": "客服账号",
+                "className": "boo-table-column-left",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1)"
+              },
+              {
+                "i": 1,
+                "text": "正在接待用户数",
+                "className": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2)"
+              },
+              {
+                "i": 2,
+                "text": "操作",
+                "className": "boo-table-column-center",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3)"
+              }
+            ]
+          },
+          {
+            "tag": "th",
+            "className": "boo-table-column-left",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1)",
+            "sampleRowAttrs": {},
+            "sampleCells": []
+          },
+          {
+            "tag": "div",
+            "className": "boo-table-cell",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-left:nth-of-type(1) > div.boo-table-cell",
+            "sampleRowAttrs": {},
+            "sampleCells": []
+          },
+          {
+            "tag": "th",
+            "className": "boo-table-column-center",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2)",
+            "sampleRowAttrs": {},
+            "sampleCells": []
+          },
+          {
+            "tag": "div",
+            "className": "boo-table-cell",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(2) > div.boo-table-cell",
+            "sampleRowAttrs": {},
+            "sampleCells": []
+          },
+          {
+            "tag": "th",
+            "className": "boo-table-column-center",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3)",
+            "sampleRowAttrs": {},
+            "sampleCells": []
+          },
+          {
+            "tag": "div",
+            "className": "boo-table-cell",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-table-header:nth-of-type(1) > table > thead > tr > th.boo-table-column-center:nth-of-type(3) > div.boo-table-cell",
+            "sampleRowAttrs": {},
+            "sampleCells": []
+          },
+          {
+            "tag": "div",
+            "className": "boo-table-body",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-body:nth-of-type(2)",
+            "sampleRowAttrs": {},
+            "sampleCells": []
+          },
+          {
+            "tag": "table",
+            "className": "",
+            "id": "",
+            "rows": 0,
+            "selector": "div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-body:nth-of-type(2) > table",
+            "sampleRowAttrs": {},
+            "sampleCells": []
+          },
+          {
+            "tag": "tbody",
+            "className": "boo-table-tbody",
+            "id": "",
+            "rows": 0,
+            "selector": "div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-body:nth-of-type(2) > table > tbody.boo-table-tbody",
+            "sampleRowAttrs": {},
+            "sampleCells": []
+          },
+          {
+            "tag": "div",
+            "className": "boo-table-tip",
+            "id": "",
+            "rows": 1,
+            "selector": "div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-tip:nth-of-type(3)",
+            "sampleRowAttrs": {},
+            "sampleCells": [
+              {
+                "i": 0,
+                "text": "暂无数据",
+                "className": "",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-tip:nth-of-type(3) > table > tbody > tr > td"
+              }
+            ]
+          },
+          {
+            "tag": "table",
+            "className": "",
+            "id": "",
+            "rows": 1,
+            "selector": "div.boo-modal-body:nth-of-type(2) > div.transfer-table > div.acct-table.boo-table-wrapper > div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-tip:nth-of-type(3) > table",
+            "sampleRowAttrs": {},
+            "sampleCells": [
+              {
+                "i": 0,
+                "text": "暂无数据",
+                "className": "",
+                "selector": "div.boo-table.boo-table-default.boo-table-stripe > div.boo-table-tip:nth-of-type(3) > table > tbody > tr > td"
+              }
+            ]
+          }
+        ],
+        "tabs": [
+          {
+            "tag": "div",
+            "text": "AI小医管家 健享美年健康生活馆（阜阳店） 仅接受预订 mt567745qp 99+ 首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保",
+            "role": "",
+            "className": "root",
+            "id": "root",
+            "href": "",
+            "data": {},
+            "selector": "div#root"
+          },
+          {
+            "tag": "div",
+            "text": "AI小医管家 健享美年健康生活馆（阜阳店） 仅接受预订 mt567745qp 99+ 首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保",
+            "role": "",
+            "className": "root-container",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div#root > div.root-container:nth-of-type(2)"
+          },
+          {
+            "tag": "div",
+            "text": "首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看经营 经营指导 经营首页 需求洞察 商品",
+            "role": "",
+            "className": "root-wrapper",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div#root > div.root-container:nth-of-type(2) > div.root-wrapper:nth-of-type(2)"
+          },
+          {
+            "tag": "div",
+            "text": "首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看经营 经营指导 经营首页 需求洞察 商品",
+            "role": "",
+            "className": "yyfe-menu-wrapper yyfe-new-menu-wrapper",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div#root > div.root-container:nth-of-type(2) > div.root-wrapper:nth-of-type(2) > div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1)"
+          },
+          {
+            "tag": "div",
+            "text": "首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看经营 经营指导 经营首页 需求洞察 商品",
+            "role": "",
+            "className": "yyfe-menu-inner",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div#root > div.root-container:nth-of-type(2) > div.root-wrapper:nth-of-type(2) > div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner"
+          },
+          {
+            "tag": "div",
+            "text": "首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看经营 经营指导 经营首页 需求洞察 商品",
+            "role": "",
+            "className": "yyfe-menu-box",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div#root > div.root-container:nth-of-type(2) > div.root-wrapper:nth-of-type(2) > div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1)"
+          },
+          {
+            "tag": "ul",
+            "text": "首页 常用 管理 商品列表 订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新 看经营 经营指导 经营首页 需求洞察 商品",
+            "role": "",
+            "className": "roo-plus-menu roo-plus-menu-light yyfe-menu",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div.root-container:nth-of-type(2) > div.root-wrapper:nth-of-type(2) > div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu"
+          },
+          {
+            "tag": "li",
+            "text": "订单管理 今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新",
+            "role": "",
+            "className": "roo-plus-menu-sub",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div.root-wrapper:nth-of-type(2) > div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(3)"
+          },
+          {
+            "tag": "ul",
+            "text": "今日待办 预订单 全部订单 新 医保订单 评价管理 发票管理 新 安心服务 新",
+            "role": "",
+            "className": "roo-plus-menu-sub-items",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(3) > ul.roo-plus-menu-sub-items"
+          },
+          {
+            "tag": "li",
+            "text": "全部订单 新",
+            "role": "",
+            "className": "roo-plus-menu-item yyfe-new-menu-item",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(3) > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item:nth-of-type(3)"
+          },
+          {
+            "tag": "span",
+            "text": "全部订单 新",
+            "role": "",
+            "className": "yyfe-new-menu-item-label ",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(3) > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item:nth-of-type(3) > span.yyfe-new-menu-item-label"
+          },
+          {
+            "tag": "div",
+            "text": "全部订单 新",
+            "role": "",
+            "className": "tag-menu-w",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(3) > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item:nth-of-type(3) > span.yyfe-new-menu-item-label > div.tag-menu-w"
+          },
+          {
+            "tag": "li",
+            "text": "服务市场 全部服务 我的服务 优惠券",
+            "role": "",
+            "className": "roo-plus-menu-sub",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div.root-wrapper:nth-of-type(2) > div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(16)"
+          },
+          {
+            "tag": "ul",
+            "text": "全部服务 我的服务 优惠券",
+            "role": "",
+            "className": "roo-plus-menu-sub-items",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div.yyfe-menu-wrapper.yyfe-new-menu-wrapper:nth-of-type(1) > div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(16) > ul.roo-plus-menu-sub-items"
+          },
+          {
+            "tag": "li",
+            "text": "全部服务",
+            "role": "",
+            "className": "roo-plus-menu-item yyfe-new-menu-item",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div.yyfe-menu-inner > div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(16) > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item:nth-of-type(1)"
+          },
+          {
+            "tag": "span",
+            "text": "全部服务",
+            "role": "",
+            "className": "yyfe-new-menu-item-label ",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div.yyfe-menu-box:nth-of-type(1) > ul.roo-plus-menu.roo-plus-menu-light.yyfe-menu > li.roo-plus-menu-sub:nth-of-type(16) > ul.roo-plus-menu-sub-items > li.roo-plus-menu-item.yyfe-new-menu-item:nth-of-type(1) > span.yyfe-new-menu-item-label"
+          },
+          {
+            "tag": "div",
+            "text": "暂无评分 近7日消息服务分 回复率评分 -- 平均回复率 -- 高于同行 -- 回复时效评分 -- 平均回复时效 -- 高于同行 -- 关于消息服务分 清理历史",
+            "role": "",
+            "className": "",
+            "id": "sg-im",
+            "href": "",
+            "data": {},
+            "selector": "div#sg-im"
+          },
+          {
+            "tag": "div",
+            "text": "暂无评分 近7日消息服务分 回复率评分 -- 平均回复率 -- 高于同行 -- 回复时效评分 -- 平均回复时效 -- 高于同行 -- 关于消息服务分 清理历史",
+            "role": "",
+            "className": "",
+            "id": "garfish_app_for_yiyao-im_lfuzyuua",
+            "href": "",
+            "data": {},
+            "selector": "div#garfish_app_for_yiyao-im_lfuzyuua"
+          },
+          {
+            "tag": "div",
+            "text": "暂无评分 近7日消息服务分 回复率评分 -- 平均回复率 -- 高于同行 -- 回复时效评分 -- 平均回复时效 -- 高于同行 -- 关于消息服务分 清理历史",
+            "role": "",
+            "className": "",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div#garfish_app_for_yiyao-im_lfuzyuua > div"
+          },
+          {
+            "tag": "div",
+            "text": "暂无评分 近7日消息服务分 回复率评分 -- 平均回复率 -- 高于同行 -- 回复时效评分 -- 平均回复时效 -- 高于同行 -- 关于消息服务分 清理历史",
+            "role": "",
+            "className": "",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div#garfish_app_for_yiyao-im_lfuzyuua > div > div:nth-of-type(2)"
+          },
+          {
+            "tag": "div",
+            "text": "清理历史会话 全部 未读 智能机器人回复 只看顾客发起 暂无顾客消息 去开启智能机器人回复 顾客订单 转接 结束会话 × 新增消息未回复再次提醒，快来试听一下吧",
+            "role": "",
+            "className": "wm-im-dialog posa bg-white shadow",
+            "id": "sg-im-dialog",
+            "href": "",
+            "data": {},
+            "selector": "div#sg-im-dialog"
+          },
+          {
+            "tag": "div",
+            "text": "清理历史会话 全部 未读 智能机器人回复 只看顾客发起 暂无顾客消息 去开启智能机器人回复",
+            "role": "",
+            "className": "wm-im-dialog-left posa",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-left.posa:nth-of-type(1)"
+          },
+          {
+            "tag": "div",
+            "text": "全部 未读 智能机器人回复 只看顾客发起 暂无顾客消息 去开启智能机器人回复",
+            "role": "",
+            "className": "wm-im-list-wrapper posr im-list-box",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-left.posa:nth-of-type(1) > div.wm-im-list-wrapper.posr.im-list-box:nth-of-type(2)"
+          },
+          {
+            "tag": "div",
+            "text": "全部 未读 智能机器人回复 只看顾客发起 暂无顾客消息 去开启智能机器人回复",
+            "role": "",
+            "className": "wm-im-list",
+            "id": "sgImList",
+            "href": "",
+            "data": {},
+            "selector": "div#sgImList"
+          },
+          {
+            "tag": "ul",
+            "text": "全部 未读 智能机器人回复",
+            "role": "",
+            "className": "session-tab-nav-wrap",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div#sgImList > ul.session-tab-nav-wrap"
+          },
+          {
+            "tag": "li",
+            "text": "全部",
+            "role": "",
+            "className": "session-tab-nav-item session-tab-nav-item-active",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div#sgImList > ul.session-tab-nav-wrap > li.session-tab-nav-item.session-tab-nav-item-active:nth-of-type(1)"
+          },
+          {
+            "tag": "span",
+            "text": "全部",
+            "role": "",
+            "className": "item-label",
+            "id": "",
+            "href": "",
+            "data": {},
+            "selector": "div#sgImList > ul.session-tab-nav-wrap > li.session-tab-nav-item.session-tab-nav-item-active:nth-of-type(1) > span.item-label"
+          }
+        ],
+        "buttons": [
+          {
+            "text": "暂无评分 近7日消息服务分 回复率评分 -- 平均回复率 -- 高于同行 -- ",
+            "tag": "div",
+            "className": "",
+            "disabled": false,
+            "selector": "div#sg-im",
+            "inRow": false
+          },
+          {
+            "text": "暂无评分 近7日消息服务分 回复率评分 -- 平均回复率 -- 高于同行 -- ",
+            "tag": "div",
+            "className": "",
+            "disabled": false,
+            "selector": "div#garfish_app_for_yiyao-im_lfuzyuua",
+            "inRow": false
+          },
+          {
+            "text": "暂无评分 近7日消息服务分 回复率评分 -- 平均回复率 -- 高于同行 -- ",
+            "tag": "div",
+            "className": "",
+            "disabled": false,
+            "selector": "div#garfish_app_for_yiyao-im_lfuzyuua > div",
+            "inRow": false
+          },
+          {
+            "text": "暂无评分 近7日消息服务分 回复率评分 -- 平均回复率 -- 高于同行 -- ",
+            "tag": "div",
+            "className": "",
+            "disabled": false,
+            "selector": "div#garfish_app_for_yiyao-im_lfuzyuua > div > div:nth-of-type(2)",
+            "inRow": false
+          },
+          {
+            "text": "清理历史会话 全部 未读 智能机器人回复 只看顾客发起 暂无顾客消息 去开启智能",
+            "tag": "div",
+            "className": "wm-im-dialog posa bg-white shadow",
+            "disabled": false,
+            "selector": "div#sg-im-dialog",
+            "inRow": false
+          },
+          {
+            "text": "群设置 加载中 群公告编辑 暂无公告 成员（0） 移除成员 加载中 解散群聊",
+            "tag": "div",
+            "className": "wm-im-dialog-modal posa wm-im-file-modal",
+            "disabled": false,
+            "selector": "div#usersGroupScrollWrapper",
+            "inRow": false
+          },
+          {
+            "text": "群设置 加载中 群公告编辑 暂无公告 成员（0） 移除成员 加载中 解散群聊",
+            "tag": "div",
+            "className": "dialog-modal-content food-recommend-wrapper",
+            "disabled": false,
+            "selector": "div#usersGroupScrollWrapper > div.dialog-modal-content.food-recommend-wrapper",
+            "inRow": false
+          },
+          {
+            "text": "加载中 群公告编辑 暂无公告 成员（0） 移除成员 加载中 解散群聊",
+            "tag": "div",
+            "className": "food-recommend-body users-group-setting",
+            "disabled": false,
+            "selector": "div#usersGroupScrollWrapper > div.dialog-modal-content.food-recommend-wrapper > div.food-recommend-body.users-group-setting:nth-of-type(2)",
+            "inRow": false
+          },
+          {
+            "text": "加载中 群公告编辑 暂无公告 成员（0） 移除成员 加载中 解散群聊",
+            "tag": "div",
+            "className": "",
+            "disabled": false,
+            "selector": "div#usersGroupScrollWrapper > div.dialog-modal-content.food-recommend-wrapper > div.food-recommend-body.users-group-setting:nth-of-type(2) > div",
+            "inRow": false
+          },
+          {
+            "text": "加载中 群公告编辑 暂无公告 成员（0） 移除成员 加载中",
+            "tag": "div",
+            "className": "boo-scroll-wrapper",
+            "disabled": false,
+            "selector": "div#usersGroupScrollWrapper > div.dialog-modal-content.food-recommend-wrapper > div.food-recommend-body.users-group-setting:nth-of-type(2) > div > div.boo-scroll-wrapper:nth-of-type(1)",
+            "inRow": false
+          },
+          {
+            "text": "加载中 群公告编辑 暂无公告 成员（0） 移除成员 加载中",
+            "tag": "div",
+            "className": "boo-scroll-container",
+            "disabled": false,
+            "selector": "div#usersGroupScrollWrapper > div.dialog-modal-content.food-recommend-wrapper > div.food-recommend-body.users-group-setting:nth-of-type(2) > div > div.boo-scroll-wrapper:nth-of-type(1) > div.boo-scroll-container",
+            "inRow": false
+          },
+          {
+            "text": "群公告编辑 暂无公告 成员（0） 移除成员",
+            "tag": "div",
+            "className": "boo-scroll-content",
+            "disabled": false,
+            "selector": "div.dialog-modal-content.food-recommend-wrapper > div.food-recommend-body.users-group-setting:nth-of-type(2) > div > div.boo-scroll-wrapper:nth-of-type(1) > div.boo-scroll-container > div.boo-scroll-content:nth-of-type(2)",
+            "inRow": false
+          },
+          {
+            "text": "群公告编辑 暂无公告",
+            "tag": "div",
+            "className": "group-setting",
+            "disabled": false,
+            "selector": "div.food-recommend-body.users-group-setting:nth-of-type(2) > div > div.boo-scroll-wrapper:nth-of-type(1) > div.boo-scroll-container > div.boo-scroll-content:nth-of-type(2) > div.group-setting:nth-of-type(1)",
+            "inRow": false
+          },
+          {
+            "text": "群公告编辑 暂无公告",
+            "tag": "div",
+            "className": "group-notice",
+            "disabled": false,
+            "selector": "div > div.boo-scroll-wrapper:nth-of-type(1) > div.boo-scroll-container > div.boo-scroll-content:nth-of-type(2) > div.group-setting:nth-of-type(1) > div.group-notice",
+            "inRow": false
+          },
+          {
+            "text": "群公告编辑",
+            "tag": "div",
+            "className": "group-notice-head",
+            "disabled": false,
+            "selector": "div.boo-scroll-wrapper:nth-of-type(1) > div.boo-scroll-container > div.boo-scroll-content:nth-of-type(2) > div.group-setting:nth-of-type(1) > div.group-notice > div.group-notice-head:nth-of-type(1)",
+            "inRow": false
+          },
+          {
+            "text": "编辑",
+            "tag": "span",
+            "className": "group-btn",
+            "disabled": false,
+            "selector": "div.boo-scroll-container > div.boo-scroll-content:nth-of-type(2) > div.group-setting:nth-of-type(1) > div.group-notice > div.group-notice-head:nth-of-type(1) > span.group-btn",
+            "inRow": false
+          }
+        ],
+        "downTexts": [],
+        "inputs": [
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "订单序号/订单号/手机号后4位/地址",
+            "ariaLabel": "",
+            "className": "roo-input roo-input-plaintext",
+            "selector": "div.root-header-container:nth-of-type(1) > div.right.operation-area:nth-of-type(2) > div.order-search-contaier:nth-of-type(1) > div > div.roo-input-group.has-icon > input.roo-input.roo-input-plaintext"
+          },
+          {
+            "type": "hidden",
+            "name": "",
+            "placeholder": "",
+            "ariaLabel": "",
+            "className": "",
+            "selector": "div:nth-of-type(2) > div.draggable-im.shadow:nth-of-type(1) > div.c-rate-card.shadow.posr:nth-of-type(2) > div.rate-overview.tac.mb10:nth-of-type(2) > div.boo-rate.boo-rate-disabled > input"
+          },
+          {
+            "type": "file",
+            "name": "",
+            "placeholder": "",
+            "ariaLabel": "",
+            "className": "posa cursor",
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-right.posr:nth-of-type(2) > div.wm-im-chat-enter.posa:nth-of-type(3) > div.shortcut-ope.color-666.font-18:nth-of-type(1) > div.pull-left.shortcut-img.posr:nth-of-type(1) > input.posa.cursor"
+          },
+          {
+            "type": "textarea",
+            "name": "",
+            "placeholder": "说点什么....",
+            "ariaLabel": "",
+            "className": "form-control",
+            "selector": "div#sg-im-dialog > div.wm-im-dialog-right.posr:nth-of-type(2) > div.wm-im-chat-enter.posa:nth-of-type(3) > div.textarea:nth-of-type(3) > textarea.form-control"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "商品名称/品牌/条码/货号",
+            "ariaLabel": "",
+            "className": "form-control",
+            "selector": "div.wm-im-dialog-modal.posa:nth-of-type(5) > div.dialog-modal-content.food-recommend-wrapper > div.food-recommend-head:nth-of-type(1) > div.clearfix > div.input-group.pull-right:nth-of-type(2) > input.form-control"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "最大输入100",
+            "ariaLabel": "",
+            "className": "boo-input boo-input-default",
+            "selector": "form.boo-form.boo-form-label-right > div.boo-form-item:nth-of-type(1) > div.boo-form-item-content > div.prefix-cny.boo-input-wrapper.boo-input-wrapper-default > div.boo-input-inner-wrapper > input.boo-input.boo-input-default"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "最大输入100",
+            "ariaLabel": "",
+            "className": "boo-input boo-input-default",
+            "selector": "form.boo-form.boo-form-label-right > div.boo-form-item:nth-of-type(2) > div.boo-form-item-content > div.prefix-cny.boo-input-wrapper.boo-input-wrapper-default > div.boo-input-inner-wrapper > input.boo-input.boo-input-default"
+          },
+          {
+            "type": "input",
+            "name": "",
+            "placeholder": "最大输入31",
+            "ariaLabel": "",
+            "className": "boo-input-number-input",
+            "selector": "form.boo-form.boo-form-label-right > div.boo-form-item:nth-of-type(3) > div.boo-form-item-content > div.boo-input-number.boo-input-number-default > div.boo-input-number-input-wrap:nth-of-type(2) > input.boo-input-number-input"
+          },
+          {
+            "type": "input",
+            "name": "",
+            "placeholder": "最大输入500",
+            "ariaLabel": "",
+            "className": "boo-input-number-input",
+            "selector": "form.boo-form.boo-form-label-right > div.boo-form-item:nth-of-type(4) > div.boo-form-item-content > div.boo-input-number.boo-input-number-default > div.boo-input-number-input-wrap:nth-of-type(2) > input.boo-input-number-input"
+          },
+          {
+            "type": "checkbox",
+            "name": "",
+            "placeholder": "",
+            "ariaLabel": "",
+            "className": "boo-checkbox-input",
+            "selector": "div.c-im-poi-coupon-form > form.boo-form.boo-form-label-right > div:nth-of-type(5) > label.boo-checkbox-wrapper.boo-checkbox-default > span.boo-checkbox:nth-of-type(1) > input.boo-checkbox-input"
+          },
+          {
+            "type": "text",
+            "name": "",
+            "placeholder": "请输入转接原因(非必填)",
+            "ariaLabel": "",
+            "className": "boo-input boo-input-default",
+            "selector": "div.boo-modal-content > div.boo-modal-body:nth-of-type(2) > div > div.boo-input-wrapper.boo-input-wrapper-default.boo-input-type > div.boo-input-inner-wrapper > input.boo-input.boo-input-default"
+          },
+          {
+            "type": "file",
+            "name": "",
+            "placeholder": "",
+            "ariaLabel": "",
+            "className": "",
+            "selector": "div._chatContainer_xabet_1 > div._senderPane_xabet_96:nth-of-type(3) > div._sender_xabet_19 > div._senderOpt_xabet_27:nth-of-type(1) > div._container_1c6p4_1:nth-of-type(1) > input"
+          },
+          {
+            "type": "textarea",
+            "name": "",
+            "placeholder": "请输入消息",
+            "ariaLabel": "",
+            "className": "_senderTextarea_xabet_68",
+            "selector": "div#workbench-sender-body > textarea._senderTextarea_xabet_68"
+          },
+          {
+            "type": "hidden",
+            "name": "market-mate-for-1688",
+            "placeholder": "",
+            "ariaLabel": "",
+            "className": "",
+            "selector": "input#noi0ezitqr"
+          }
+        ]
+      }
+    },
+    {
+      "frame": "hashframe|https://yiyao.meituan.com/page/home?wmPoiId=32105909&region_id=0&region_version=0",
+      "data": {
+        "url": "https://yiyao.meituan.com/page/home?wmPoiId=32105909&region_id=0&region_version=0",
+        "title": "美团买药 | 首页",
+        "bodyTextSample": "订单待办 今日预约单 0 异常配送 0 到期预约单 0 用户催单 0 售后待办 用户申请退款 0 货损赔付 0 营销待办 未补贴商品 4 即将到期活动 0 待调价商品 0 合规待办 资质异常 0 待查看违规单 2 待处理违规单 0 店铺待办 未回复差评 0 待优化商品 191 经营数据 统计时间 2026-07-20 21:46:48 刷新 经营首页 市场洞察 流量分析 商品分析 服务分析 营销分析 今日成交金额 0 .0 元 较昨日同时段100.0% 小时趋势 昨日美团补贴金额 0 .0 元 较前一日- 补贴详情 昨日曝光人数 236 人 较前一日11.94% 点金推广 昨日搜索平均排名 1",
+        "iframes": [],
+        "tables": [],
+        "tabs": [],
+        "buttons": [],
+        "downTexts": [],
+        "inputs": [
+          {
+            "type": "hidden",
+            "name": "market-mate-for-1688",
+            "placeholder": "",
+            "ariaLabel": "",
+            "className": "",
+            "selector": "input#4ub23txcvb7"
+          }
+        ]
+      }
+    },
+    {
+      "frame": "frame-2|about:blank",
+      "data": {
+        "url": "about:blank",
+        "title": "",
+        "bodyTextSample": "",
+        "iframes": [],
+        "tables": [],
+        "tabs": [],
+        "buttons": [],
+        "downTexts": [],
+        "inputs": []
+      }
+    },
+    {
+      "frame": "frame-3|about:blank",
+      "data": {
+        "url": "about:blank",
+        "title": "",
+        "bodyTextSample": "",
+        "iframes": [],
+        "tables": [],
+        "tabs": [],
+        "buttons": [],
+        "downTexts": [],
+        "inputs": []
+      }
+    },
+    {
+      "frame": "frame-4|about:blank",
+      "data": {
+        "url": "about:blank",
+        "title": "",
+        "bodyTextSample": "",
+        "iframes": [],
+        "tables": [],
+        "tabs": [],
+        "buttons": [],
+        "downTexts": [],
+        "inputs": []
+      }
+    },
+    {
+      "frame": "find-goods-iframe|about:blank",
+      "data": {
+        "url": "about:blank",
+        "title": "",
+        "bodyTextSample": "",
+        "iframes": [],
+        "tables": [],
+        "tabs": [],
+        "buttons": [],
+        "downTexts": [],
+        "inputs": []
+      }
+    },
+    {
+      "frame": "frame-6|about:blank",
+      "data": {
+        "url": "about:blank",
+        "title": "",
+        "bodyTextSample": "",
+        "iframes": [],
+        "tables": [],
+        "tabs": [],
+        "buttons": [],
+        "downTexts": [],
+        "inputs": []
+      }
+    }
+  ]
+}

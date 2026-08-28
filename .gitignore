@@ -1,0 +1,26 @@
+# 本地运行产物
+progress.json
+run.log
+auth.json
+recorded.py
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.playwright/
+
+# Windows 打包产物
+build/
+dist/
+*.spec
+
+# 导出产物
+交付文件/exports/
+
+# 临时测试目录
+tests/__pycache__/
+_ui_tmp/
+ml_guipkg_*/
+ml_pkgtest_*/

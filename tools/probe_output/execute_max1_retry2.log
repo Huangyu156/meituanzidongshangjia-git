@@ -1,0 +1,22 @@
+2026-07-20T22:35:56+08:00 连接 CDP: http://127.0.0.1:9222
+2026-07-20T22:35:57+08:00 已附着标签: title='美团买药.商家中心' url=https://yiyao.meituan.com/main/frame#/page/product/list/single
+2026-07-20T22:35:58+08:00 当前页可见 20 行，可操作 16 行
+2026-07-20T22:35:59+08:00 开始处理: [已下架] key=24934939860 | 【信用免押租赁】互邦电动轻便轮椅租赁超轻折叠智能全自动老人老年人专用代步车(品牌随机发货）
+2026-07-20T22:38:41+08:00 结果: fail | Locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("iframe#hashframe").first.content_frame.locator("div#row_id_category input.roo-input, div[class*='_product-category_'] input.roo-input, div[class*='_pure-cascader_'] input.roo-input").first
+    - locator resolved to <input value="" type="text" class="roo-input" placeholder="请搜索或点击选择至末级类目"/>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div class="backdrop"></div> from <span class="roo-loading roo-loading">…</span> subtree intercepts pointer events
+  - retrying click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+ | 【信用免押租赁】互邦电动轻便轮椅租赁超轻折叠智能全自动老人老年人专用代步车(品牌随机发货）
+2026-07-20T22:38:41+08:00 结束: 达到单次上限 max=1
+2026-07-20T22:38:41+08:00 摘要: 初始可见=20 已处理=1 成功=0 阻断=0 失败=1 | 达到单次上限 max=1
