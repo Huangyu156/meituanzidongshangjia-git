@@ -18,9 +18,16 @@ dist/
 
 # 导出产物
 交付文件/exports/
+exports/
 
 # 临时测试目录
 tests/__pycache__/
 _ui_tmp/
 ml_guipkg_*/
 ml_pkgtest_*/
+
+# IDE / 代理相关
+.omc/
+.superpowers/
+AgentCore/
+attachments/
