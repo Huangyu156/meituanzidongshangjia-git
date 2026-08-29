@@ -183,8 +183,13 @@ def _parse_account(node: Any, index: int) -> AccountConfig:
     if not isinstance(enabled, bool):
         raise ValueError(f"{where}.enabled 必须是布尔值，实际是 {type(enabled).__name__}")
 
-    profile_dir = _non_blank_str(item.get("profile_dir"), f"{where}.profile_dir")
-    profile_dir = os.path.expandvars(profile_dir)
+    # profile_dir 留空=自动派生目录；非空时允许环境变量展开。
+    raw_profile = item.get("profile_dir", "")
+    if isinstance(raw_profile, str):
+        profile_dir = os.path.expandvars(raw_profile)
+    else:
+        raise ValueError(f"{where}.profile_dir 必须是字符串")
+    # 空字符串合法：不会抛 _non_blank_str
 
     cdp_port = _non_negative_int(
         item.get("cdp_port", 9222),

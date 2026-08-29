@@ -15,7 +15,12 @@ from __future__ import annotations
 from playwright.async_api import Page
 
 from meituan_lister.pages import selectors as S
-from meituan_lister.pages.login import _unique_visible, login_with_credentials
+from meituan_lister.pages.login import (
+    _check_agreement_label,
+    _unique_existing,
+    _unique_visible,
+    login_with_credentials,
+)
 from meituan_lister.pages.product_list import (
     ManualAccessRequiredError,
     SliderRequiredError,
@@ -79,13 +84,14 @@ async def login_by_browser_saved(
     if await detect_access_state(page) == "verification_required":
         return "manual"
     try:
-        agreement_checkbox = await _unique_visible(
+        # checkbox 真实 DOM 可能被隐藏，由 label 渲染样式；优先点击可见的 label。
+        agreement_checkbox = await _unique_existing(
             page,
             S.LOGIN_PRIVACY_AGREEMENT_CHECKBOX,
             "隐私协议复选框",
         )
         if not await agreement_checkbox.is_checked():
-            await agreement_checkbox.check()
+            await _check_privacy_agreement(page, agreement_checkbox)
         if not await agreement_checkbox.is_checked():
             return "manual"
     except ManualAccessRequiredError:
@@ -119,6 +125,11 @@ async def login_by_browser_saved(
     if state in ("verification_required", "login_required"):
         return "manual"
     return "ok"
+
+
+async def _check_privacy_agreement(page: Page, checkbox) -> None:
+    """勾选隐私协议：checkbox 隐藏时点击对应可见 label，否则直接勾选。"""
+    await _check_agreement_label(page, checkbox)
 
 
 async def _pick_saved_credential(

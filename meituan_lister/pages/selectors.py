@@ -155,19 +155,28 @@ RESUBMIT_REVIEW = ""
 
 # ---- 加载/页面状态 ----
 # 登录页仅使用常见且明确的账号密码输入控件；无法唯一定位时必须人工处理。
+# 2026-08-29 实测登录页：waimaie.meituan.com/new_fe/login_gw，
+# 账号框 input#login、密码框 input#password（class=ep-input）。
 LOGIN_ACCOUNT_INPUT = (
     "input[name='account'], input[name='username'], input[type='tel'], "
-    "input[autocomplete='username']"
+    "input[autocomplete='username'], input[id='login'], "
+    "input[placeholder*='账号'], input[placeholder*='手机号']"
 )
-LOGIN_PASSWORD_INPUT = "input[type='password'], input[autocomplete='current-password']"
+LOGIN_PASSWORD_INPUT = (
+    "input[type='password'], input[autocomplete='current-password'], "
+    "input[id='password'], input[placeholder*='密码']"
+)
 LOGIN_PRIVACY_AGREEMENT_CHECKBOX = (
-    "label:has-text('美团外卖商家隐私协议') input[type='checkbox'], "
     "label:has-text('我已阅读并同意') input[type='checkbox'], "
-    "input[type='checkbox'][name*='agree'], input[type='checkbox'][id*='agree']"
+    "input#checkbox.selectChecked, "
+    "input[class*='selectChecked'], "
+    "input#checkbox[value='second_checkbox']"
 )
+# 隐私协议勾选框实际可见的 UI 元素（checkbox 本身被隐藏，由 label 渲染样式）
+LOGIN_PRIVACY_AGREEMENT_LABEL = "label[for='checkbox'], div.ep-protocol label"
 LOGIN_SUBMIT_BUTTON = (
     "button[type='submit'], button:has-text('登录'), "
-    "div[role='button']:has-text('登录')"
+    "div[role='button']:has-text('登录'), button[class*='btn']:has-text('登录')"
 )
 
 # ---- 滑块验证 ----

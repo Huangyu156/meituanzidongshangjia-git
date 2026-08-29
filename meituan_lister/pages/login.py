@@ -31,6 +31,37 @@ async def _unique_visible(page: Page, selector: str, name: str):
     return visible[0]
 
 
+async def _unique_existing(page: Page, selector: str, name: str):
+    """返回唯一存在的控件（不要求可见，用于隐藏式 checkbox）。"""
+    locator = page.locator(selector)
+    try:
+        count = await locator.count()
+    except Exception as exc:  # noqa: BLE001
+        raise ManualAccessRequiredError(f"无法定位{name}，请人工登录。") from exc
+    if count != 1:
+        raise ManualAccessRequiredError(f"{name}无法唯一定位，请人工登录。")
+    return locator.first
+
+
+async def _check_agreement_label(page: Page, checkbox) -> None:
+    """勾选隐私协议：checkbox 隐藏时点击对应可见 label，否则直接 Playwright check。
+
+    美团登录页（waimaie.meituan.com）的 checkbox 使用 display:none / opacity:0，
+    但有个 <label for="checkbox"> 渲染可见样式，点击 label 等效于勾选。
+    """
+    try:
+        label = page.locator(S.LOGIN_PRIVACY_AGREEMENT_LABEL).first
+        if await label.count() > 0 and await label.is_visible(timeout=800):
+            await label.click()
+            return
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        await checkbox.check()
+    except Exception:  # noqa: BLE001
+        pass
+
+
 async def login_with_credentials(page: Page, account: str, password: str) -> None:
     """刷新账号登录页后，尝试一次账号密码登录。"""
     initial_state = await detect_access_state(page)
@@ -56,7 +87,7 @@ async def login_with_credentials(page: Page, account: str, password: str) -> Non
 
     account_input = await _unique_visible(page, S.LOGIN_ACCOUNT_INPUT, "账号输入框")
     password_input = await _unique_visible(page, S.LOGIN_PASSWORD_INPUT, "密码输入框")
-    agreement_checkbox = await _unique_visible(
+    agreement_checkbox = await _unique_existing(
         page,
         S.LOGIN_PRIVACY_AGREEMENT_CHECKBOX,
         "隐私协议复选框",
@@ -75,7 +106,7 @@ async def login_with_credentials(page: Page, account: str, password: str) -> Non
         )
     try:
         if not await agreement_checkbox.is_checked():
-            await agreement_checkbox.check()
+            await _check_agreement_label(page, agreement_checkbox)
         if not await agreement_checkbox.is_checked():
             raise ManualAccessRequiredError("未能勾选美团外卖商家隐私协议，请人工确认。")
     except ManualAccessRequiredError:

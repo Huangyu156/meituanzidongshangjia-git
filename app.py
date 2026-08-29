@@ -277,7 +277,8 @@ class AutoListerApp:
         self.account_tree.pack(fill=tk.BOTH, expand=True)
         self.account_tree.bind("<Double-1>", lambda _e: self._account_form_edit())
         self.account_tree.bind("<Return>", lambda _e: self._account_form_edit())
-        ttk.Label(card, text="双击账号可编辑。类目留空 = 处理全部已下架商品。",
+        self.account_tree.bind("<space>", lambda _e: self._account_form_edit())
+        ttk.Label(card, text="选中账号后点「编辑」或双击、按回车即可打开编辑页。类目留空 = 处理全部已下架商品。",
                   style="Muted.TLabel").pack(anchor=tk.W, pady=(6, 0))
         self.refresh_account_panel()
 
@@ -329,17 +330,17 @@ class AutoListerApp:
         self.schedule_time_var = tk.StringVar(value="09:00")
         time_line = ttk.Frame(strip, style="Card.TFrame")
         time_line.pack(side=tk.LEFT, padx=(12, 4))
-        self.schedule_hour_spin = ttk.Spinbox(time_line, from_=0, to=23, format="%02.0f", width=4,
+        self.schedule_hour_spin = ttk.Spinbox(time_line, from_=0, to=23, width=3, justify="center",
                                               textvariable=tk.StringVar(value="09"),
                                               command=lambda: self._sync_time_from_spins())
         self.schedule_hour_spin.set("09")
         self.schedule_hour_spin.pack(side=tk.LEFT)
         ttk.Label(time_line, text=":", style="Card.TLabel").pack(side=tk.LEFT)
-        self.schedule_min_spin = ttk.Spinbox(time_line, from_=0, to=59, format="%02.0f", width=4,
+        self.schedule_min_spin = ttk.Spinbox(time_line, from_=0, to=59, width=3, justify="center",
                                              command=lambda: self._sync_time_from_spins())
         self.schedule_min_spin.set("00")
         self.schedule_min_spin.pack(side=tk.LEFT)
-        # 高级：直接写 cron（5 段）。填写后以 cron 为准。
+        # 默认每天模式，内部转 cron（分 时 * * *）。填写后以 cron 为准。
         self.schedule_cron_var = tk.StringVar(value="")
         ttk.Label(strip, text="高级cron:", style="Muted.TLabel").pack(side=tk.LEFT, padx=(14, 2))
         ttk.Entry(strip, textvariable=self.schedule_cron_var, width=13).pack(side=tk.LEFT)
@@ -471,7 +472,7 @@ class AutoListerApp:
             cred = account.get("credential")
             if isinstance(cred, dict):
                 mode = cred.get("mode", "autofill")
-            self.account_tree.insert("", tk.END,
+            self.account_tree.insert("", tk.END, iid=str(account.get("id", "")),
                 values=("●" if account.get("enabled") else "○",
                         account.get("name", account.get("id", "")),
                         _LOGIN_MODE_MAP.get(mode, mode),
@@ -484,6 +485,12 @@ class AutoListerApp:
         dialog.configure(bg=INK)
         dialog.transient(self.root)
         dialog.resizable(False, False)
+        dialog.update_idletasks()
+        # 居中：按自然大小后计算位置
+        w, h = dialog.winfo_reqwidth() + 40, dialog.winfo_reqheight() + 20
+        x = self.root.winfo_rootx() + (self.root.winfo_width() - w) // 2
+        y = self.root.winfo_rooty() + (self.root.winfo_height() - h) // 2
+        dialog.geometry(f"{w}x{h}+{x}+{y}")
         result: dict = {}
         confirmed = {"ok": False}
 
@@ -497,17 +504,19 @@ class AutoListerApp:
             "slider_wait_human": tk.StringVar(value=str((existing or {}).get("slider_wait_human", 30))),
             "id": tk.StringVar(value=(existing or {}).get("id", "")),
             "cdp_port": tk.StringVar(value=str((existing or {}).get("cdp_port", "9221"))),
-            "profile_dir": tk.StringVar(value=(existing or {}).get("profile_dir", "")),
+            "profile_dir": tk.StringVar(value=(existing or {}).get("profile_dir", "") if isinstance((existing or {}).get("profile_dir"), str) else ""),
         }
 
         body = ttk.Frame(dialog, style="Bg.TFrame", padding=14)
         body.pack(fill=tk.BOTH, expand=True)
-        ttk.Label(body, text="基本信息", style="Section.TLabel").pack(anchor=tk.W, pady=(0, 6))
-        grid = ttk.Frame(body, style="Bg.TFrame")
-        grid.pack(fill=tk.X)
-        ttk.Label(grid, text="账号名称").grid(row=0, column=0, sticky="w", padx=6, pady=4)
-        ttk.Entry(grid, textvariable=fields["name"], width=28).grid(row=0, column=1, sticky="w", padx=6)
-        ttk.Checkbutton(grid, text="启用此账号", variable=fields["enabled"]).grid(row=0, column=2, sticky="w", padx=12)
+        # 账号名称（新建时名称即 ID；编辑时展示既有名称）
+        ttk.Label(body, text="账号名称", style="Section.TLabel").pack(anchor=tk.W, pady=(0, 6))
+        ttk.Entry(body, textvariable=fields["name"], width=30).pack(fill=tk.X)
+        check_line = ttk.Frame(body, style="Bg.TFrame")
+        check_line.pack(fill=tk.X, pady=(2, 0))
+        ttk.Checkbutton(check_line, text="启用此账号", variable=fields["enabled"]).pack(anchor=tk.W)
+        if existing is not None:
+            ttk.Label(body, text=f"账号 ID：{existing.get('id', '')}", style="Muted.TLabel").pack(anchor=tk.W)
 
         ttk.Separator(body).pack(fill=tk.X, pady=8)
         ttk.Label(body, text="登录方式", style="Section.TLabel").pack(anchor=tk.W, pady=(0, 6))
@@ -569,15 +578,6 @@ class AutoListerApp:
         btns.pack(fill=tk.X, pady=(10, 0))
         ttk.Button(btns, text="取消", command=dialog.destroy).pack(side=tk.RIGHT, padx=4)
         ttk.Button(btns, text="保存账号", style="Primary.TButton", command=on_ok).pack(side=tk.RIGHT, padx=4)
-        # 内容全部创建完成后再计算尺寸：先按内容自然大小，再居中到主窗口。
-        dialog.update_idletasks()
-        w, h = dialog.winfo_reqwidth(), dialog.winfo_reqheight()
-        screen_w, screen_h = dialog.winfo_screenwidth(), dialog.winfo_screenheight()
-        x = self.root.winfo_rootx() + (self.root.winfo_width() - w) // 2
-        y = self.root.winfo_rooty() + (self.root.winfo_height() - h) // 2
-        x = max(0, min(x, screen_w - w))
-        y = max(0, min(y, screen_h - h))
-        dialog.geometry(f"+{x}+{y}")
         self.root.wait_window(dialog)
         return result, confirmed["ok"]
 

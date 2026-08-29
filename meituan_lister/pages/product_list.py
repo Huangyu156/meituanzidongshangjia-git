@@ -945,6 +945,7 @@ async def detect_access_state(page: Page) -> str:
     校验确认业务页面，避免把未知页面误判为已登录。
     """
     probes = (
+        ("verification_required", "验证码登录"),
         ("verification_required", "验证码"),
         ("verification_required", "安全验证"),
         ("verification_required", "人机验证"),
