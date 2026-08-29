@@ -484,13 +484,7 @@ class AutoListerApp:
         dialog.title(title)
         dialog.configure(bg=INK)
         dialog.transient(self.root)
-        dialog.resizable(False, False)
-        dialog.update_idletasks()
-        # 居中：按自然大小后计算位置
-        w, h = dialog.winfo_reqwidth() + 40, dialog.winfo_reqheight() + 20
-        x = self.root.winfo_rootx() + (self.root.winfo_width() - w) // 2
-        y = self.root.winfo_rooty() + (self.root.winfo_height() - h) // 2
-        dialog.geometry(f"{w}x{h}+{x}+{y}")
+        dialog.resizable(True, True)
         result: dict = {}
         confirmed = {"ok": False}
 
@@ -578,6 +572,15 @@ class AutoListerApp:
         btns.pack(fill=tk.X, pady=(10, 0))
         ttk.Button(btns, text="取消", command=dialog.destroy).pack(side=tk.RIGHT, padx=4)
         ttk.Button(btns, text="保存账号", style="Primary.TButton", command=on_ok).pack(side=tk.RIGHT, padx=4)
+
+        # 居中：等所有控件渲染后计算自然大小
+        dialog.update_idletasks()
+        w = max(dialog.winfo_reqwidth(), 520)
+        h = min(dialog.winfo_reqheight() + 10, self.root.winfo_screenheight() - 100)
+        x = self.root.winfo_rootx() + (self.root.winfo_width() - w) // 2
+        y = self.root.winfo_rooty() + (self.root.winfo_height() - h) // 2
+        dialog.geometry(f"{w}x{h}+{x}+{y}")
+
         self.root.wait_window(dialog)
         return result, confirmed["ok"]
 
@@ -812,10 +815,15 @@ class AutoListerApp:
         worker.start()
 
     def _batch_stop(self) -> None:
-        if self.stop_event is not None:
-            self.stop_event.set()
-            self.batch_stop_button.configure(state=tk.DISABLED)
-            self._append_log("停止请求已发送给批量任务。\n")
+        """安全停止批量任务：检查当前模式且 stop_event 已设置后再触发。"""
+        if self.stop_event is None or not isinstance(self.stop_event, threading.Event):
+            return
+        # 只在批量运行时才响应停止
+        if self.active_mode != "batch":
+            return
+        self.stop_event.set()
+        self.batch_stop_button.configure(state=tk.DISABLED)
+        self._append_log("停止请求已发送给批量任务。\n")
 
     def _run_batch_worker(self, accounts_file: str, dry_run: bool, operation_id: int) -> None:
         stop_event = threading.Event()
@@ -909,6 +917,12 @@ class AutoListerApp:
             if self._schedule_thread is None:
                 break
             now = time.time()
+            # 防重入：已有批量在跑则跳过本次触发，等下一个周期。
+            if now >= next_trigger and self.active_mode == "batch":
+                self.messages.put(("log", self.operation_id, "[定时器] 上一次批量仍在运行，跳过本次触发。\n"))
+                cron_iter = croniter(cron, time.localtime(time.time()))
+                next_trigger = cron_iter.get_next(ret_type=float)
+                continue
             if now >= next_trigger:
                 # 通知 GUI 进入批量模式（事件路由与按钮态），结束后退出。
                 self.messages.put(("mode", self.operation_id, ("batch", f"定时触发 · {time.strftime('%H:%M')}")))

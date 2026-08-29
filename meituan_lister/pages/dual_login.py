@@ -81,8 +81,6 @@ async def login_by_browser_saved(
         return "manual"
 
     # 填充完成后还需勾选隐私协议（Chrome 自动填充不会代勾）。
-    if await detect_access_state(page) == "verification_required":
-        return "manual"
     try:
         # checkbox 真实 DOM 可能被隐藏，由 label 渲染样式；优先点击可见的 label。
         agreement_checkbox = await _unique_existing(
@@ -98,8 +96,8 @@ async def login_by_browser_saved(
         return "manual"
     except Exception:  # noqa: BLE001
         return "manual"
-    if await detect_access_state(page) == "verification_required":
-        return "manual"
+
+    # 注意：不在提交前检查滑块，因为登录页可能刚触发验证；让后续 slide_with_human_fallback 处理。
 
     try:
         submit_button = await _unique_visible(page, S.LOGIN_SUBMIT_BUTTON, "登录按钮")

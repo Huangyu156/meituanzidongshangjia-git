@@ -54,6 +54,9 @@ class LoginTests(unittest.IsolatedAsyncioTestCase):
                 "登录按钮": submit_button,
             }[name]
 
+        async def unique_existing(_page, _selector, name):
+            return agreement_checkbox
+
         async def access_state(_page):
             return "ready" if submit_button.click.await_count else "login_required"
 
@@ -65,6 +68,10 @@ class LoginTests(unittest.IsolatedAsyncioTestCase):
             patch(
                 "meituan_lister.pages.login._unique_visible",
                 side_effect=unique_visible,
+            ),
+            patch(
+                "meituan_lister.pages.login._unique_existing",
+                side_effect=unique_existing,
             ),
         ):
             await login_with_credentials(page, "account", "password")
@@ -96,6 +103,9 @@ class LoginTests(unittest.IsolatedAsyncioTestCase):
                 "登录按钮": submit_button,
             }[name]
 
+        async def unique_existing(_page, _selector, name):
+            return agreement_checkbox
+
         async def access_state(_page):
             return "ready" if submit_button.click.await_count else "login_required"
 
@@ -107,6 +117,10 @@ class LoginTests(unittest.IsolatedAsyncioTestCase):
             patch(
                 "meituan_lister.pages.login._unique_visible",
                 side_effect=unique_visible,
+            ),
+            patch(
+                "meituan_lister.pages.login._unique_existing",
+                side_effect=unique_existing,
             ),
         ):
             await login_with_credentials(page, "account", "password")
