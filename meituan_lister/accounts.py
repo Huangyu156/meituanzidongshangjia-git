@@ -144,6 +144,9 @@ def _non_blank_str(value: Any, where: str) -> str:
 def _non_negative_int(
     value: Any, where: str, minimum: int = 0, maximum: Optional[int] = None
 ) -> int:
+    # 宽容纯数字字符串（历史 GUI 曾把 cdp_port 存成 str），转回 int。
+    if isinstance(value, str) and value.strip().isdigit():
+        value = int(value.strip())
     if isinstance(value, bool) or not isinstance(value, int):
         raise ValueError(f"{where} 必须是整数，实际是 {type(value).__name__}（{value!r}）")
     if value < minimum or (maximum is not None and value > maximum):

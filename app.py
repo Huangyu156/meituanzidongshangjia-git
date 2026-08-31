@@ -497,7 +497,7 @@ class AutoListerApp:
             "slider_retry": tk.StringVar(value=str((existing or {}).get("slider_retry", 3))),
             "slider_wait_human": tk.StringVar(value=str((existing or {}).get("slider_wait_human", 30))),
             "id": tk.StringVar(value=(existing or {}).get("id", "")),
-            "cdp_port": tk.StringVar(value=str((existing or {}).get("cdp_port", "9221"))),
+            "cdp_port": tk.StringVar(value=str((existing or {}).get("cdp_port", "9222"))),
             "profile_dir": tk.StringVar(value=(existing or {}).get("profile_dir", "") if isinstance((existing or {}).get("profile_dir"), str) else ""),
         }
 
@@ -562,7 +562,7 @@ class AutoListerApp:
                 "password": fields["password"].get(),
                 "slider_retry": int(fields["slider_retry"].get() or 3),
                 "slider_wait_human": int(fields["slider_wait_human"].get() or 30),
-                "cdp_port": str(port),
+                "cdp_port": port,
                 "profile_dir": fields["profile_dir"].get().strip(),
             })
             confirmed["ok"] = True

@@ -302,8 +302,15 @@ async def _ensure_authenticated(page, account: AccountConfig, on_event: EventCal
         return
     # 需要登录或验证码：按 mode 分派。
     if mode == "autofill":
+        # 优先读 GUI 按账号保存的凭据（credentials-{id}.json），回退到全局凭据。
+        cred_path = (
+            Path.home() / "AppData" / "Local" / "MeituanAutoLister"
+            / f"credentials-{account.id}.json"
+        )
         try:
-            credentials = load_credentials()
+            credentials = load_credentials(path=cred_path)
+            if credentials is None:
+                credentials = load_credentials()
         except CredentialError as exc:
             raise ManualAccessRequiredError(str(exc)) from exc
         if credentials is None:

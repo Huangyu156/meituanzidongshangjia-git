@@ -1139,29 +1139,85 @@ async def logout_account(page: Page) -> bool:
         "div.acctinfo-container, "
         "IMG.ai-avatar"
     )
-    try:
-        opener = page.locator(menu_openers).first
-        if await opener.count() == 0 or not await opener.is_visible(timeout=2000):
-            return False
-        await opener.click(timeout=3000)
-        await page.wait_for_timeout(800)
-    except Exception:  # noqa: BLE001
-        return False
-
     logout_items = (
         "li.btn-logout, "
         "li:has-text('退出登录'), li:has-text('退出'), "
         "div[class*='logout']:has-text('退出'), "
         "a:has-text('退出登录')"
     )
+
+    # 打开菜单：账号区点击是「开/关」切换，无法预知当前状态。
+    # 采用「点击 + 轮询确认」：若点击把已开的菜单关了，下一轮点击会重新打开，
+    # 最多 4 轮覆盖所有 toggle 组合；每轮点击后轮询确认菜单真正可见。
+    # 登录后页面渲染可能未稳定（React 事件未绑定），4 轮仍失败时刷新页面重试。
+    menu_visible = False
+    for phase in range(2):
+        for attempt in range(4):
+            try:
+                opener = page.locator(menu_openers).first
+                if await opener.count() == 0 or not await opener.is_visible(timeout=2000):
+                    await page.wait_for_timeout(800)
+                    continue
+                # 点击可能被正在加载/重绘的页面拦截；重试轮用 force 点击兜底。
+                if attempt == 0:
+                    await opener.click(timeout=3000)
+                else:
+                    await opener.click(timeout=3000, force=True)
+                # 轮询确认菜单出现（弹出动画期间 is_visible 可能短暂为 False）
+                menu_visible = False
+                for _ in range(6):
+                    await page.wait_for_timeout(500)
+                    try:
+                        menu_container = page.locator("div.acctinfo-dropmenu-container").first
+                        if await menu_container.count() > 0 and await menu_container.is_visible(timeout=300):
+                            menu_visible = True
+                            break
+                    except Exception:  # noqa: BLE001
+                        continue
+                if menu_visible:
+                    break
+                await page.wait_for_timeout(800)
+            except Exception:  # noqa: BLE001 - 导航/重绘导致点击异常，重试
+                await page.wait_for_timeout(1200)
+        if menu_visible:
+            break
+        if phase == 0:
+            # 登录跳转后 React 事件可能未绑定：刷新页面等稳定后重试。
+            try:
+                await page.reload(wait_until="domcontentloaded")
+                await page.wait_for_timeout(4000)
+            except Exception:  # noqa: BLE001
+                pass
+
+    if menu_visible:
+        # 菜单已确认打开，定位登出项。
+        try:
+            logout_item = page.locator(logout_items).first
+            if await logout_item.count() > 0 and await logout_item.is_visible(timeout=2000):
+                try:
+                    # 菜单弹出有动画，元素可能短暂不稳定；加长超时让 Playwright 等到可点。
+                    await logout_item.click(timeout=8000)
+                    await page.wait_for_timeout(1500)
+                except Exception:  # noqa: BLE001
+                    pass
+        except Exception:  # noqa: BLE001
+            pass
+
+    # 登出兜底：清掉美团域 cookie 并跳转登录页，保证切号一定干净。
+    # UI 登出成功后页面已跳转登录页，兜底无需再执行；任何路径失败都强制清理。
     try:
-        logout_item = page.locator(logout_items).first
-        if await logout_item.count() == 0:
-            return False
-        await logout_item.click(timeout=3000)
-        await page.wait_for_timeout(1200)
+        state_after = await detect_access_state(page)
+        if state_after != "login_required":
+            await page.context.clear_cookies()
+            await page.goto(
+                "https://waimaie.meituan.com/new_fe/login_gw#/login",
+                wait_until="domcontentloaded",
+            )
+            await page.wait_for_timeout(2000)
+            state_after = await detect_access_state(page)
     except Exception:  # noqa: BLE001
-        return False
+        pass
+    return state_after == "login_required"
 
     # 确认弹窗（如有）点「确定/退出」；没有弹窗也视为已退出。
     confirm_selectors = (

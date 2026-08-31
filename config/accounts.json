@@ -17,7 +17,7 @@
       "name": "门店二",
       "enabled": true,
       "profile_dir": "",
-      "cdp_port": 9223,
+      "cdp_port": 9222,
       "categories": [],
       "credential": { "mode": "browser_saved" },
       "slider_retry": 3,

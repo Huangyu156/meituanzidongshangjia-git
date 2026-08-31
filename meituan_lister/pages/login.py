@@ -9,6 +9,7 @@ from meituan_lister.pages.product_list import (
     ManualAccessRequiredError,
     detect_access_state,
 )
+from meituan_lister.pages.slider import slide_with_human_fallback
 
 
 async def _unique_visible(page: Page, selector: str, name: str):
@@ -121,6 +122,12 @@ async def login_with_credentials(page: Page, account: str, password: str) -> Non
         )
     await submit_button.click()
     await page.wait_for_timeout(1200)
+
+    # 登录后处理人机滑条验证（与 browser_saved 路径保持一致）。
+    slider_result = await slide_with_human_fallback(page, max_retries=3, wait_for_human_seconds=30)
+    if slider_result != "ok":
+        raise ManualAccessRequiredError("滑块验证码未能通过，请人工完成滑块后重试。")
+
     state = await detect_access_state(page)
     if state == "verification_required":
         raise ManualAccessRequiredError(
