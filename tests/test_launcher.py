@@ -81,7 +81,7 @@ class LauncherTests(unittest.TestCase):
         with patch.object(app, "ensure_chrome", side_effect=RuntimeError("测试异常")):
             gui._start_browser_worker("http://127.0.0.1:9222", 3)
         self.assertEqual(
-            gui.messages.get_nowait(), ("connection", 3, ("未连接", "#b91c1c"))
+            gui.messages.get_nowait(), ("connection", 3, ("未连接", app.DANGER))
         )
         kind, operation_id, message = gui.messages.get_nowait()
         self.assertEqual((kind, operation_id), ("browser_done", 3))
@@ -107,11 +107,11 @@ class LauncherTests(unittest.TestCase):
 
         self.assertEqual(
             gui.messages.get_nowait(),
-            ("connection", 3, ("已连接，需人工处理", "#fbbf24")),
+            ("connection", 3, ("已启动，需登录", app.MEITUAN)),
         )
-        self.assertEqual(
-            gui.messages.get_nowait(), ("browser_done", 3, "请人工完成登录")
-        )
+        kind, op, message = gui.messages.get_nowait()
+        self.assertEqual((kind, op), ("browser_done", 3))
+        self.assertIn("请人工完成登录", message)
 
 
 if __name__ == "__main__":

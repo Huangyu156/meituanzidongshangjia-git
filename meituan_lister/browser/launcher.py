@@ -1,9 +1,15 @@
-"""安全查找、启动并连接专用 Chrome 浏览器。"""
+"""安全查找、启动并连接专用 Chrome 浏览器。
+
+换机一键连接：首选端口被其他程序占用时，自动向后扫描备选端口
+（9222~9222+CDP_FAILOVER_PORTS-1）启动/复用本软件专用 Chrome；
+绝不终止或接管任何外部进程。
+"""
 
 from __future__ import annotations
 
 import json
 import os
+import socket
 import subprocess
 import time
 import urllib.error
@@ -11,6 +17,7 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit, urlunsplit
 
 from meituan_lister.browser.cdp import attach_browser
 from meituan_lister.pages.login import login_with_credentials
@@ -25,6 +32,8 @@ CHROME_CANDIDATES = (
     / "Google/Chrome/Application/chrome.exe",
     Path(os.environ.get("LOCALAPPDATA", "")) / "Google/Chrome/Application/chrome.exe",
 )
+# 端口自动切换：从首选端口起向后尝试的端口数量（9222 → 9241）。
+CDP_FAILOVER_PORTS = 20
 
 
 def profile_dir(local_app_data: str | None = None) -> Path:
@@ -82,6 +91,65 @@ def probe_cdp(endpoint: str = DEFAULT_ENDPOINT) -> dict[str, Any] | None:
         return None
 
 
+def _port_free(port: int) -> bool:
+    """检查本机端口是否可绑定（空闲）。"""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            sock.bind(("127.0.0.1", port))
+            return True
+        except OSError:
+            return False
+
+
+def _endpoint_with_port(endpoint: str, port: int) -> str:
+    """把 endpoint 的端口替换为指定值。"""
+    parsed = urlsplit(endpoint)
+    netloc = f"{parsed.hostname or '127.0.0.1'}:{port}"
+    return urlunsplit((parsed.scheme, netloc, parsed.path, parsed.query, parsed.fragment))
+
+
+def resolve_available_endpoint(
+    endpoint: str = DEFAULT_ENDPOINT,
+    ports_to_try: int = CDP_FAILOVER_PORTS,
+) -> tuple[str, str]:
+    """端口自动切换：返回 (可用 endpoint, 说明)。
+
+    扫描顺序（从首选端口起向后 ports_to_try 个）：
+      1. 已有 Chrome CDP 在监听 → 直接复用（换机场景常见：上次启动的专用 Chrome 还在）；
+      2. 端口空闲 → 选中，用于启动新实例；
+      3. 端口被非 Chrome 程序占用 → 跳过，继续下一个。
+    全部不可用时返回首选端口与失败说明，由上层按原语义报错。
+    """
+    parsed = urlsplit(endpoint)
+    base_port = parsed.port or 9222
+    for offset in range(ports_to_try):
+        port = base_port + offset
+        candidate = _endpoint_with_port(endpoint, port)
+        response = probe_cdp(candidate)
+        if response is not None:
+            if classify_cdp_response(response) == "chrome":
+                note = (
+                    "首选端口被占用，已自动复用附近的 Chrome 调试端口 "
+                    f"{port}。"
+                    if offset
+                    else f"已复用端口 {port} 上的 Chrome。"
+                )
+                return candidate, note
+            continue  # 被其他程序占用，跳过
+        if _port_free(port):
+            note = (
+                f"首选端口 {base_port} 被占用，已自动切换到空闲端口 {port}。"
+                if offset
+                else ""
+            )
+            return candidate, note
+    return (
+        _endpoint_with_port(endpoint, base_port),
+        f"{base_port}~{base_port + ports_to_try - 1} 端口均不可用。",
+    )
+
+
 @dataclass
 class LaunchResult:
     ok: bool
@@ -95,46 +163,53 @@ def ensure_chrome(
     timeout_seconds: float = 15,
     profile: Path | str | None = None,
 ) -> LaunchResult:
-    """复用 Chrome CDP 或启动专用实例，绝不接管其他程序的端口。"""
-    existing = probe_cdp(endpoint)
-    if existing is not None:
-        if classify_cdp_response(existing) == "chrome":
-            return LaunchResult(
-                True, "已复用运行中的 Chrome。", reused=True, endpoint=endpoint
-            )
+    """复用 Chrome CDP 或启动专用实例；首选端口被占用时自动切换到可用端口。
+
+    换机一键连接：9222 被其他程序占用时，自动扫描 9222+1 起的备选端口，
+    在空闲端口上启动本软件专用 Chrome（或复用附近已有的 Chrome 调试端口）。
+    绝不终止或接管任何外部进程。
+    """
+    resolved, note = resolve_available_endpoint(endpoint)
+    if probe_cdp(resolved) is not None:
+        if classify_cdp_response(probe_cdp(resolved) or {}) == "chrome":
+            message = "已复用运行中的 Chrome。" + (f"（{note}）" if note else "")
+            return LaunchResult(True, message, reused=True, endpoint=resolved)
         return LaunchResult(
-            False, "端口已被其他程序占用，未启动或终止任何进程。", endpoint=endpoint
+            False,
+            "端口已被其他程序占用，未启动或终止任何进程。",
+            endpoint=resolved,
         )
 
     chrome = find_chrome()
     if chrome is None:
         return LaunchResult(
-            False, "未找到 Chrome，请安装 Google Chrome 后重试。", endpoint=endpoint
+            False, "未找到 Chrome，请安装 Google Chrome 后重试。", endpoint=resolved
         )
 
     resolved_profile = Path(profile) if profile is not None else profile_dir()
     try:
         resolved_profile.mkdir(parents=True, exist_ok=True)
         subprocess.Popen(
-            [str(chrome), *build_chrome_args(resolved_profile, endpoint)]
+            [str(chrome), *build_chrome_args(resolved_profile, resolved)]
         )
     except OSError as exc:
-        return LaunchResult(False, f"启动 Chrome 失败: {exc}", endpoint=endpoint)
+        return LaunchResult(False, f"启动 Chrome 失败: {exc}", endpoint=resolved)
 
     deadline = time.monotonic() + timeout_seconds
     while time.monotonic() < deadline:
-        response = probe_cdp(endpoint)
+        response = probe_cdp(resolved)
         if response is not None:
             if classify_cdp_response(response) == "chrome":
-                return LaunchResult(True, "Chrome 已启动并连接。", endpoint=endpoint)
+                message = "Chrome 已启动并连接。" + (f"（{note}）" if note else "")
+                return LaunchResult(True, message, endpoint=resolved)
             return LaunchResult(
-                False, "端口已被其他程序占用，未接管该端口。", endpoint=endpoint
+                False, "端口已被其他程序占用，未接管该端口。", endpoint=resolved
             )
         time.sleep(0.25)
     return LaunchResult(
         False,
         f"Chrome 已启动，但在 {timeout_seconds:g} 秒内未连接 CDP。",
-        endpoint=endpoint,
+        endpoint=resolved,
     )
 
 

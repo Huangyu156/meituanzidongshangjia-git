@@ -703,15 +703,19 @@ class AutoListerApp:
         threading.Thread(target=self._start_browser_worker, args=(endpoint, operation_id), daemon=True).start()
 
     def _start_browser_worker(self, endpoint: str, operation_id: int) -> None:
-        """启动/复用 Chrome；登录态未就绪时按「已启动、待登录」软处理，不再整体报失败。"""
+        """启动/复用 Chrome；端口被占用时自动切换到可用端口（换机一键连接）。"""
         try:
             result = ensure_chrome(endpoint)
             if not result.ok:
                 self.messages.put(("connection", operation_id, ("未连接", DANGER)))
                 self.messages.put(("browser_done", operation_id, result.message))
                 return
+            # 端口自动切换生效时，把实际端点回填到输入框，后续检测/运行沿用。
+            if result.endpoint and result.endpoint != endpoint:
+                self.messages.put(("log", operation_id, f"{result.message}\n"))
+                self.messages.put(("endpoint", operation_id, result.endpoint))
             try:
-                navigation = asyncio.run(open_product_list(endpoint))
+                navigation = asyncio.run(open_product_list(result.endpoint or endpoint))
             except Exception as exc:  # noqa: BLE001
                 # Chrome 已打开：提示待登录，不当作启动失败。
                 self.messages.put(("connection", operation_id, ("已启动，待登录", MEITUAN)))
@@ -1015,6 +1019,10 @@ class AutoListerApp:
                     text, color = value
                     self.connection_var.set(str(text))
                     self.connection_dot.configure(foreground=str(color))
+                elif kind == "endpoint":
+                    flush_logs()
+                    # 端口自动切换后回填实际端点，后续检测/运行沿用同一端口。
+                    self.cdp_var.set(str(value))
                 elif kind == "schedule_status":
                     flush_logs()
                     self.schedule_status_var.set(str(value))

@@ -372,6 +372,9 @@ async def _run_account_once(
         outcome.message = f"启动 Chrome 失败：{launch.message}"
         return outcome
     own_chrome = not launch.reused
+    # 端口自动切换生效时，后续 CDP 操作沿用实际端点（关闭也按同一端点收尾）。
+    if launch.endpoint:
+        endpoint = launch.endpoint
 
     pw = None
     try:
