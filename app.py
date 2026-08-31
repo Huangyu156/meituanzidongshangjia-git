@@ -849,6 +849,17 @@ class AutoListerApp:
         if event.kind == "batch_account_start":
             self.batch_account_var.set(f"账号：{account}")
             self.batch_stage_var.set("正在登录并扫描")
+        elif event.kind == "down_list_ready":
+            self.batch_stage_var.set(f"已进入「已下架」列表")
+        elif event.kind == "down_list_enter_failed":
+            self.batch_stage_var.set("进入已下架失败，自动恢复中…")
+        elif event.kind == "account_logout":
+            self.batch_stage_var.set(f"已退出 {account}")
+        elif event.kind == "account_switch":
+            self.batch_stage_var.set(f"切换账号：{account} → 下一个")
+        elif event.kind == "profile_conflict_warning":
+            if event.message:
+                self._append_log(f"[警告] {event.message}\n")
         elif event.kind in ("batch_retry", "recovering_page"):
             self.batch_stage_var.set(event.message or "准备重试")
         elif event.kind == "slider_failed":

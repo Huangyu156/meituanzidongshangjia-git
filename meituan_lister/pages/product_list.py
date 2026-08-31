@@ -945,17 +945,21 @@ async def detect_access_state(page: Page) -> str:
     校验确认业务页面，避免把未知页面误判为已登录。
     """
     probes = (
-        ("verification_required", "验证码登录"),
-        ("verification_required", "验证码"),
-        ("verification_required", "安全验证"),
-        ("verification_required", "人机验证"),
-        ("verification_required", "滑动验证"),
-        ("verification_required", "扫码验证"),
-        ("login_required", "扫码登录"),
+        # 登录态判定优先：登录页的「账号登录/验证码登录」是登录方式 Tab，
+        # 不是人机验证，必须先识别为 login_required，否则切号流程会误判。
         ("login_required", "账号登录"),
+        ("login_required", "扫码登录"),
         ("login_required", "输入账号"),
         ("login_required", "请登录"),
         ("login_required", "登录后"),
+        # 真正的人机验证/滑块判定：用不会与登录 Tab 名混淆的精确词。
+        ("verification_required", "滑动验证"),
+        ("verification_required", "安全验证"),
+        ("verification_required", "人机验证"),
+        ("verification_required", "图形验证码"),
+        ("verification_required", "短信验证码"),
+        ("verification_required", "输入验证码"),
+        ("verification_required", "扫码验证"),
     )
     # 登录与安全验证通常由外层页面承载；仅检查主页面可避免业务 iframe
     # 尚未创建时把探测本身变成启动失败。
@@ -1121,6 +1125,59 @@ async def ensure_down_list(page: Page) -> None:
             await page.wait_for_timeout(600)
 
     raise RuntimeError(f"无法回到已下架列表: {last_err}")
+
+
+async def logout_account(page: Page) -> bool:
+    """账号退出登录：点击右上角账号区 → 弹出菜单 → 点「退出」。
+
+    2026-08-31 实测 DOM：账号区 div.acctinfo-container-wrapper，
+    弹出 div.acctinfo-dropmenu-container，登出项 li.btn-logout。
+    任何一步定位失败返回 False（不强行跳登出 URL），由调用方关闭 Chrome 兜底。
+    """
+    menu_openers = (
+        "div.acctinfo-container-wrapper, "
+        "div.acctinfo-container, "
+        "IMG.ai-avatar"
+    )
+    try:
+        opener = page.locator(menu_openers).first
+        if await opener.count() == 0 or not await opener.is_visible(timeout=2000):
+            return False
+        await opener.click(timeout=3000)
+        await page.wait_for_timeout(800)
+    except Exception:  # noqa: BLE001
+        return False
+
+    logout_items = (
+        "li.btn-logout, "
+        "li:has-text('退出登录'), li:has-text('退出'), "
+        "div[class*='logout']:has-text('退出'), "
+        "a:has-text('退出登录')"
+    )
+    try:
+        logout_item = page.locator(logout_items).first
+        if await logout_item.count() == 0:
+            return False
+        await logout_item.click(timeout=3000)
+        await page.wait_for_timeout(1200)
+    except Exception:  # noqa: BLE001
+        return False
+
+    # 确认弹窗（如有）点「确定/退出」；没有弹窗也视为已退出。
+    confirm_selectors = (
+        "div[role='dialog'] button:has-text('确定'), "
+        "div[role='dialog'] button:has-text('退出'), "
+        "div[class*='modal'] button:has-text('确定'), "
+        "button:has-text('确认退出')"
+    )
+    try:
+        confirm = page.locator(confirm_selectors).first
+        if await confirm.count() > 0 and await confirm.is_visible(timeout=1200):
+            await confirm.click(timeout=2000)
+            await page.wait_for_timeout(1500)
+    except Exception:  # noqa: BLE001
+        pass
+    return True
 
 
 async def scan_visible_rows(page: Page) -> List[ListRow]:

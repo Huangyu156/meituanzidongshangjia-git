@@ -419,6 +419,32 @@ async def _run_account_once(
             return outcome
 
         selected = _selected_categories(account)
+        # 主动进入商品「已下架」列表（覆盖 manual/profile 模式：登录校验跳过后，
+        # 仍要确保落在已下架 Tab 上，而不是依赖后续异常恢复绕路）。
+        try:
+            await product_list.ensure_down_list(page)
+            _emit(
+                on_event,
+                _event(
+                    "down_list_ready",
+                    RunStatus.LIST_READY,
+                    account_id=account.id,
+                    account_name=account.name,
+                    message=f"[{account.id}] 已进入商品「已下架」列表",
+                ),
+            )
+        except Exception as exc:  # noqa: BLE001
+            # 进入失败交由 run_all_pages 的恢复循环处理，不在此阻断。
+            _emit(
+                on_event,
+                _event(
+                    "down_list_enter_failed",
+                    RunStatus.RECOVERING_PAGE,
+                    account_id=account.id,
+                    account_name=account.name,
+                    message=f"[{account.id}] 进入已下架列表失败，将自动恢复：{exc}",
+                ),
+            )
         summary = await run_all_pages(
             page,
             selected_categories=selected,
@@ -457,6 +483,26 @@ async def _run_account_once(
         return outcome
     finally:
         if pw is not None:
+            # 账号切换前先尝试安全登出（清理登录态；失败不阻断，由关闭 Chrome 兜底）。
+            try:
+                if own_chrome and not outcome.crashed and not outcome.skipped:
+                    logged_out = await product_list.logout_account(page)
+                    _emit(
+                        on_event,
+                        _event(
+                            "account_logout",
+                            RunStatus.LIST_READY,
+                            account_id=account.id,
+                            account_name=account.name,
+                            message=(
+                                f"[{account.id}] 已退出登录"
+                                if logged_out
+                                else f"[{account.id}] 未找到登出入口（将直接关闭 Chrome 切换）"
+                            ),
+                        ),
+                    )
+            except Exception:  # noqa: BLE001
+                pass
             try:
                 await pw.stop()
             except Exception:  # noqa: BLE001
@@ -491,6 +537,28 @@ def _merge_batch(batch: RunSummary, outcome: AccountOutcome) -> None:
         batch.need_human += 1
 
 
+def _warn_shared_profiles(config: AccountsConfig, on_event: EventCallback | None) -> None:
+    """两个账号配置了相同的 profile_dir 时发警告事件（切换会串登录态）。"""
+    seen: dict[str, str] = {}
+    for account in config.enabled_accounts:
+        profile = _resolve_profile(account)
+        key = str(profile).casefold()
+        if key in seen:
+            _emit(
+                on_event,
+                _event(
+                    "profile_conflict_warning",
+                    RunStatus.LIST_READY,
+                    message=(
+                        f"账号「{seen[key]}」与「{account.name}」共用同一 profile：{profile}。"
+                        "切换账号时会串登录态，建议为每个账号配置独立的 profile_dir。"
+                    ),
+                ),
+            )
+        else:
+            seen[key] = account.name
+
+
 async def _run_batch_async(
     config: AccountsConfig,
     *,
@@ -504,6 +572,9 @@ async def _run_batch_async(
     accelerated_stop = False
     start_time = time.monotonic()
     timeout_seconds = policy.global_timeout_minutes * 60
+
+    # profile 隔离校验：两个账号共用同一 profile 会串登录态，切换时互相覆盖。
+    _warn_shared_profiles(config, on_event)
 
     for position, account in enumerate(config.enabled_accounts, start=1):
         if stop_event is not None and bool(stop_event.is_set()):
@@ -597,6 +668,18 @@ async def _run_batch_async(
             break
 
         if position < len(config.enabled_accounts) and not accelerated_stop:
+            # 账号切换提示：进入冷却前先尝试登出当前账号（清理登录态）。
+            if not outcome.login_failed and not outcome.crashed:
+                _emit(
+                    on_event,
+                    _event(
+                        "account_switch",
+                        RunStatus.WAITING_HUMAN if outcome.need_human else RunStatus.LIST_READY,
+                        account_id=account.id,
+                        account_name=account.name,
+                        message=f"[{account.id}] 处理完成，准备切换到下一个账号。",
+                    ),
+                )
             delay = policy.between_accounts_delay_seconds
             if delay > 0:
                 stopped = await _delay_or_cancel(delay, stop_event)
