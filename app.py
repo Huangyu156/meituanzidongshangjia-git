@@ -266,11 +266,11 @@ class AutoListerApp:
         ttk.Button(toolbar, text="编辑", style="Ghost.TButton", command=self._account_form_edit).pack(side=tk.LEFT, padx=2)
         ttk.Button(toolbar, text="删除", style="Ghost.TButton", command=self._account_delete).pack(side=tk.LEFT, padx=2)
         ttk.Button(toolbar, text="刷新", style="Ghost.TButton", command=self.refresh_account_panel).pack(side=tk.LEFT, padx=2)
-        columns = ("on", "name", "login", "slider", "cats")
+        columns = ("on", "name", "login", "cats")
         self.account_tree = ttk.Treeview(card, columns=columns, show="headings", height=9)
         for key, text, width in (
-            ("on", "启用", 46), ("name", "账号名称", 150), ("login", "登录方式", 90),
-            ("slider", "滑块", 64), ("cats", "类目数", 56),
+            ("on", "启用", 46), ("name", "账号备注", 160), ("login", "登录账号", 150),
+            ("cats", "类目数", 56),
         ):
             self.account_tree.heading(key, text=text)
             self.account_tree.column(key, width=width, anchor="w", stretch=(key == "name"))
@@ -468,18 +468,27 @@ class AutoListerApp:
         enabled = sum(1 for a in data.get("accounts", []) if a.get("enabled"))
         self.account_count_var.set(f"{enabled} 个启用 / {len(data['accounts'])} 个")
         for account in data.get("accounts", []):
-            mode = "autofill"
-            cred = account.get("credential")
-            if isinstance(cred, dict):
-                mode = cred.get("mode", "autofill")
+            # 登录账号从凭据文件读取（用于列表展示，密码永不显示）。
+            login_account = ""
+            try:
+                cred = load_credentials(
+                    path=_CREDS_DIR / f"credentials-{account.get('id', '')}.json"
+                )
+                if cred is not None:
+                    login_account = cred[0]
+            except CredentialError:
+                pass
             self.account_tree.insert("", tk.END, iid=str(account.get("id", "")),
                 values=("●" if account.get("enabled") else "○",
                         account.get("name", account.get("id", "")),
-                        _LOGIN_MODE_MAP.get(mode, mode),
-                        f"{account.get('slider_retry', 3)}×",
+                        login_account or "（未设置）",
                         str(len(account.get("categories") or []))))
 
     def _account_form_window(self, title: str, existing: dict | None = None) -> tuple[dict, bool]:
+        """简化账号表单：登录账号 / 登录密码 / 账号备注。
+
+        登录方式固定为「自动输入账号密码」（autofill），滑块验证按需自动处理。
+        """
         dialog = tk.Toplevel(self.root)
         dialog.title(title)
         dialog.configure(bg=INK)
@@ -488,82 +497,53 @@ class AutoListerApp:
         result: dict = {}
         confirmed = {"ok": False}
 
+        # 编辑时回显既有登录账号（从凭据文件读取，不显示密码明文）。
+        existing_login = ""
+        if existing is not None:
+            try:
+                cred = load_credentials(
+                    path=_CREDS_DIR / f"credentials-{existing.get('id', '')}.json"
+                )
+                if cred is not None:
+                    existing_login = cred[0]
+            except CredentialError:
+                pass
+
         fields = {
-            "name": tk.StringVar(value=(existing or {}).get("name", "")),
-            "enabled": tk.BooleanVar(value=bool((existing or {}).get("enabled", True))),
-            "login_mode": tk.StringVar(value=_LOGIN_MODE_MAP.get(
-                (existing or {}).get("credential", {}).get("mode", "autofill") if isinstance((existing or {}).get("credential"), dict) else "autofill", "自动填表（保存的账号密码）")),
+            "login_account": tk.StringVar(value=existing_login),
             "password": tk.StringVar(),
-            "slider_retry": tk.StringVar(value=str((existing or {}).get("slider_retry", 3))),
-            "slider_wait_human": tk.StringVar(value=str((existing or {}).get("slider_wait_human", 30))),
-            "id": tk.StringVar(value=(existing or {}).get("id", "")),
-            "cdp_port": tk.StringVar(value=str((existing or {}).get("cdp_port", "9222"))),
-            "profile_dir": tk.StringVar(value=(existing or {}).get("profile_dir", "") if isinstance((existing or {}).get("profile_dir"), str) else ""),
+            "name": tk.StringVar(value=(existing or {}).get("name", "")),
         }
 
         body = ttk.Frame(dialog, style="Bg.TFrame", padding=14)
         body.pack(fill=tk.BOTH, expand=True)
-        # 账号名称（新建时名称即 ID；编辑时展示既有名称）
-        ttk.Label(body, text="账号名称", style="Section.TLabel").pack(anchor=tk.W, pady=(0, 6))
-        ttk.Entry(body, textvariable=fields["name"], width=30).pack(fill=tk.X)
-        check_line = ttk.Frame(body, style="Bg.TFrame")
-        check_line.pack(fill=tk.X, pady=(2, 0))
-        ttk.Checkbutton(check_line, text="启用此账号", variable=fields["enabled"]).pack(anchor=tk.W)
-        if existing is not None:
-            ttk.Label(body, text=f"账号 ID：{existing.get('id', '')}", style="Muted.TLabel").pack(anchor=tk.W)
+        grid = ttk.Frame(body, style="Bg.TFrame")
+        grid.pack(fill=tk.X)
+        ttk.Label(grid, text="登录账号").grid(row=0, column=0, sticky="w", padx=6, pady=6)
+        ttk.Entry(grid, textvariable=fields["login_account"], width=28).grid(row=0, column=1, sticky="w", padx=6)
+        ttk.Label(grid, text="登录密码").grid(row=1, column=0, sticky="w", padx=6, pady=6)
+        ttk.Entry(grid, textvariable=fields["password"], show="●", width=28).grid(row=1, column=1, sticky="w", padx=6)
+        ttk.Label(grid, text="账号备注").grid(row=2, column=0, sticky="w", padx=6, pady=6)
+        ttk.Entry(grid, textvariable=fields["name"], width=28).grid(row=2, column=1, sticky="w", padx=6)
 
         ttk.Separator(body).pack(fill=tk.X, pady=8)
-        ttk.Label(body, text="登录方式", style="Section.TLabel").pack(anchor=tk.W, pady=(0, 6))
-        login_grid = ttk.Frame(body, style="Bg.TFrame")
-        login_grid.pack(fill=tk.X)
-        ttk.Label(login_grid, text="方式").grid(row=0, column=0, sticky="w", padx=6, pady=4)
-        ttk.Combobox(login_grid, textvariable=fields["login_mode"], values=[label for _, label in _LOGIN_MODES],
-                     state="readonly", width=26).grid(row=0, column=1, sticky="w", padx=6)
-        ttk.Label(login_grid, text="密码（自动填表用）").grid(row=1, column=0, sticky="w", padx=6, pady=4)
-        ttk.Entry(login_grid, textvariable=fields["password"], show="●", width=28).grid(row=1, column=1, sticky="w", padx=6)
-
-        ttk.Separator(body).pack(fill=tk.X, pady=8)
-        ttk.Label(body, text="滑块验证（browser_saved 模式）", style="Section.TLabel").pack(anchor=tk.W, pady=(0, 6))
-        slider_grid = ttk.Frame(body, style="Bg.TFrame")
-        slider_grid.pack(fill=tk.X)
-        ttk.Label(slider_grid, text="自动重试次数").grid(row=0, column=0, sticky="w", padx=6, pady=4)
-        ttk.Spinbox(slider_grid, from_=0, to=10, textvariable=fields["slider_retry"], width=8).grid(row=0, column=1, sticky="w", padx=6)
-        ttk.Label(slider_grid, text="人工等待（秒）").grid(row=1, column=0, sticky="w", padx=6, pady=4)
-        ttk.Spinbox(slider_grid, from_=0, to=300, textvariable=fields["slider_wait_human"], width=8).grid(row=1, column=1, sticky="w", padx=6)
-
-        ttk.Separator(body).pack(fill=tk.X, pady=8)
-        ttk.Label(body, text="高级设置（一般无需修改）", style="Section.TLabel").pack(anchor=tk.W, pady=(0, 6))
-        adv = ttk.Frame(body, style="Bg.TFrame")
-        adv.pack(fill=tk.X)
-        ttk.Label(adv, text="账号 ID").grid(row=0, column=0, sticky="w", padx=6, pady=4)
-        ttk.Entry(adv, textvariable=fields["id"], width=14).grid(row=0, column=1, sticky="w", padx=6)
-        ttk.Label(adv, text="CDP 端口").grid(row=0, column=2, sticky="w", padx=6, pady=4)
-        ttk.Entry(adv, textvariable=fields["cdp_port"], width=8).grid(row=0, column=3, sticky="w", padx=6)
-        ttk.Label(adv, text="Profile 目录（留空=自动）").grid(row=1, column=0, sticky="w", padx=6, pady=4)
-        ttk.Entry(adv, textvariable=fields["profile_dir"], width=30).grid(row=1, column=1, columnspan=3, sticky="w", padx=6)
+        ttk.Label(body, text="登录方式：自动输入账号密码（软件自动填表 + 自动过滑块）",
+                  style="Muted.TLabel").pack(anchor=tk.W)
 
         def on_ok() -> None:
-            aid = fields["id"].get().strip()
-            if not aid:
-                messagebox.showerror("参数错误", "账号 ID 不能为空。", parent=dialog)
+            login_account = fields["login_account"].get().strip()
+            password = fields["password"].get()
+            if not login_account:
+                messagebox.showerror("参数错误", "登录账号不能为空。", parent=dialog)
                 return
-            try:
-                port = int(fields["cdp_port"].get())
-                if not 1 <= port <= 65535:
-                    raise ValueError
-            except ValueError:
-                messagebox.showerror("参数错误", "CDP 端口必须是 1–65535 的数字。", parent=dialog)
+            if not password:
+                messagebox.showerror("参数错误", "登录密码不能为空。", parent=dialog)
                 return
             result.update({
-                "id": aid,
-                "name": fields["name"].get().strip() or aid,
-                "enabled": bool(fields["enabled"].get()),
-                "login_mode": _LOGIN_MODE_REV.get(fields["login_mode"].get(), "autofill"),
-                "password": fields["password"].get(),
-                "slider_retry": int(fields["slider_retry"].get() or 3),
-                "slider_wait_human": int(fields["slider_wait_human"].get() or 30),
-                "cdp_port": port,
-                "profile_dir": fields["profile_dir"].get().strip(),
+                "login_account": login_account,
+                "password": password,
+                "name": fields["name"].get().strip() or login_account,
+                "login_mode": "autofill",
             })
             confirmed["ok"] = True
             dialog.destroy()
@@ -575,7 +555,7 @@ class AutoListerApp:
 
         # 居中：等所有控件渲染后计算自然大小
         dialog.update_idletasks()
-        w = max(dialog.winfo_reqwidth(), 520)
+        w = max(dialog.winfo_reqwidth(), 480)
         h = min(dialog.winfo_reqheight() + 10, self.root.winfo_screenheight() - 100)
         x = self.root.winfo_rootx() + (self.root.winfo_width() - w) // 2
         y = self.root.winfo_rooty() + (self.root.winfo_height() - h) // 2
@@ -584,25 +564,29 @@ class AutoListerApp:
         self.root.wait_window(dialog)
         return result, confirmed["ok"]
 
+    def _next_account_id(self, data: dict) -> str:
+        """自动生成唯一账号 ID（account-1, account-2, ...）。"""
+        used = {str(a.get("id", "")) for a in data.get("accounts", [])}
+        n = 1
+        while f"account-{n}" in used:
+            n += 1
+        return f"account-{n}"
+
     def _account_form_new(self) -> None:
         fields, ok = self._account_form_window("添加账号")
         if not ok:
             return
         data = _load_accounts_json()
-        for a in data["accounts"]:
-            if a.get("id") == fields["id"]:
-                messagebox.showerror("参数错误", f"账号 ID「{fields['id']}」已存在。")
-                return
+        account_id = self._next_account_id(data)
         data["accounts"].append({
-            "id": fields["id"], "name": fields["name"],
-            "enabled": fields["enabled"], "cdp_port": fields["cdp_port"],
-            "credential": {"mode": fields["login_mode"]},
-            "categories": [], "profile_dir": fields["profile_dir"],
-            "slider_retry": fields["slider_retry"], "slider_wait_human": fields["slider_wait_human"],
+            "id": account_id, "name": fields["name"],
+            "enabled": True, "cdp_port": 9222,
+            "credential": {"mode": "autofill"},
+            "categories": [], "profile_dir": "",
+            "slider_retry": 3, "slider_wait_human": 30,
         })
         _save_accounts_json(data)
-        if fields.get("password"):
-            self._save_account_password(fields["id"], fields["password"])
+        self._save_account_password(account_id, fields["login_account"], fields["password"])
         self.refresh_account_panel()
         self._append_log(f"已添加账号「{fields['name']}」。\n")
 
@@ -620,15 +604,9 @@ class AutoListerApp:
         if not ok:
             return
         account["name"] = fields["name"]
-        account["enabled"] = fields["enabled"]
-        account["cdp_port"] = fields["cdp_port"]
-        account["credential"] = {"mode": fields["login_mode"]}
-        account["profile_dir"] = fields["profile_dir"]
-        account["slider_retry"] = fields["slider_retry"]
-        account["slider_wait_human"] = fields["slider_wait_human"]
+        account["credential"] = {"mode": "autofill"}
         _save_accounts_json(data)
-        if fields.get("password"):
-            self._save_account_password(account["id"], fields["password"])
+        self._save_account_password(account["id"], fields["login_account"], fields["password"])
         self.refresh_account_panel()
         self._append_log(f"账号「{account['name']}」已更新。\n")
 
@@ -649,12 +627,12 @@ class AutoListerApp:
         self.refresh_account_panel()
         self._append_log(f"账号「{target.get('name', iid)}」已删除。\n")
 
-    def _save_account_password(self, account_id: str, password: str) -> None:
+    def _save_account_password(self, account_id: str, login_account: str, password: str) -> None:
         path = _CREDS_DIR / f"credentials-{account_id}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         try:
-            save_credentials(account_id, password, path=path)
-            self._append_log(f"账号「{account_id}」密码已加密保存。\n")
+            save_credentials(login_account, password, path=path)
+            self._append_log(f"账号「{account_id}」登录账号与密码已加密保存。\n")
         except CredentialError as exc:
             messagebox.showerror("凭据保存失败", str(exc))
 

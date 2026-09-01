@@ -1,25 +1,25 @@
 {
   "accounts": [
     {
-      "id": "A",
+      "id": "account-1",
       "name": "门店一（主号）",
       "enabled": true,
       "profile_dir": "",
       "cdp_port": 9222,
       "categories": [],
-      "credential": { "mode": "browser_saved" },
+      "credential": { "mode": "autofill" },
       "slider_retry": 3,
       "slider_wait_human": 30,
       "after_account_delay_seconds": 0
     },
     {
-      "id": "B",
+      "id": "account-2",
       "name": "门店二",
       "enabled": true,
       "profile_dir": "",
       "cdp_port": 9222,
       "categories": [],
-      "credential": { "mode": "browser_saved" },
+      "credential": { "mode": "autofill" },
       "slider_retry": 3,
       "slider_wait_human": 30,
       "after_account_delay_seconds": 60
