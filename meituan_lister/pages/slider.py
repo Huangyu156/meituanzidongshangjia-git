@@ -31,7 +31,7 @@ async def detect_slider(page: Page) -> bool:
     返回 True 表示页面上存在滑块验证元素。
     """
     try:
-        return await page.locator(S.SLIDER_CONTAINER).is_visible(timeout=2000)
+        return await page.locator(S.SLIDER_CONTAINER).first.is_visible(timeout=2000)
     except Exception:  # noqa: BLE001
         return False
 
@@ -44,28 +44,68 @@ async def _random_slide_path(
 ) -> None:
     """带随机噪声的鼠标拖拽路径，模拟真人操作。
 
-    使用分段贝塞尔曲线 + 随机抖动，避免匀速直线被检测。
+    使用分段贝塞尔曲线 + 随机抖动 + 变速（慢→快→慢），避免匀速直线被检测。
     """
     start_x = box["x"] + box["width"] / 2
     start_y = box["y"] + box["height"] / 2
 
-    target_x = start_x + target_offset + random.randint(-3, 3)
-    target_y = start_y + random.randint(-2, 2)
+    target_x = start_x + target_offset + random.randint(-4, 4)
+    target_y = start_y + random.randint(-3, 3)
 
+    # 起始停顿：真人从移动到按下之间有延迟
     await page.mouse.move(start_x, start_y)
+    await page.wait_for_timeout(random.randint(80, 220))
     await page.mouse.down()
+    await page.wait_for_timeout(random.randint(60, 180))
 
-    steps = random.randint(20, 35)
+    # 先小幅试探移动（真人拖动前常有微小位移）
+    probe = random.randint(3, 10)
+    await page.mouse.move(start_x + probe, start_y + random.randint(-2, 2))
+    await page.wait_for_timeout(random.randint(30, 90))
+
+    steps = random.randint(28, 45)
     for i in range(1, steps + 1):
         t = i / steps
-        jitter_y = math.sin(t * math.pi * 4) * random.uniform(0, 2)
-        ease = 1 - (1 - t) ** 3  # 缓出效果
+        # 速度曲线：前 20% 慢（起步），中段快，末段慢（对齐）
+        if t < 0.25:
+            ease = (t / 0.25) ** 2 * 0.45
+        elif t < 0.8:
+            ease = 0.45 + ((t - 0.25) / 0.55) * 0.45
+        else:
+            ease = 0.9 + ((t - 0.8) / 0.2) * 0.1
+        jitter_y = math.sin(t * math.pi * 3.5) * random.uniform(0.5, 2.2)
         x = start_x + (target_x - start_x) * ease
         y = start_y + (target_y - start_y) * ease + jitter_y
         await page.mouse.move(x, y)
-        await asyncio.sleep(random.uniform(0.005, 0.015))
+        await asyncio.sleep(random.uniform(0.008, 0.02))
 
+    # 末段微调：接近目标时小幅度来回（模拟对齐缺口）
+    for _ in range(random.randint(1, 3)):
+        nudge = random.uniform(-2.5, 2.5)
+        await page.mouse.move(target_x + nudge, target_y + random.uniform(-1, 1))
+        await asyncio.sleep(random.uniform(0.02, 0.05))
+
+    await page.wait_for_timeout(random.randint(80, 200))
     await page.mouse.up()
+
+
+async def _slider_failed_hint(page: Page) -> str:
+    """读取滑块失败提示文案（如「验证失败，请重试」），用于日志与判定。"""
+    try:
+        hint = await page.evaluate(
+            """() => {
+                const tip = document.getElementById('yodaSliderTip')
+                    || document.querySelector('[class*="slider-tip"]')
+                    || document.querySelector('[class*="verify-msg"]');
+                if (!tip) return '';
+                const style = getComputedStyle(tip);
+                if (style.display === 'none' || !tip.offsetParent) return '';
+                return (tip.textContent || '').trim().slice(0, 40);
+            }"""
+        )
+        return str(hint)
+    except Exception:  # noqa: BLE001
+        return ""
 
 
 async def slide_to_pass(
@@ -84,8 +124,11 @@ async def slide_to_pass(
     """
     for attempt in range(1, max_retries + 1):
         try:
-            slider_btn = page.locator(S.SLIDER_BUTTON)
+            slider_btn = page.locator(S.SLIDER_BUTTON).first
             if not await slider_btn.is_visible(timeout=1500):
+                # 按钮不可见：可能已通过（滑块消失）或非 yoda 滑块
+                if await detect_slider(page):
+                    continue
                 return True
 
             btn_box = await slider_btn.bounding_box()
@@ -97,19 +140,31 @@ async def slide_to_pass(
             target_offset = max(track_width - btn_box["width"] * 0.5, 100)
 
             await _random_slide_path(page, track_width, target_offset, btn_box)
-            await page.wait_for_timeout(800)
+            await page.wait_for_timeout(1000)
 
             # 验证是否通过：滑块消失或成功标志出现
             if not await detect_slider(page):
                 return True
-            success = page.locator(S.SLIDER_SUCCESS)
-            if await success.is_visible(timeout=1000):
+            success = page.locator(S.SLIDER_SUCCESS).first
+            try:
+                if await success.is_visible(timeout=800):
+                    return True
+            except Exception:  # noqa: BLE001
+                pass
+
+            hint = await _slider_failed_hint(page)
+            if hint and "成功" in hint:
                 return True
 
             if attempt < max_retries:
                 delay = _SLIDER_RETRY_DELAYS[
                     min(attempt - 1, len(_SLIDER_RETRY_DELAYS) - 1)
                 ]
+                if on_event is not None:
+                    try:
+                        on_event(("slider_retry", f"滑块第 {attempt} 次未通过，{delay:.1f}s 后重试"))
+                    except Exception:  # noqa: BLE001
+                        pass
                 await asyncio.sleep(delay)
 
         except Exception:  # noqa: BLE001

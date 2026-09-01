@@ -180,7 +180,11 @@ LOGIN_SUBMIT_BUTTON = (
 )
 
 # ---- 滑块验证 ----
+# 2026-09-01 实测美团登录滑块：yoda 体系（纯拖拽，非拼图缺口）。
+# 结构：yoda-slider-wrapper > box-wrapper#yodaBoxWrapper（轨道 232px）
+#      > #yodaMoveingBar（拖拽按钮 12px）+ #yodaBox（滑块图标）
 SLIDER_CONTAINER = (
+    ".yoda-slider-wrapper, "
     "div[class*='slide-verify'], "
     "div[class*='nc_scale'], "
     "div[id*='nc'], "
@@ -190,12 +194,15 @@ SLIDER_CONTAINER = (
     "div[id*='slide']"
 )
 SLIDER_TRACK = (
+    "#yodaBoxWrapper, "
+    ".yoda-slider-wrapper .box-wrapper, "
     "div[class*='slide-verify'] div[class*='track'], "
     "div[class*='nc_scale'] span[class*='scale'], "
     "div[class*='slider'] div[class*='track'], "
     "div[class*='_slide_'] div[class*='track']"
 )
 SLIDER_BUTTON = (
+    "#yodaMoveingBar, "
     "div[class*='slide-verify'] div[class*='slider'], "
     "span[class*='nc_iconfont'], "
     "div[class*='slider'] div[class*='handle'], "
@@ -203,6 +210,8 @@ SLIDER_BUTTON = (
     "div[class*='_slide_'] div[class*='btn']"
 )
 SLIDER_SUCCESS = (
+    "#yodaSliderTip[style*='display: block'], "
+    ".yoda-slider-wrapper[class*='success'], "
     "div[class*='slide-verify'] div[class*='success'], "
     "span[class*='nc_ok'], "
     "div[class*='slider'] div[class*='success'], "

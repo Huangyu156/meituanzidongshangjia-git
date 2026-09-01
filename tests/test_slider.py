@@ -17,6 +17,7 @@ class SliderDetectTests(unittest.IsolatedAsyncioTestCase):
         page = MagicMock()
         locator = AsyncMock()
         locator.is_visible.return_value = True
+        locator.first = locator
         page.locator.return_value = locator
 
         result = await detect_slider(page)
@@ -28,6 +29,7 @@ class SliderDetectTests(unittest.IsolatedAsyncioTestCase):
         page = MagicMock()
         locator = AsyncMock()
         locator.is_visible.side_effect = Exception("timeout")
+        locator.first = locator
         page.locator.return_value = locator
 
         result = await detect_slider(page)
@@ -104,6 +106,7 @@ class SliderSlideToPassTests(unittest.IsolatedAsyncioTestCase):
         page = MagicMock()
         slider_btn = AsyncMock()
         slider_btn.is_visible.return_value = False
+        slider_btn.first = slider_btn
         page.locator.return_value = slider_btn
 
         result = await slide_to_pass(page, max_retries=3)
@@ -123,6 +126,7 @@ class SliderSlideToPassTests(unittest.IsolatedAsyncioTestCase):
         slider_btn = AsyncMock()
         slider_btn.is_visible.side_effect = [True, False]
         slider_btn.bounding_box.return_value = {"x": 100, "y": 200, "width": 40, "height": 40}
+        slider_btn.first = slider_btn
 
         # Track: visible with width
         track_locator = AsyncMock()
@@ -169,6 +173,7 @@ class SliderSlideToPassTests(unittest.IsolatedAsyncioTestCase):
         slider_btn = AsyncMock()
         slider_btn.is_visible.side_effect = [True, True, True, False]
         slider_btn.bounding_box.return_value = {"x": 100, "y": 200, "width": 40, "height": 40}
+        slider_btn.first = slider_btn
 
         track_locator = AsyncMock()
         track_locator.is_visible.return_value = True
@@ -180,6 +185,7 @@ class SliderSlideToPassTests(unittest.IsolatedAsyncioTestCase):
 
         success_locator = AsyncMock()
         success_locator.is_visible.return_value = False
+        success_locator.first = success_locator
 
         # detect_slider returns True (slider persists) then False
         detect_slider_patch = AsyncMock(side_effect=[True, True, False])
@@ -215,6 +221,7 @@ class SliderSlideToPassTests(unittest.IsolatedAsyncioTestCase):
         slider_btn = AsyncMock()
         slider_btn.is_visible.return_value = True
         slider_btn.bounding_box.return_value = {"x": 100, "y": 200, "width": 40, "height": 40}
+        slider_btn.first = slider_btn
 
         track_locator = AsyncMock()
         track_locator.is_visible.return_value = True
@@ -226,6 +233,7 @@ class SliderSlideToPassTests(unittest.IsolatedAsyncioTestCase):
 
         success_locator = AsyncMock()
         success_locator.is_visible.return_value = False
+        success_locator.first = success_locator
 
         def locator_side_effect(sel):
             from meituan_lister.pages import selectors as S
