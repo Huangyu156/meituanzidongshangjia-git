@@ -23,6 +23,9 @@ dist/
 交付文件/exports/
 exports/
 
+# 本地运行报告（含真实商品数据，不提交）
+交付文件/reports/
+
 # 临时测试目录
 tests/__pycache__/
 _ui_tmp/
