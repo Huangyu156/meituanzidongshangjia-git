@@ -440,25 +440,25 @@ class PaginationReadTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(info.total, 1)
 
 
-async def test_read_page_info_rejects_next_control_read_error_as_uncertain(
-    self,
-) -> None:
-    next_button = FakeLocator(count=1)
-    next_button.get_attribute = AsyncMock(side_effect=RuntimeError("DOM 已刷新"))
-    frame = FakeFrame(
-        {
-            selectors.LIST_ROW: FakeLocator(items=[]),
-            selectors.PAGINATION_CURRENT_PAGE: FakeLocator(text="1"),
-            selectors.PAGINATION_CONTAINER: FakeLocator(text=""),
-            selectors.PAGINATION_NEXT_BUTTON: next_button,
-        }
-    )
+    async def test_read_page_info_rejects_next_control_read_error_as_uncertain(
+        self,
+    ) -> None:
+        next_button = FakeLocator(count=1)
+        next_button.get_attribute = AsyncMock(side_effect=RuntimeError("DOM 已刷新"))
+        frame = FakeFrame(
+            {
+                selectors.LIST_ROW: FakeLocator(items=[]),
+                selectors.PAGINATION_CURRENT_PAGE: FakeLocator(text="1"),
+                selectors.PAGINATION_CONTAINER: FakeLocator(text=""),
+                selectors.PAGINATION_NEXT_BUTTON: next_button,
+            }
+        )
 
-    with patch("meituan_lister.pages.product_list.get_frame", return_value=frame):
-        with self.assertRaisesRegex(
-            PaginationStalledError, "无法确认下一页状态.*DOM 已刷新"
-        ):
-            await read_page_info(FakePage())
+        with patch("meituan_lister.pages.product_list.get_frame", return_value=frame):
+            with self.assertRaisesRegex(
+                PaginationStalledError, "无法确认下一页状态.*DOM 已刷新"
+            ):
+                await read_page_info(FakePage())
 
 
 class GotoListPageContentWaitTests(unittest.IsolatedAsyncioTestCase):

@@ -1,0 +1,1113 @@
+"""新流程：审核报错、上架弹窗、标题校验与大模型客户端。"""
+
+import asyncio
+import json
+import unittest
+from unittest.mock import ANY, AsyncMock, patch
+
+from _playwright_stub import install_playwright_stub
+
+install_playwright_stub()
+
+from meituan_lister.domain.models import (
+    AuditIssueCode,
+    AuditIssue,
+    DetailScan,
+    FieldProbe,
+    ListRow,
+    ProcessResult,
+    ProcessingDecision,
+    RunStatus,
+    RunSummary,
+    SpecType,
+    UplistOutcome,
+    UplistResult,
+)
+from meituan_lister.domain.rules import (
+    Outcome,
+    ProductStatus,
+    SPEC_MULTI_CATEGORY,
+    SPEC_SINGLE_CATEGORY,
+)
+from meituan_lister.llm.client import LLMClient, LLMResponse
+from meituan_lister.llm.config import LLMConfig
+from meituan_lister.llm.rewriter import TitleRewriteError, TitleRewriter, validate_title_rewrite
+from meituan_lister.flow import repair as repair_flow
+from meituan_lister.flow import uplist_first
+from meituan_lister.pages.audit import (
+    dedupe_issues,
+    has_stacking_issue,
+    parse_audit_text,
+)
+from meituan_lister.pages import edit_form
+from meituan_lister.pages.edit_form import ManualRequiredError
+from meituan_lister.pages.product_list import (
+    _extract_audit_row_fields,
+    _strip_title_status_prefix,
+    detect_spec_type,
+    parse_uplist_modal_text,
+)
+
+
+class UplistPopupTests(unittest.TestCase):
+    def test_failure_popup_parses_reason_and_product(self) -> None:
+        text = (
+            "提示\n"
+            "共需上架1个,上架成功0个,上架失败1个:\n"
+            "「商品由于维护频次过低被下架，请点击编辑检查一遍商品信息后进行上架」"
+            "1个，涉及商品：示例商品 20g\n"
+            "确定"
+        )
+        result = parse_uplist_modal_text(text)
+
+        self.assertEqual(result.outcome, UplistOutcome.FAILED)
+        self.assertEqual((result.total, result.success, result.fail), (1, 0, 1))
+        self.assertIn("维护频次过低", result.reason)
+        self.assertEqual(result.affected_count, 1)
+        self.assertIn("示例商品", result.product_titles[0])
+        self.assertNotIn("确定", result.product_titles[0])
+
+    def test_success_popup(self) -> None:
+        result = parse_uplist_modal_text("共需上架1个,上架成功1个,上架失败0个")
+        self.assertEqual(result.outcome, UplistOutcome.SUCCESS)
+
+    def test_toast_success_without_counts_is_success(self) -> None:
+        result = parse_uplist_modal_text("商品上架成功～")
+        self.assertEqual(result.outcome, UplistOutcome.SUCCESS)
+        self.assertEqual((result.total, result.success, result.fail), (1, 1, 0))
+
+    def test_unknown_popup_does_not_guess(self) -> None:
+        result = parse_uplist_modal_text("上架处理中")
+        self.assertEqual(result.outcome, UplistOutcome.UNKNOWN)
+
+    def test_multi_item_popup_is_not_treated_as_single_item_result(self) -> None:
+        result = parse_uplist_modal_text(
+            "共需上架2个,上架成功1个,上架失败1个"
+        )
+        self.assertEqual(result.outcome, UplistOutcome.UNKNOWN)
+
+
+class AuditParserTests(unittest.TestCase):
+    def test_splits_all_numbered_errors_and_finds_stacking(self) -> None:
+        text = (
+            "审核驳回 立即下架\n"
+            "1. 触发{商品信息存在堆砌或蹭词的问题}问题，请您检查并在后续的商品管理中注意规避\n"
+            "2. 商品类目与属性不匹配，请修改\n"
+            "3. 商品图片不合规\n"
+            "SPUID: 123456"
+        )
+        issues = parse_audit_text(text, source="list_row")
+
+        self.assertEqual(len(issues), 3)
+        self.assertTrue(has_stacking_issue(issues))
+        self.assertEqual(issues[0].code, AuditIssueCode.STACKING_KEYWORD)
+
+    def test_dedupes_same_issue_from_two_sources(self) -> None:
+        text = "1. 触发{商品信息存在堆砌或蹭词的问题}问题"
+        a = parse_audit_text(text, source="list_row")
+        b = parse_audit_text(text, source="edit_banner")
+        merged = dedupe_issues((*a, *b))
+        self.assertEqual(len(merged), 1)
+
+
+class TitleRewriteValidationTests(unittest.TestCase):
+    ORIGINAL = (
+        "【甲品牌】医用固定带甲品牌石墨烯护肘户外运动护肘网球肘"
+        "透气运动护具关节防寒护臂护肘套"
+    )
+
+    def test_example_rewrite_is_valid(self) -> None:
+        rewritten = "【甲品牌】石墨烯医用固定带 护肘护臂套 透气防寒"
+        self.assertEqual(validate_title_rewrite(self.ORIGINAL, rewritten), [])
+
+    def test_too_long_rewrite_is_rejected(self) -> None:
+        errors = validate_title_rewrite(self.ORIGINAL, "超" * 46)
+        self.assertTrue(any("45" in error for error in errors))
+
+    def test_missing_brand_is_rejected(self) -> None:
+        errors = validate_title_rewrite(self.ORIGINAL, "石墨烯医用固定带 护肘护臂套")
+        self.assertTrue(any("品牌" in error for error in errors))
+
+
+class _FakeLLMClient:
+    def __init__(self, content: str) -> None:
+        self.content = content
+
+    async def chat_json(self, messages, **_kwargs):
+        return LLMResponse(
+            content=self.content,
+            request_id="req-1",
+            model="fake-model",
+            latency_ms=12,
+        )
+
+
+class TitleRewriterTests(unittest.IsolatedAsyncioTestCase):
+    async def test_rewriter_parses_json_and_returns_result(self) -> None:
+        original = "【甲品牌】医用固定带甲品牌石墨烯护肘户外运动护肘网球肘透气运动护具"
+        client = _FakeLLMClient(
+            json.dumps(
+                {
+                    "rewritten_title": "【甲品牌】石墨烯医用固定带 护肘护臂套 透气防寒",
+                    "removed_terms": ["重复品牌"],
+                    "reason": "去重",
+                    "confidence": 0.9,
+                },
+                ensure_ascii=False,
+            )
+        )
+        result = await TitleRewriter(client).rewrite(original)
+        self.assertEqual(result.rewritten_title, "【甲品牌】石墨烯医用固定带 护肘护臂套 透气防寒")
+        self.assertEqual(result.request_id, "req-1")
+
+    async def test_rewriter_rejects_invalid_model_output(self) -> None:
+        client = _FakeLLMClient(
+            json.dumps({"rewritten_title": "丢失品牌的标题"}, ensure_ascii=False)
+        )
+        with self.assertRaises(TitleRewriteError):
+            await TitleRewriter(client).rewrite("【甲品牌】医用固定带 20g")
+
+
+class LLMClientContractTests(unittest.TestCase):
+    def test_request_uses_bearer_and_parses_choices(self) -> None:
+        captured = {}
+
+        def fake_post(url, headers, payload, timeout):
+            captured.update(
+                url=url,
+                headers=headers,
+                payload=payload,
+                timeout=timeout,
+            )
+            return (
+                {
+                    "id": "req-9",
+                    "model": "fake-model",
+                    "choices": [{"message": {"content": '{"ok":true}'}}],
+                },
+                {"x-request-id": "req-9"},
+            )
+
+        config = LLMConfig(
+            enabled=True,
+            base_url="https://api.example.com/v1",
+            model="fake-model",
+            api_key="secret",
+        )
+        client = LLMClient(config, post_json=fake_post)
+        response = asyncio.run(
+            client.chat_json([{"role": "user", "content": "hi"}])
+        )
+
+        self.assertEqual(captured["url"], "https://api.example.com/v1/chat/completions")
+        self.assertEqual(captured["headers"]["Authorization"], "Bearer secret")
+        self.assertEqual(captured["payload"]["model"], "fake-model")
+        self.assertEqual(response.request_id, "req-9")
+        self.assertEqual(response.content, '{"ok":true}')
+
+    def test_reasoning_effort_is_sent_when_configured(self) -> None:
+        captured = {}
+
+        def fake_post(_url, _headers, payload, _timeout):
+            captured.update(payload)
+            return (
+                {"choices": [{"message": {"content": '{"ok":true}'}}]},
+                {},
+            )
+
+        config = LLMConfig(
+            enabled=True,
+            base_url="https://api.example.com/v1",
+            model="fake-model",
+            reasoning_effort="none",
+            api_key="secret",
+        )
+        client = LLMClient(config, post_json=fake_post)
+        asyncio.run(client.chat_json([{"role": "user", "content": "hi"}]))
+
+        self.assertEqual(captured["reasoning_effort"], "none")
+
+    def test_dead_env_proxy_falls_back_to_direct_and_caches(self) -> None:
+        from meituan_lister.llm import client as client_module
+
+        calls = []
+
+        def fake_post_once(_request, _timeout, *, opener):
+            calls.append(opener)
+            if len(calls) == 1:
+                raise client_module.urllib.error.URLError("proxy refused")
+            return ({"choices": [{"message": {"content": "OK"}}]}, {})
+
+        old_direct = client_module._DIRECT_MODE
+        client_module._DIRECT_MODE = False
+        try:
+            with (
+                patch.object(
+                    client_module, "_env_proxy_configured", return_value=True
+                ),
+                patch.object(
+                    LLMClient, "_post_once", side_effect=fake_post_once
+                ),
+            ):
+                body, _headers = LLMClient._default_post_json(
+                    "https://api.example.com/v1/chat/completions",
+                    {"Content-Type": "application/json"},
+                    {"model": "fake-model"},
+                    5,
+                )
+            self.assertEqual(body["choices"][0]["message"]["content"], "OK")
+            self.assertEqual(len(calls), 2)
+            self.assertIsNone(calls[0])
+            self.assertIsNotNone(calls[1])
+            self.assertTrue(client_module._DIRECT_MODE)
+        finally:
+            client_module._DIRECT_MODE = old_direct
+
+
+class _FakeRowLocator:
+    def __init__(self, count: int) -> None:
+        self._count = count
+        self.first = self
+
+    async def count(self):
+        return self._count
+
+    async def is_visible(self):
+        return True
+
+    def nth(self, _index):
+        return self
+
+
+class _FakeFrame:
+    def __init__(self, row_count: int) -> None:
+        self.row_count = row_count
+
+    def locator(self, _selector):
+        return _FakeRowLocator(self.row_count)
+
+
+class SpecTypeTests(unittest.IsolatedAsyncioTestCase):
+    async def test_one_sku_row_is_single(self) -> None:
+        spec_type, rows = await detect_spec_type(_FakeFrame(1))
+        self.assertEqual(spec_type, SpecType.SINGLE)
+        self.assertEqual(rows, 1)
+
+    async def test_three_sku_rows_is_multi(self) -> None:
+        spec_type, rows = await detect_spec_type(_FakeFrame(3))
+        self.assertEqual(spec_type, SpecType.MULTI)
+        self.assertEqual(rows, 3)
+
+    async def test_zero_rows_is_unknown(self) -> None:
+        spec_type, rows = await detect_spec_type(_FakeFrame(0))
+        self.assertEqual(spec_type, SpecType.UNKNOWN)
+        self.assertEqual(rows, 0)
+
+
+class AuditTextSafetyTests(unittest.TestCase):
+    def test_row_metadata_is_not_parsed_as_audit_issue(self) -> None:
+        issues = parse_audit_text(
+            "审核驳回\n立即修改\nSPUID: 123456\n这是一条很长的商品标题",
+            source="list_row",
+        )
+        self.assertEqual(issues, ())
+
+    def test_numbered_items_on_one_line_are_split(self) -> None:
+        issues = parse_audit_text(
+            "1. 触发{商品信息存在堆砌或蹭词的问题}问题 2. 商品图片不合规",
+            source="list_row",
+        )
+        self.assertEqual(len(issues), 2)
+        self.assertEqual(issues[0].code, AuditIssueCode.STACKING_KEYWORD)
+
+    def test_real_audit_result_cell_from_product_page(self) -> None:
+        issues = parse_audit_text(
+            "审核驳回 立即下架 1. 触发{商品信息存在堆砌或蹭词的问题}问题，"
+            "请您检查并在后续的商品管理中注意规避",
+            source="list_row",
+        )
+        self.assertEqual(len(issues), 1)
+        self.assertEqual(issues[0].code, AuditIssueCode.STACKING_KEYWORD)
+        self.assertIn("堆砌", issues[0].raw_text)
+
+    def test_real_spec_mismatch_is_not_misclassified_as_stacking(self) -> None:
+        issues = parse_audit_text(
+            "1. 触发{商品规格信息存在不一致的地方}问题，"
+            "请您检查并在后续的商品管理中注意规避",
+            source="edit_banner",
+        )
+        self.assertEqual(len(issues), 1)
+        self.assertEqual(issues[0].code, AuditIssueCode.UNKNOWN)
+        self.assertFalse(has_stacking_issue(issues))
+
+    def test_title_status_prefix_is_removed(self) -> None:
+        self.assertEqual(
+            _strip_title_status_prefix("修正后可售 弘生医用防水敷贴"),
+            "弘生医用防水敷贴",
+        )
+
+    def test_repeated_status_prefixes_are_removed(self) -> None:
+        self.assertEqual(
+            _strip_title_status_prefix("审核驳回 立即下架 弘生医用防水敷贴"),
+            "弘生医用防水敷贴",
+        )
+
+
+class _TextCellList:
+    def __init__(self, values) -> None:
+        self.values = list(values)
+
+    async def count(self):
+        return len(self.values)
+
+    def nth(self, index):
+        return self.values[index]
+
+
+class _TextCell:
+    def __init__(self, text: str) -> None:
+        self.text = text
+
+    async def inner_text(self):
+        return self.text
+
+
+class _AuditRow:
+    def __init__(self, cells) -> None:
+        self.cells = cells
+
+    def locator(self, _selector):
+        return _TextCellList(_TextCell(text) for text in self.cells)
+
+
+class AuditRowExtractionTests(unittest.IsolatedAsyncioTestCase):
+    async def test_combined_product_and_audit_cell_extracts_title(self) -> None:
+        row = _AuditRow(
+            [
+                (
+                    "审核驳回 立即下架 弘生医用防水敷贴 "
+                    "1. 触发{商品信息存在堆砌或蹭词的问题}问题"
+                ),
+                "2026-11-26 12:30",
+                "立即修改",
+            ]
+        )
+        title, audit_text = await _extract_audit_row_fields(row)
+        self.assertEqual(title, "弘生医用防水敷贴")
+        self.assertIn("堆砌", audit_text)
+
+    async def test_date_cell_is_not_selected_as_title(self) -> None:
+        row = _AuditRow(
+            [
+                "审核驳回",
+                "1. 触发{商品信息存在堆砌或蹭词的问题}问题",
+                "2026-11-26 12:30",
+                "弘生医用防水敷贴",
+                "立即修改",
+            ]
+        )
+        title, _audit_text = await _extract_audit_row_fields(row)
+        self.assertEqual(title, "弘生医用防水敷贴")
+
+
+class RepairBlockingFilterTests(unittest.TestCase):
+    def test_stale_stacking_banner_is_ignored_after_rewrite(self) -> None:
+        issue = AuditIssue(
+            AuditIssueCode.STACKING_KEYWORD,
+            "触发{商品信息存在堆砌或蹭词的问题}问题",
+            source="list_row",
+        )
+        blocked = repair_flow._blocking_after_edits((issue,), DetailScan())
+        self.assertEqual(blocked, ())
+
+    def test_filled_required_field_is_not_blocking(self) -> None:
+        issue = AuditIssue(
+            AuditIssueCode.MISSING_REQUIRED_ATTR,
+            "包装说明 未填写或校验未通过",
+            field_label="包装说明",
+            source="field_error",
+        )
+        scan = DetailScan(
+            fields=(
+                type(
+                    "Field",
+                    (),
+                    {"label": "包装说明", "value": "详见包装"},
+                )(),
+            )
+        )
+        blocked = repair_flow._blocking_after_edits((issue,), scan)
+        self.assertEqual(blocked, ())
+
+    def test_empty_required_select_is_blocking(self) -> None:
+        scan = DetailScan(
+            fields=(
+                FieldProbe(
+                    label="品牌",
+                    control_type="select",
+                    value="",
+                    required=True,
+                ),
+            )
+        )
+        blocked = repair_flow._required_empty_issues(scan)
+        self.assertEqual(len(blocked), 1)
+        self.assertEqual(blocked[0].field_label, "品牌")
+
+    def test_upload_field_is_not_treated_as_empty_text(self) -> None:
+        scan = DetailScan(
+            fields=(
+                FieldProbe(
+                    label="商品主图",
+                    control_type="upload",
+                    value="",
+                    required=True,
+                ),
+            )
+        )
+        self.assertEqual(repair_flow._required_empty_issues(scan), ())
+
+    def test_generic_down_reasons_are_not_unconfigured_audit_errors(self) -> None:
+        issues = (
+            AuditIssue(
+                AuditIssueCode.REVIEW_REJECTED,
+                "该商品审核不通过已被强制下架，通过审核后方可售",
+                source="list_row",
+            ),
+            AuditIssue(
+                AuditIssueCode.CATEGORY_SCOPE,
+                "超出类目经营范围，禁止售卖",
+                source="list_row",
+            ),
+            AuditIssue(
+                AuditIssueCode.STACKING_KEYWORD,
+                "触发{商品信息存在堆砌或蹭词的问题}问题",
+                source="edit_banner",
+            ),
+            AuditIssue(
+                AuditIssueCode.UNKNOWN,
+                "商品图片不合规",
+                source="edit_banner",
+            ),
+        )
+
+        unresolved = repair_flow._unresolved_audit_issues(issues)
+
+        self.assertEqual(
+            [issue.raw_text for issue in unresolved],
+            ["商品图片不合规"],
+        )
+
+
+def _fake_edit_context():
+    class FakeLocator:
+        @property
+        def first(self):
+            return self
+
+        async def wait_for(self, **_kwargs):
+            return None
+
+    class FakeFrame:
+        def locator(self, _selector):
+            return FakeLocator()
+
+    return FakeFrame()
+
+
+class AuditRejectedFlowTests(unittest.IsolatedAsyncioTestCase):
+    async def test_every_rejected_row_enters_edit_even_without_list_error(self) -> None:
+        from meituan_lister.flow import audit_rejected
+
+        row = ListRow(
+            "无列表报错商品",
+            ProductStatus.REJECTED,
+            False,
+            row_key="spu-a",
+            audit_text="",
+        )
+        page_info = type(
+            "PageInfo",
+            (),
+            {"has_next": False, "current": 1, "total": 1},
+        )()
+        repair = AsyncMock(
+            return_value=ProcessResult(
+                row.title, Outcome.NEED_HUMAN, message="未命中堆砌/蹭词"
+            )
+        )
+        with (
+            patch.object(
+                audit_rejected.product_list,
+                "ensure_audit_rejected",
+                new=AsyncMock(),
+            ),
+            patch.object(
+                audit_rejected.product_list,
+                "ensure_audit_page_size",
+                new=AsyncMock(return_value=100),
+            ),
+            patch.object(
+                audit_rejected.product_list,
+                "scan_audit_rows",
+                new=AsyncMock(return_value=[row]),
+            ),
+            patch.object(
+                audit_rejected.product_list,
+                "read_page_info",
+                new=AsyncMock(return_value=page_info),
+            ),
+            patch.object(
+                audit_rejected.product_list,
+                "click_row_audit_edit",
+                new=AsyncMock(),
+            ) as click_edit,
+            patch.object(
+                audit_rejected,
+                "repair_audit_in_edit",
+                new=repair,
+            ),
+            patch.object(
+                audit_rejected,
+                "append_result",
+                new=lambda _result: None,
+            ),
+        ):
+            summary = await audit_rejected.run_audit_rejected(AsyncMock())
+
+        click_edit.assert_awaited_once()
+        repair.assert_awaited_once()
+        self.assertEqual(summary.audit_total, 1)
+        self.assertEqual(summary.audit_manual, 1)
+
+    async def test_dry_run_reselects_rejected_tab_after_each_edit_return(self) -> None:
+        """真实页面从编辑页返回会把 Tab 重置为「全部商品」，即使 URL 仍是 audit。"""
+        from meituan_lister.flow import audit_rejected
+
+        row = ListRow(
+            "审核驳回商品",
+            ProductStatus.REJECTED,
+            False,
+            row_key="spu-dry",
+            audit_text="商品规格信息存在不一致的地方",
+        )
+        page = AsyncMock()
+        page.url = "https://yiyao.meituan.com/main/frame#/page/product/list/audit"
+        page_info = type(
+            "PageInfo",
+            (),
+            {"has_next": False, "current": 1, "total": 1},
+        )()
+        ensure = AsyncMock()
+        goto = AsyncMock()
+        repair = AsyncMock(
+            return_value=ProcessResult(
+                row.title,
+                Outcome.NEED_HUMAN,
+                message="只读扫描完成",
+                extra={"issues": []},
+            )
+        )
+        with (
+            patch.object(
+                audit_rejected.product_list,
+                "ensure_audit_rejected",
+                new=ensure,
+            ),
+            patch.object(
+                audit_rejected.product_list,
+                "ensure_audit_page_size",
+                new=AsyncMock(return_value=100),
+            ),
+            patch.object(
+                audit_rejected.product_list,
+                "scan_audit_rows",
+                new=AsyncMock(return_value=[row]),
+            ),
+            patch.object(
+                audit_rejected.product_list,
+                "read_page_info",
+                new=AsyncMock(return_value=page_info),
+            ),
+            patch.object(
+                audit_rejected.product_list,
+                "click_row_audit_edit",
+                new=AsyncMock(),
+            ),
+            patch.object(
+                audit_rejected.product_list,
+                "goto_table_page_num",
+                new=goto,
+            ),
+            patch.object(
+                audit_rejected,
+                "repair_audit_in_edit",
+                new=repair,
+            ),
+        ):
+            summary = await audit_rejected.run_audit_rejected(
+                page, dry_run=True, max_items=1
+            )
+
+        # 初次进入（含切每页条数后）2 次，商品返回后 _goto_audit_page 再确认 2 次。
+        self.assertEqual(ensure.await_count, 4)
+        self.assertEqual(goto.await_count, 1)
+        self.assertEqual(summary.processed, 1)
+
+    async def test_audit_edit_waits_for_row_after_list_rerender(self) -> None:
+        """从编辑页返回后列表短暂重绘，点击行前应等待目标行出现。"""
+        from meituan_lister.pages import product_list as page_module
+
+        class FakeLocator:
+            def __init__(self) -> None:
+                self.first = self
+                self.clicked = 0
+
+            async def count(self) -> int:
+                return 1
+
+            async def click(self) -> None:
+                self.clicked += 1
+
+        class FakeRow:
+            def __init__(self) -> None:
+                self.locator_node = FakeLocator()
+
+            def locator(self, _selector: str) -> FakeLocator:
+                return self.locator_node
+
+        page = AsyncMock()
+        row = FakeRow()
+        with (
+            patch.object(page_module, "get_frame", return_value=object()),
+            patch.object(
+                page_module,
+                "_row_by_identity",
+                side_effect=[RuntimeError("列表尚未重绘"), row],
+            ),
+        ):
+            await page_module.click_row_audit_edit(page, row_key="spu-wait")
+
+        self.assertEqual(page.wait_for_timeout.await_count, 1)
+        self.assertEqual(row.locator_node.clicked, 1)
+
+    async def test_audit_scan_waits_for_tab_total_rows(self) -> None:
+        """审核表先渲染 20 条再补齐，扫描必须等行数达到 Tab 计数。"""
+        from meituan_lister.pages import product_list as page_module
+
+        class FakeRows:
+            def __init__(self) -> None:
+                self.counts = [20, 20, 80]
+                self.index = 0
+
+            async def count(self) -> int:
+                value = self.counts[min(self.index, len(self.counts) - 1)]
+                self.index += 1
+                return value
+
+        page = AsyncMock()
+        rows = FakeRows()
+        result = await page_module._wait_for_audit_rows(rows, page, expected=80)
+
+        self.assertEqual(result, 80)
+        self.assertEqual(page.wait_for_timeout.await_count, 2)
+
+
+class DownlistUplistFirstTests(unittest.IsolatedAsyncioTestCase):
+    async def test_success_popup_does_not_open_edit(self) -> None:
+        row = ListRow(
+            "行级上架成功商品",
+            ProductStatus.DOWN,
+            True,
+            row_key="spu-success",
+        )
+        with (
+            patch.object(
+                uplist_first.product_list,
+                "click_row_uplist_and_read",
+                new=AsyncMock(
+                    return_value=UplistResult(
+                        UplistOutcome.SUCCESS, total=1, success=1, fail=0
+                    )
+                ),
+            ),
+            patch.object(
+                uplist_first,
+                "_verify_uplist",
+                new=AsyncMock(
+                    return_value=ProcessResult(row.title, Outcome.DONE)
+                ),
+            ),
+            patch.object(
+                uplist_first.product_list,
+                "click_row_edit",
+                new=AsyncMock(),
+            ) as click_edit,
+        ):
+            result = await uplist_first.process_downlist_row(AsyncMock(), row)
+
+        self.assertEqual(result.outcome, Outcome.DONE)
+        click_edit.assert_not_awaited()
+
+    async def test_failed_popup_opens_edit_and_runs_repair(self) -> None:
+        row = ListRow(
+            "行级上架失败商品",
+            ProductStatus.DOWN,
+            True,
+            row_key="spu-failed",
+        )
+        repair = AsyncMock(
+            return_value=ProcessResult(row.title, Outcome.DONE, message="修复成功")
+        )
+        with (
+            patch.object(
+                uplist_first.product_list,
+                "click_row_uplist_and_read",
+                new=AsyncMock(
+                    return_value=UplistResult(
+                        UplistOutcome.FAILED,
+                        total=1,
+                        success=0,
+                        fail=1,
+                        reason="商品由于维护频次过低被下架",
+                    )
+                ),
+            ),
+            patch.object(
+                uplist_first.product_list,
+                "click_row_edit",
+                new=AsyncMock(),
+            ) as click_edit,
+            patch.object(
+                uplist_first.product_list,
+                "close_uplist_modal",
+                new=AsyncMock(),
+            ),
+            patch.object(
+                uplist_first,
+                "repair_in_edit",
+                new=repair,
+            ),
+        ):
+            result = await uplist_first.process_downlist_row(AsyncMock(), row)
+
+        click_edit.assert_awaited_once()
+        repair.assert_awaited_once()
+        self.assertEqual(result.outcome, Outcome.DONE)
+        self.assertEqual(result.extra["uplist"]["fail"], 1)
+
+
+class _SaveButtonLocator:
+    async def wait_for(self, **_kwargs):
+        return None
+
+    async def click(self, **_kwargs):
+        return None
+
+
+class _SaveButtonList:
+    def __init__(self) -> None:
+        self.first = _SaveButtonLocator()
+
+
+class _SaveFrame:
+    def locator(self, _selector):
+        return _SaveButtonList()
+
+
+class SaveValidationTests(unittest.IsolatedAsyncioTestCase):
+    async def test_page_hard_error_is_reported_without_waiting_timeout(self) -> None:
+        page = AsyncMock()
+        page.url = (
+            "https://yiyao.meituan.com/main/frame#/page/product/detail/"
+            "product/123/edit?spuId=123"
+        )
+        with (
+            patch.object(
+                edit_form,
+                "collect_save_validation_errors",
+                new=AsyncMock(
+                    return_value=("请上传包含UPC条形码的外包装图片，如有特殊情况请提报标品",)
+                ),
+            ),
+            patch.object(
+                edit_form,
+                "scan_detail_fields",
+                new=AsyncMock(return_value=DetailScan()),
+            ),
+        ):
+            with self.assertRaisesRegex(ManualRequiredError, "UPC"):
+                await edit_form.save_and_wait_list(page, _SaveFrame())
+
+    async def test_list_route_after_save_is_success(self) -> None:
+        page = AsyncMock()
+        page.url = (
+            "https://yiyao.meituan.com/main/frame#/page/product/list/"
+            "single?status=2"
+        )
+        with patch.object(
+            edit_form,
+            "collect_save_validation_errors",
+            new=AsyncMock(return_value=()),
+        ):
+            await edit_form.save_and_wait_list(page, _SaveFrame())
+
+
+class RepairEditFlowTests(unittest.IsolatedAsyncioTestCase):
+    async def _run_repair(
+        self,
+        *,
+        spec_type: SpecType,
+        sku_rows: int,
+        issues=(),
+        after_issues=(),
+        rewriter=None,
+        fill_decisions=(),
+    ):
+        row = ListRow("测试商品", ProductStatus.DOWN, True, row_key="spu-1")
+        frame = _fake_edit_context()
+        category_select = AsyncMock(return_value="类目已选")
+        fill_title = AsyncMock()
+        save = AsyncMock()
+        with (
+            patch.object(
+                repair_flow, "_open_edit_context", new=AsyncMock(return_value=frame)
+            ),
+            patch.object(
+                repair_flow.edit_form,
+                "scan_detail_fields",
+                new=AsyncMock(return_value=DetailScan()),
+            ),
+            patch.object(
+                repair_flow.audit_page,
+                "scan_edit_audit_issues",
+                new=AsyncMock(side_effect=[tuple(issues), tuple(after_issues)]),
+            ),
+            patch.object(
+                repair_flow.product_list,
+                "detect_spec_type",
+                new=AsyncMock(return_value=(spec_type, sku_rows)),
+            ),
+            patch.object(
+                repair_flow.product_list,
+                "get_frame",
+                new=lambda _page: frame,
+            ),
+            patch.object(
+                repair_flow.category_page,
+                "select_category",
+                new=category_select,
+            ),
+            patch.object(
+                repair_flow.edit_form,
+                "fill_required_attributes",
+                new=AsyncMock(return_value=tuple(fill_decisions)),
+            ),
+            patch.object(
+                repair_flow.edit_form,
+                "select_medical_device_classification",
+                new=AsyncMock(return_value=None),
+            ),
+            patch.object(
+                repair_flow.edit_form,
+                "select_sell_status_up",
+                new=AsyncMock(),
+            ),
+            patch.object(
+                repair_flow.edit_form, "save_and_wait_list", new=save
+            ),
+            patch.object(
+                repair_flow.product_list,
+                "confirm_row_after_save",
+                new=AsyncMock(return_value=None),
+            ),
+            patch.object(
+                repair_flow.product_list,
+                "fill_title_input",
+                new=fill_title,
+            ),
+            patch.object(
+                repair_flow.product_list,
+                "read_title_input",
+                new=AsyncMock(return_value="原商品标题"),
+            ),
+            patch.object(repair_flow, "_rescan", new=AsyncMock(
+                return_value=(tuple(after_issues), DetailScan())
+            )),
+            patch.object(repair_flow.asyncio, "sleep", new=AsyncMock()),
+        ):
+            result = await repair_flow.repair_in_edit(
+                AsyncMock(),
+                row,
+                phase="downlist",
+                rewriter=rewriter,
+            )
+        return result, category_select, fill_title, save
+
+    async def test_single_spec_uses_pressure_belt_category(self) -> None:
+        result, category_select, _fill_title, _save = await self._run_repair(
+            spec_type=SpecType.SINGLE, sku_rows=1
+        )
+        self.assertEqual(result.outcome, Outcome.DONE)
+        category_select.assert_awaited_once_with(
+            ANY, SPEC_SINGLE_CATEGORY
+        )
+
+    async def test_multi_spec_uses_daily_goods_category(self) -> None:
+        result, category_select, _fill_title, _save = await self._run_repair(
+            spec_type=SpecType.MULTI, sku_rows=3
+        )
+        self.assertEqual(result.outcome, Outcome.DONE)
+        category_select.assert_awaited_once_with(
+            ANY, SPEC_MULTI_CATEGORY
+        )
+
+    async def test_unknown_spec_does_not_save(self) -> None:
+        result, category_select, _fill_title, save = await self._run_repair(
+            spec_type=SpecType.UNKNOWN, sku_rows=0
+        )
+        self.assertEqual(result.outcome, Outcome.NEED_HUMAN)
+        self.assertEqual(result.extra["stage"], "spec_unknown")
+        save.assert_not_awaited()
+        category_select.assert_not_awaited()
+
+    async def test_stacking_without_rewriter_does_not_fill_title(self) -> None:
+        issue = AuditIssue(
+            AuditIssueCode.STACKING_KEYWORD,
+            "触发{商品信息存在堆砌或蹭词的问题}问题",
+            source="list_row",
+        )
+        result, category_select, fill_title, save = await self._run_repair(
+            spec_type=SpecType.SINGLE,
+            sku_rows=1,
+            issues=(issue,),
+            rewriter=None,
+        )
+        self.assertEqual(result.outcome, Outcome.NEED_HUMAN)
+        self.assertEqual(result.extra["stage"], "llm_unconfigured")
+        fill_title.assert_not_awaited()
+        category_select.assert_not_awaited()
+        save.assert_not_awaited()
+
+    async def test_pre_save_blocking_issue_does_not_save(self) -> None:
+        issue = AuditIssue(
+            AuditIssueCode.UNKNOWN,
+            "商品图片不合规",
+            source="field_error",
+        )
+        result, _category_select, _fill_title, save = await self._run_repair(
+            spec_type=SpecType.SINGLE,
+            sku_rows=1,
+            issues=(),
+            after_issues=(issue,),
+        )
+        self.assertEqual(result.outcome, Outcome.NEED_HUMAN)
+        self.assertEqual(result.extra["stage"], "pre_save_blocking")
+        save.assert_not_awaited()
+
+    async def test_required_field_fill_failure_does_not_save(self) -> None:
+        result, _category_select, _fill_title, save = await self._run_repair(
+            spec_type=SpecType.SINGLE,
+            sku_rows=1,
+            fill_decisions=(
+                ProcessingDecision("包装说明", "fill_failed", "控件不可写"),
+            ),
+        )
+        self.assertEqual(result.outcome, Outcome.NEED_HUMAN)
+        self.assertEqual(result.extra["stage"], "required_attr_failed")
+        save.assert_not_awaited()
+
+
+class SummaryMergeTests(unittest.TestCase):
+    def test_waiting_human_from_audit_stage_is_not_overwritten(self) -> None:
+        from main import _merge_summaries
+
+        first = RunSummary(status=RunStatus.WAITING_HUMAN)
+        second = RunSummary(status=RunStatus.COMPLETED)
+        merged = _merge_summaries(first, second)
+        self.assertEqual(merged.status, RunStatus.WAITING_HUMAN)
+
+    def test_stopped_stage_overrides_completed(self) -> None:
+        from main import _merge_summaries
+
+        first = RunSummary(status=RunStatus.COMPLETED)
+        second = RunSummary(status=RunStatus.STOPPED)
+        merged = _merge_summaries(first, second)
+        self.assertEqual(merged.status, RunStatus.STOPPED)
+
+
+class MainPhaseGateTests(unittest.IsolatedAsyncioTestCase):
+    async def _run_main(self, audit_summary: RunSummary):
+        import main
+
+        playwright = AsyncMock()
+        page = AsyncMock()
+        page.title.return_value = "商家后台"
+        page.url = "https://merchant.example/list"
+        with (
+            patch.object(main.S, "validate_ready"),
+            patch(
+                "main.attach_browser",
+                new=AsyncMock(return_value=(playwright, object())),
+            ),
+            patch("main.find_merchant_page", new=AsyncMock(return_value=page)),
+            patch(
+                "main.product_list.assert_authenticated_ready",
+                new=AsyncMock(),
+            ),
+            patch(
+                "main.run_audit_rejected",
+                new=AsyncMock(return_value=audit_summary),
+            ),
+            patch(
+                "main.run_all_pages",
+                new=AsyncMock(return_value=RunSummary()),
+            ) as run_all_pages,
+        ):
+            code = await main.amain(["--execute", "--max", "1"])
+        return code, run_all_pages
+
+    async def test_audit_limit_stops_before_downlist(self) -> None:
+        code, run_all_pages = await self._run_main(
+            RunSummary(
+                processed=1,
+                audit_total=1,
+                status=RunStatus.STOPPED,
+                stop_reason="达到处理上限 1",
+            )
+        )
+        self.assertEqual(code, 0)
+        run_all_pages.assert_not_awaited()
+
+    async def test_audit_navigation_failure_stops_before_downlist(self) -> None:
+        code, run_all_pages = await self._run_main(
+            RunSummary(
+                status=RunStatus.STOPPED,
+                stop_reason="进入审核驳回列表失败: 未找到入口",
+            )
+        )
+        self.assertEqual(code, 2)
+        run_all_pages.assert_not_awaited()
+
+
+class SchedulingRemovalTests(unittest.TestCase):
+    def test_schedule_module_is_gone(self) -> None:
+        import importlib.util
+
+        self.assertIsNone(importlib.util.find_spec("meituan_lister.schedule"))
+
+    def test_app_no_longer_exposes_schedule_methods(self) -> None:
+        import app
+
+        for name in (
+            "_build_schedule_strip",
+            "_schedule_builtin_start",
+            "_schedule_thread_worker",
+            "_next_daily_timestamp",
+        ):
+            self.assertFalse(hasattr(app, name), name)
+            self.assertFalse(hasattr(app.AutoListerApp, name), name)
+
+
+if __name__ == "__main__":
+    unittest.main()

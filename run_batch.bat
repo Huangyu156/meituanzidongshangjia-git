@@ -1,10 +1,9 @@
 @echo off
 setlocal
 rem ================================================================
-rem  MeituanAutoLister v1.3.0 - scheduled batch entry (called by Windows
-rem  Task Scheduler, or double-click to run manually).
-rem  Runs the multi-account batch task and appends output to run.log
-rem  in this same folder.
+rem  MeituanAutoLister v1.5.0 - manual batch entry only.
+rem  No Windows scheduled task; double-click or call manually.
+rem  Runs the multi-account batch task and appends output to run.log.
 rem ================================================================
 cd /d "%~dp0"
 

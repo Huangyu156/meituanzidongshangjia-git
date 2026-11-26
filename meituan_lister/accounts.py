@@ -59,6 +59,7 @@ _POLICY_FIELDS: set[str] = {
     "list_tab",
     "on_slider_failure",
     "auto_retry_login",
+    # 旧版本定时字段：仅保留读取兼容，v1.4.0 起不再执行。
     "schedule_enabled",
     "schedule_cron",
 }
@@ -84,6 +85,7 @@ class PolicyConfig:
     list_tab: str = _DEFAULT_LIST_TAB
     on_slider_failure: SliderFailureAction = "skip"
     auto_retry_login: bool = True
+    # deprecated：兼容旧 accounts.json，程序不再读取执行。
     schedule_enabled: bool = False
     schedule_cron: str = ""
 

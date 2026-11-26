@@ -17,6 +17,7 @@ from playwright.async_api import Page
 from meituan_lister.pages import selectors as S
 from meituan_lister.pages.login import (
     _check_agreement_label,
+    _wait_for_login_challenge_or_state,
     _unique_existing,
     _unique_visible,
     login_with_credentials,
@@ -106,13 +107,18 @@ async def login_by_browser_saved(
         return "manual"
     except Exception:  # noqa: BLE001
         return "manual"
-    await page.wait_for_timeout(_SUBMIT_SETTLE_MS)
+    await _wait_for_login_challenge_or_state(page)
 
     # 登录后检测并处理滑块验证码。
+    async def success_probe() -> bool:
+        state = await detect_access_state(page)
+        return state in ("ready", "authenticated", "business_ready")
+
     slider_result = await slide_with_human_fallback(
         page,
         max_retries=slider_retry,
-        wait_for_human_seconds=slider_wait_human,
+        wait_for_human_seconds=0,
+        success_probe=success_probe,
     )
     if slider_result != "ok":
         raise SliderRequiredError(
@@ -120,7 +126,7 @@ async def login_by_browser_saved(
         )
 
     state = await detect_access_state(page)
-    if state in ("verification_required", "login_required"):
+    if state in ("verification_required", "login_required", "unknown"):
         return "manual"
     return "ok"
 

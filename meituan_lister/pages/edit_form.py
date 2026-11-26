@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import re
+import time
 
 from playwright.async_api import FrameLocator, Page
 
@@ -51,6 +53,56 @@ _IGNORED_SPEC_FIELD_TOKENS = (
 
 # 品牌是选择型属性，不向文本框编造品牌名；空值时选择“国产”。
 _BRAND_FALLBACK = "国产"
+_BRAND_BRACKET_RE = re.compile(r"[\[【［]([^\]】］]{2,20})[\]】］]")
+_BRAND_LATIN_RE = re.compile(r"^\s*([A-Za-z][A-Za-z0-9&.\-]{1,20})")
+_BRAND_GENERIC_PRODUCT_TOKENS = (
+    "医用",
+    "耳背式",
+    "助听器",
+    "妇科",
+    "护垫",
+    "手术室",
+    "拖鞋",
+    "透明",
+    "无菌",
+    "敷贴",
+    "鸡眼",
+    "护理盒",
+    "发膜",
+    "面膜",
+    "防晒",
+    "洗面奶",
+    "护理床",
+    "血压计",
+    "雾化器",
+    "拐杖",
+    "助行靴",
+    "眼罩",
+    "收腹带",
+    "矫正器",
+    "弹力袜",
+    "艾灸盒",
+    "注射器",
+    "冲洗器",
+    "胶带",
+    "敷料",
+    "创口贴",
+)
+_SAVE_VALIDATION_SELECTOR = (
+    "[class*='_error-info_'], [class*='error-info']"
+)
+_SAVE_VALIDATION_HINTS = (
+    "必改错误",
+    "错误",
+    "不能为空",
+    "请上传",
+    "请选择",
+    "请填写",
+    "不合规",
+    "不符合",
+    "超出",
+    "失败",
+)
 
 
 class BlockedError(RuntimeError):
@@ -102,22 +154,47 @@ async def scan_detail_fields(
     """只读扫描详情属性控件，不触发点击、填写或保存。"""
     raw_fields = await frame.locator(S.DETAIL_FIELD_GROUP).evaluate_all(
         """(groups) => groups.map((group, index) => {
-          const visible = (node) => {
+          const styleVisible = (node) => {
             if (!node) return false;
             const style = window.getComputedStyle(node);
-            const rect = node.getBoundingClientRect();
             return style.display !== 'none' && style.visibility !== 'hidden'
-              && rect.width > 0 && rect.height > 0;
+              && style.opacity !== '0';
           };
-          const labelNode = group.querySelector('label.control-label, label, [class*="requiredLabel"]');
-          const control = group.querySelector(
+          const boxVisible = (node) => {
+            if (!styleVisible(node)) return false;
+            const rect = node.getBoundingClientRect();
+            return rect.width > 0 && rect.height > 0;
+          };
+          const groupStyle = window.getComputedStyle(group);
+          const groupRect = group.getBoundingClientRect();
+          if (groupStyle.display === 'none' || groupStyle.visibility === 'hidden'
+              || groupRect.height <= 0) {
+            return null;
+          }
+          const labelNode = group.querySelector('label.control-label')
+            || group.querySelector('[class*="requiredLabel"]')
+            || group.querySelector('label');
+          const candidates = [...group.querySelectorAll(
             'input:not([type="hidden"]), textarea, [role="radio"], [role="checkbox"], '
-            + '[class*="cascader"], [class*="selector"], [class*="select"], [class*="upload"]'
-          );
+            + 'label.roo-radio, label.roo-checkbox, [class*="cascader"], '
+            + '[class*="selector"], [class*="select"], [class*="upload"]'
+          )];
+          const control = candidates.find(boxVisible) || candidates[0] || null;
+          // 真实属性组常见 width=0、height>0；只要组有高度且正文/控件可见，就不能丢弃。
+          if (!control && !boxVisible(labelNode)) return null;
           const errors = [...group.querySelectorAll(
-            '[class*="error-message"], [class*="_error-message"], '
-            + '.roo-form-item-explain-error, .roo-form-item-explain, .yyfe-error'
-          )].filter(visible);
+            '[class*="_error-message_"], [class*="-error-message_"], '
+            + '.error-message, .roo-form-item-explain-error, .yyfe-error'
+          )].filter(boxVisible);
+          const labelText = (labelNode && (labelNode.innerText || labelNode.textContent) || '')
+            .replace(/\\s+/g, ' ')
+            .trim()
+            .replace(/^[*＊\\s]+/, '')
+            .replace(/[*＊\\s]+$/, '');
+          const required = group.classList.contains('has-required')
+            || !!group.querySelector('.required, [class*="required"], .roo-form-item-required')
+            || !!(control && control.getAttribute && control.getAttribute('aria-required') === 'true')
+            || /[*＊]/.test(labelText);
           const metadata = control ? {
             tag: control.tagName.toLowerCase(),
             type: control.getAttribute('type') || '',
@@ -131,16 +208,17 @@ async def scan_detail_fields(
             ? ('value' in control ? control.value : (control.innerText || control.textContent || ''))
             : '';
           return {
-            label: (labelNode && (labelNode.innerText || labelNode.textContent) || '').replace(/\\s+/g, ' ').trim(),
+            label: labelText,
             metadata,
             value: String(value || '').trim(),
             placeholder: metadata.placeholder || '',
+            required: !!required,
             is_red: group.classList.contains('has-error')
-              || !!group.querySelector('.form-group-content.has-error') || errors.length > 0,
+              || !!group.querySelector('.form-group-content.has-error, .has-error') || errors.length > 0,
             error_texts: errors.map((node) => (node.innerText || node.textContent || '').trim()).filter(Boolean),
             selector_hint: `detail-field:${index}`,
           };
-        })"""
+        }).filter(Boolean)"""
     )
     fields = tuple(
         FieldProbe(
@@ -148,6 +226,7 @@ async def scan_detail_fields(
             control_type=classify_control(item.get("metadata") or {}),
             value=str(item.get("value", "")),
             placeholder=str(item.get("placeholder", "")),
+            required=bool(item.get("required")),
             is_red=bool(item.get("is_red")),
             error_texts=tuple(str(text) for text in item.get("error_texts", ())),
             selector_hint=str(item.get("selector_hint", "")),
@@ -292,9 +371,11 @@ async def select_origin_domestic(
 ) -> None:
     """按详情扫描结果定位产地类型，并选择“国产”。"""
     field_index: int | None = None
+    current_value = ""
     if scan is not None:
         for field in scan.fields:
-            if field.label == "产地类型":
+            if "产地类型" in field.label:
+                current_value = field.value.strip()
                 try:
                     field_index = int(field.selector_hint.rsplit(":", 1)[1])
                 except (TypeError, ValueError):
@@ -305,16 +386,20 @@ async def select_origin_domestic(
         raise ManualRequiredError(
             "详情页字段扫描未发现‘产地类型’字段；未执行保存。"
         )
+    # 已有值（含禁用控件）一律保留，避免把真实产地改成默认值。
+    if current_value:
+        return
 
     target_group = frame.locator(S.DETAIL_FIELD_GROUP).nth(field_index)
-    input_box = target_group.locator("input[placeholder='请选择']").first
+    # 已选值时 placeholder 会变成空格；不能再依赖“请选择”。
+    input_box = target_group.locator("input:not([type='hidden'])").first
     if await input_box.count() == 0:
         raise ManualRequiredError(
             f"详情页已扫描到‘产地类型’，但字段组 {field_index} 没有下拉输入框；未执行保存。"
         )
     await input_box.wait_for(state="visible", timeout=5000)
     current = (await input_box.input_value()).strip()
-    if current == ORIGIN_TYPE:
+    if current:
         return
 
     await input_box.click(timeout=3000, force=True)
@@ -327,6 +412,219 @@ async def select_origin_domestic(
         raise ManualRequiredError("产地类型下拉已操作，但当前值不是‘国产’；未执行保存。")
 
 
+async def fill_required_attributes(
+    frame: FrameLocator,
+    scan: DetailScan,
+) -> tuple[ProcessingDecision, ...]:
+    """按新规则填写带星号/标红的必填属性。
+
+    文本/文本域为空填“详见包装”；已有值保留；品牌不编造；规格、UPC、
+    价格、库存、重量等 SKU 字段不在 DETAIL_FIELD_GROUP 内，不会被写入。
+    """
+    decisions: list[ProcessingDecision] = []
+    for field in scan.fields:
+        if not (field.required or field.is_red):
+            continue
+        if field.value.strip():
+            decisions.append(ProcessingDecision(field.label, "keep_existing"))
+            continue
+        classification = classify_required_field(field.label)
+        if classification == "ignored":
+            action = (
+                "skip_brand_selection"
+                if "品牌" in field.label or "brand" in field.label.lower()
+                else "skip_spec_field"
+            )
+            decisions.append(ProcessingDecision(field.label, action))
+            continue
+        if field.control_type not in {"text", "textarea", "unknown"}:
+            decisions.append(
+                ProcessingDecision(field.label, "skip_non_text_control", field.control_type)
+            )
+            continue
+        try:
+            index = int(field.selector_hint.rsplit(":", 1)[1])
+            group = frame.locator(S.DETAIL_FIELD_GROUP).nth(index)
+            control = group.locator("input:not([type='hidden']), textarea").first
+            await control.fill(DEFAULT_FIELD_VALUE)
+            decisions.append(ProcessingDecision(field.label, "fill", DEFAULT_FIELD_VALUE))
+        except Exception as exc:  # noqa: BLE001
+            decisions.append(ProcessingDecision(field.label, "fill_failed", str(exc)))
+    return tuple(decisions)
+
+
+def brand_candidates(title: str) -> tuple[str, ...]:
+    """从标题中提取可用于品牌下拉匹配的品牌词，不猜测无来源品牌。"""
+    tokens: list[str] = []
+    bracket_count = 0
+    for match in _BRAND_BRACKET_RE.finditer(title or ""):
+        token = " ".join(match.group(1).split()).strip()
+        if token and token not in tokens:
+            tokens.append(token)
+            bracket_count += 1
+    match = _BRAND_LATIN_RE.match(title or "")
+    if match:
+        token = match.group(1).strip()
+        if token and token not in tokens:
+            tokens.append(token)
+    if bracket_count:
+        return tuple(tokens)
+    # 无括号品牌：去掉营销括号后，取通用品名前的短前缀作为候选。
+    # 只在品牌下拉里精确命中才选择，候选本身不会写回页面。
+    cleaned = _BRAND_BRACKET_RE.sub("", title or "").strip()
+    positions = [
+        cleaned.find(marker)
+        for marker in _BRAND_GENERIC_PRODUCT_TOKENS
+        if cleaned.find(marker) > 1
+    ]
+    if positions:
+        index = min(positions)
+        token = cleaned[:index].strip(" -|｜:：,，、/")
+        if (
+            2 <= len(token) <= 8
+            and token not in tokens
+            and not any(
+                token.lower().startswith(existing.lower())
+                or existing.lower().startswith(token.lower())
+                for existing in tokens
+            )
+        ):
+            tokens.append(token)
+    return tuple(tokens)
+
+
+def brand_option_matches(token: str, label: str, *, option_count: int) -> bool:
+    """判断品牌搜索结果是否可安全采用；英文别名只接受唯一映射。"""
+    value = (token or "").strip()
+    option = (label or "").strip()
+    if not value or not option:
+        return False
+    if value.lower() in option.lower():
+        return True
+    return bool(
+        option_count == 1
+        and re.match(r"^[A-Za-z]", value)
+    )
+
+
+async def select_brand_from_title(
+    frame: FrameLocator,
+    scan: DetailScan,
+    title: str,
+) -> ProcessingDecision | None:
+    """仅当品牌下拉存在与标题品牌词匹配的选项时选择。"""
+    field = next((item for item in scan.fields if "品牌" in item.label), None)
+    if field is None:
+        return None
+    if field.value.strip():
+        return ProcessingDecision("品牌", "keep_existing", field.value.strip())
+    try:
+        field_index = int(field.selector_hint.rsplit(":", 1)[1])
+    except (TypeError, ValueError):
+        return None
+
+    group = frame.locator(S.DETAIL_FIELD_GROUP).nth(field_index)
+    input_box = group.locator("input:not([type='hidden'])").first
+    if await input_box.count() == 0:
+        return None
+    candidates = brand_candidates(title)
+    if not candidates:
+        return None
+
+    try:
+        for token in candidates:
+            await input_box.click(force=True)
+            await input_box.fill(token)
+            deadline = time.monotonic() + 3
+            while time.monotonic() < deadline:
+                if await frame.locator(
+                    "div.roo-popup:visible a.roo-selector-option-item"
+                ).count():
+                    break
+                await asyncio.sleep(0.2)
+            await asyncio.sleep(0.2)
+            options = frame.locator(
+                "div.roo-popup:visible a.roo-selector-option-item"
+            )
+            count = await options.count()
+            for index in range(min(count, 30)):
+                option = options.nth(index)
+                try:
+                    label = " ".join((await option.inner_text()).split())
+                except Exception:  # noqa: BLE001
+                    continue
+                if brand_option_matches(token, label, option_count=count):
+                    await option.click(timeout=3000)
+                    for _ in range(10):
+                        value = (await input_box.input_value()).strip()
+                        if value and value != token:
+                            return ProcessingDecision("品牌", "select", value)
+                        await asyncio.sleep(0.15)
+            await input_box.fill("")
+            await asyncio.sleep(0.2)
+    except Exception:  # noqa: BLE001
+        pass
+    with contextlib.suppress(Exception):
+        await input_box.press("Escape")
+    return None
+
+
+async def select_medical_device_classification(
+    frame: FrameLocator,
+    scan: DetailScan,
+) -> ProcessingDecision | None:
+    """字段“医疗器械分类”选择“无”；字段不存在则跳过。"""
+    field_index: int | None = None
+    current_value = ""
+    for field in scan.fields:
+        if "医疗器械分类" in field.label:
+            current_value = field.value.strip()
+            try:
+                field_index = int(field.selector_hint.rsplit(":", 1)[1])
+            except (TypeError, ValueError):
+                field_index = None
+            break
+    if field_index is None:
+        return None
+    if current_value:
+        return ProcessingDecision("医疗器械分类", "keep_existing", current_value)
+
+    group = frame.locator(S.DETAIL_FIELD_GROUP).nth(field_index)
+    current = ""
+    try:
+        input_box = group.locator("input:not([type='hidden'])").first
+        if await input_box.count() > 0:
+            current = (await input_box.input_value()).strip()
+            if current:
+                return ProcessingDecision("医疗器械分类", "keep_existing", current)
+            await input_box.click(timeout=3000, force=True)
+            option = frame.locator(
+                "div.roo-popup:visible a.roo-selector-option-item, "
+                "div.roo-popup:visible li, div.roo-popup:visible a"
+            ).filter(has_text="无").first
+            if await option.count() == 0:
+                raise ManualRequiredError("‘医疗器械分类’没有找到‘无’选项；未执行保存。")
+            await option.click(timeout=3000, force=True)
+            await asyncio.sleep(0.2)
+            if (await input_box.input_value()).strip() != "无":
+                raise ManualRequiredError("‘医疗器械分类’已操作，但当前值不是‘无’；未执行保存。")
+            return ProcessingDecision("医疗器械分类", "select", "无")
+    except ManualRequiredError:
+        raise
+    except Exception:
+        pass
+
+    # 单选/单选卡片回退
+    try:
+        option = group.locator("label:has-text('无'), [role='radio']:has-text('无')").first
+        if await option.count() > 0:
+            await option.click(timeout=3000)
+            return ProcessingDecision("医疗器械分类", "select", "无")
+    except Exception as exc:  # noqa: BLE001
+        raise ManualRequiredError(f"‘医疗器械分类’无法选择‘无’：{exc}") from exc
+    raise ManualRequiredError("‘医疗器械分类’无法识别为下拉或单选；未执行保存。")
+
+
 async def _group_has_validation_error(group) -> bool:
     """判断字段组是否显示保存校验错误。"""
     return bool(
@@ -336,8 +634,8 @@ async def _group_has_validation_error(group) -> bool:
               const content = row.querySelector('.form-group-content');
               if (content && content.classList.contains('has-error')) return true;
               const errors = row.querySelectorAll(
-                '[class*="error-message"], [class*="_error-message"], '
-                + '.roo-form-item-explain-error, .roo-form-item-explain, .yyfe-error'
+                '[class*="_error-message_"], [class*="-error-message_"], '
+                + '.error-message, .roo-form-item-explain-error, .yyfe-error'
               );
               return [...errors].some((node) => {
                 const style = window.getComputedStyle(node);
@@ -395,19 +693,102 @@ async def select_sell_status_up(frame: FrameLocator) -> None:
         raise ManualRequiredError("详情页售卖状态未能切换为“上架”")
 
 
-async def save_and_wait_list(page: Page, frame: FrameLocator) -> None:
-    """再保存，并尽量等到回到列表。"""
-    btn = frame.locator(S.SAVE_BUTTON).first
-    await btn.click()
-    # 等待列表特征出现或 URL/iframe 稳定；占位用超时+reload 前的短暂等待
+async def dismiss_field_update_modal(frame: FrameLocator) -> bool:
+    """关闭“字段更新提示”，选择暂不更新，避免覆盖商品既有字段。"""
     try:
-        await page.wait_for_timeout(1200)
-        # 若仍在编辑页，调用方后续会用列表扫描兜底
-        list_rows = frame.locator("table tbody tr")
-        await list_rows.first.wait_for(state="visible", timeout=15000)
+        modal = frame.locator(
+            "div.roo-modal:visible, div[class*='modal']:visible"
+        ).filter(has_text="字段更新提示").first
+        if await modal.count() == 0 or not await modal.is_visible():
+            return False
+        button = modal.locator("button:has-text('暂不更新')").first
+        if await button.count() == 0 or not await button.is_visible():
+            return False
+        await button.click(timeout=5000)
+        await asyncio.sleep(0.4)
+        return True
     except Exception:  # noqa: BLE001
-        # 有些后台是整页跳转，交给外层 reload
-        await page.wait_for_timeout(800)
+        return False
+
+
+async def collect_save_validation_errors(frame: FrameLocator) -> tuple[str, ...]:
+    """读取保存校验后页面上的必改项，避免把硬阻断误判为等待超时。"""
+    try:
+        texts = await frame.locator(_SAVE_VALIDATION_SELECTOR).evaluate_all(
+            """(nodes) => {
+              const visible = (node) => {
+                if (!node) return false;
+                const style = window.getComputedStyle(node);
+                const rect = node.getBoundingClientRect();
+                return style.display !== 'none'
+                  && style.visibility !== 'hidden'
+                  && style.opacity !== '0'
+                  && rect.width > 0 && rect.height > 0;
+              };
+              const normalize = (value) => (value || '')
+                .replace(/\\s+/g, ' ')
+                .trim();
+              return nodes.filter(visible).map((node) => normalize(
+                node.innerText || node.textContent || ''
+              )).filter(Boolean);
+            }"""
+        )
+    except Exception:  # noqa: BLE001
+        return ()
+
+    errors: list[str] = []
+    for text in texts:
+        value = " ".join(str(text).split())
+        if not value:
+            continue
+        if not any(hint in value for hint in _SAVE_VALIDATION_HINTS):
+            continue
+        value = re.sub(r"^必改错误\s*", "", value).strip()
+        if value and value not in errors:
+            errors.append(value)
+    return tuple(errors)
+
+
+async def save_and_wait_list(page: Page, frame: FrameLocator) -> None:
+    """保存并等待回到商品列表；页面必改项或未跳转都抛人工错误。"""
+    await dismiss_field_update_modal(frame)
+    btn = frame.locator(S.SAVE_BUTTON).first
+    await btn.wait_for(state="visible", timeout=15000)
+    await btn.click()
+    # 点击后让前端完成一次校验渲染，再区分“校验阻断”和“路由跳转中”。
+    await page.wait_for_timeout(800)
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        current_url = getattr(page, "url", "") or ""
+        if isinstance(current_url, str) and "/page/product/list/" in current_url:
+            await page.wait_for_timeout(500)
+            return
+
+        # 页面必改项包括主图 UPC、品牌、价格等字段组之外的校验；必须立即报出。
+        page_errors = await collect_save_validation_errors(frame)
+        if page_errors:
+            raise ManualRequiredError(
+                "点击确认保存后被页面必改项阻断：" + "；".join(page_errors[:8])
+            )
+
+        # 仍停留在详情页时，再读取类目属性字段级错误作为兜底。
+        try:
+            scan = await scan_detail_fields(frame)
+        except Exception:  # noqa: BLE001
+            scan = None
+        if scan is not None:
+            errors: list[str] = []
+            for field in scan.fields:
+                errors.extend(text.strip() for text in field.error_texts if text.strip())
+            if errors:
+                raise ManualRequiredError(
+                    "点击确认保存后被字段校验阻断：" + "；".join(errors[:8])
+                )
+        await page.wait_for_timeout(300)
+
+    raise ManualRequiredError(
+        "点击确认保存后 20 秒内未返回商品列表，已停止自动写入。"
+    )
 
 
 async def is_category_editable(frame: FrameLocator) -> bool:

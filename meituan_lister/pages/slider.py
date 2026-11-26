@@ -6,11 +6,13 @@
 
 from __future__ import annotations
 
+import inspect
+
 import asyncio
 import math
 import random
 import time
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING, Awaitable, Optional
 
 from meituan_lister.pages import selectors as S
 
@@ -20,20 +22,41 @@ if TYPE_CHECKING:
     from playwright.async_api import Page
 
     EventCallback = Callable[..., object]
+    SuccessProbe = Callable[[], Awaitable[bool]]
 
 # 重试递增等待（秒）
 _SLIDER_RETRY_DELAYS = [0.5, 1.0, 2.0, 3.0]
 
 
-async def detect_slider(page: Page) -> bool:
-    """检测页面是否存在滑块验证码。
-
-    返回 True 表示页面上存在滑块验证元素。
-    """
+async def _slider_scopes(page):
+    """返回主页面和所有 iframe，避免只探测外层页面。"""
+    scopes = [page]
     try:
-        return await page.locator(S.SLIDER_CONTAINER).first.is_visible(timeout=2000)
+        frames = getattr(page, "frames", ())
+        if isinstance(frames, (list, tuple)):
+            scopes.extend(frame for frame in frames if frame is not page)
     except Exception:  # noqa: BLE001
-        return False
+        pass
+    return scopes
+
+
+async def _find_slider_scope(page):
+    for scope in await _slider_scopes(page):
+        try:
+            locator = scope.locator(S.SLIDER_CONTAINER)
+            if inspect.isawaitable(locator):
+                locator = await locator
+            visible = await locator.first.is_visible(timeout=1200)
+            if visible is True:
+                return scope
+        except Exception:  # noqa: BLE001
+            continue
+    return None
+
+
+async def detect_slider(page: Page) -> bool:
+    """检测主页面及 iframe 中是否存在可见滑块验证码。"""
+    return await _find_slider_scope(page) is not None
 
 
 async def _random_slide_path(
@@ -63,7 +86,7 @@ async def _random_slide_path(
     await page.mouse.move(start_x + probe, start_y + random.randint(-2, 2))
     await page.wait_for_timeout(random.randint(30, 90))
 
-    steps = random.randint(28, 45)
+    steps = random.randint(45, 65)
     for i in range(1, steps + 1):
         t = i / steps
         # 速度曲线：前 20% 慢（起步），中段快，末段慢（对齐）
@@ -77,7 +100,7 @@ async def _random_slide_path(
         x = start_x + (target_x - start_x) * ease
         y = start_y + (target_y - start_y) * ease + jitter_y
         await page.mouse.move(x, y)
-        await asyncio.sleep(random.uniform(0.008, 0.02))
+        await asyncio.sleep(random.uniform(0.012, 0.024))
 
     # 末段微调：接近目标时小幅度来回（模拟对齐缺口）
     for _ in range(random.randint(1, 3)):
@@ -108,10 +131,21 @@ async def _slider_failed_hint(page: Page) -> str:
         return ""
 
 
+async def _confirm_success(success_probe: Optional[SuccessProbe]) -> bool:
+    """验证滑块消失后是否真的进入后续认证状态。"""
+    if success_probe is None:
+        return True
+    try:
+        return bool(await success_probe())
+    except Exception:  # noqa: BLE001
+        return False
+
+
 async def slide_to_pass(
     page: Page,
     max_retries: int = 3,
     on_event: Optional[EventCallback] = None,
+    success_probe: Optional[SuccessProbe] = None,
 ) -> bool:
     """自动滑动滑块验证码，返回是否通过。
 
@@ -124,37 +158,50 @@ async def slide_to_pass(
     """
     for attempt in range(1, max_retries + 1):
         try:
-            slider_btn = page.locator(S.SLIDER_BUTTON).first
+            scope = await _find_slider_scope(page)
+            if scope is None:
+                # 调用方已通过 detect_slider 确认挑战存在，但异步重绘可能
+                # 让当前探测窗口暂时不可见；先以主页面作为本轮操作上下文。
+                scope = page
+            slider_btn_locator = scope.locator(S.SLIDER_BUTTON)
+            if inspect.isawaitable(slider_btn_locator):
+                slider_btn_locator = await slider_btn_locator
+            slider_btn = slider_btn_locator.first
             if not await slider_btn.is_visible(timeout=1500):
                 # 按钮不可见：可能已通过（滑块消失）或非 yoda 滑块
                 if await detect_slider(page):
                     continue
-                return True
+                return await _confirm_success(success_probe)
 
             btn_box = await slider_btn.bounding_box()
             if not btn_box:
                 return False
 
             # 滑块通常需要拖拽整个轨道宽度减去按钮宽度
-            track_width = await _measure_track_width(page)
-            target_offset = max(track_width - btn_box["width"] * 0.5, 100)
+            track_width = await _measure_track_width(scope)
+            # #yodaBox 是真实可拖拽把手（z-index 2），轨道宽度减去把手宽度
+            # 才是最大 left；再留 1px，避免越过轨道右边界被判定失败。
+            target_offset = max(track_width - btn_box["width"] - 1, 100)
 
             await _random_slide_path(page, track_width, target_offset, btn_box)
             await page.wait_for_timeout(1000)
 
             # 验证是否通过：滑块消失或成功标志出现
             if not await detect_slider(page):
-                return True
-            success = page.locator(S.SLIDER_SUCCESS).first
+                return await _confirm_success(success_probe)
+            success_locator = scope.locator(S.SLIDER_SUCCESS)
+            if inspect.isawaitable(success_locator):
+                success_locator = await success_locator
+            success = success_locator.first
             try:
                 if await success.is_visible(timeout=800):
-                    return True
+                    return await _confirm_success(success_probe)
             except Exception:  # noqa: BLE001
                 pass
 
             hint = await _slider_failed_hint(page)
             if hint and "成功" in hint:
-                return True
+                return await _confirm_success(success_probe)
 
             if attempt < max_retries:
                 delay = _SLIDER_RETRY_DELAYS[
@@ -175,13 +222,13 @@ async def slide_to_pass(
     return False
 
 
-async def _measure_track_width(page: Page) -> int:
+async def _measure_track_width(scope) -> int:
     """测量滑块轨道宽度。
 
     优先使用轨道元素，退回到滑块容器宽度。
     """
     try:
-        track = page.locator(S.SLIDER_TRACK)
+        track = scope.locator(S.SLIDER_TRACK)
         if await track.is_visible(timeout=1000):
             box = await track.bounding_box()
             if box:
@@ -190,7 +237,7 @@ async def _measure_track_width(page: Page) -> int:
         pass
 
     try:
-        container = page.locator(S.SLIDER_CONTAINER)
+        container = scope.locator(S.SLIDER_CONTAINER)
         box = await container.bounding_box()
         if box:
             return int(box["width"])
@@ -205,6 +252,7 @@ async def slide_with_human_fallback(
     max_retries: int = 3,
     wait_for_human_seconds: int = 30,
     on_event: Optional[EventCallback] = None,
+    success_probe: Optional[SuccessProbe] = None,
 ) -> str:
     """自动滑动滑块，失败后等待人工处理。
 
@@ -217,7 +265,7 @@ async def slide_with_human_fallback(
         'ok' 表示滑块验证通过，'manual' 表示需要人工处理。
     """
     if not await detect_slider(page):
-        return "ok"
+        return "ok" if await _confirm_success(success_probe) else "manual"
 
     if on_event is not None:
         try:
@@ -225,7 +273,9 @@ async def slide_with_human_fallback(
         except Exception:  # noqa: BLE001
             pass
 
-    if await slide_to_pass(page, max_retries=max_retries, on_event=on_event):
+    if await slide_to_pass(
+        page, max_retries=max_retries, on_event=on_event, success_probe=success_probe
+    ):
         return "ok"
 
     if on_event is not None:
@@ -238,7 +288,7 @@ async def slide_with_human_fallback(
 
     deadline = time.monotonic() + wait_for_human_seconds
     while time.monotonic() < deadline:
-        if not await detect_slider(page):
+        if not await detect_slider(page) and await _confirm_success(success_probe):
             return "ok"
         await asyncio.sleep(1)
 

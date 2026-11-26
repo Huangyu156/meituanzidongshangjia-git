@@ -2,7 +2,7 @@
 
 打包命令（构建环境需已安装 playwright / pyinstaller）：
     pyinstaller --noconfirm --clean --onefile --console \
-        --name MeituanAutoListerBatch-v2.0.1 \
+        --name MeituanAutoListerBatch-v1.3.0 \
         --collect-all playwright batch_cli.py
 
 禁止在此复制任何批量逻辑；一切以 meituan_lister/batch.py 为准。

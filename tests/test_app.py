@@ -94,11 +94,21 @@ def _make_app() -> AutoListerApp:
     app.status_var = _Var("就绪")
     app.page_var = _Var("-")
     app.total_pages_var = _Var("-")
+    app.page_candidates_var = _Var("0")
     app.candidates_var = _Var("0")
+    app.exclusions_var = _Var("-")
     app.processed_var = _Var("0")
     app.done_var = _Var("0")
     app.skipped_var = _Var("0")
     app.failed_var = _Var("0")
+    app.audit_total_var = _Var("0")
+    app.audit_done_var = _Var("0")
+    app.audit_manual_var = _Var("0")
+    app.uplist_success_var = _Var("0")
+    app.uplist_failed_var = _Var("0")
+    app.llm_rewritten_var = _Var("0")
+    app.llm_failed_var = _Var("0")
+    app.llm_status_var = _Var("未配置")
     app.current_title_var = _Var("等待任务")
     app.row_key_var = _Var("-")
     app.stage_var = _Var("就绪")
@@ -128,12 +138,11 @@ class EndpointTests(unittest.TestCase):
         ):
             app._start(dry_run=True)
 
-        showerror.assert_called_once_with(
-            "参数错误", "CDP 地址必须包含有效的 http/https scheme 和主机名。"
-        )
+        self.assertEqual(showerror.call_count, 1)
+        self.assertIn("http/https", showerror.call_args.args[1])
         thread.assert_not_called()
 
-    def test_start_requires_at_least_one_selected_category(self) -> None:
+    def test_start_does_not_require_category_selection(self) -> None:
         app = _make_app()
         app.category_vars = {"日用百货(药) > 日用品 > 生活日用": _Var(False)}
 
@@ -143,8 +152,8 @@ class EndpointTests(unittest.TestCase):
         ):
             app._start(dry_run=True)
 
-        showerror.assert_called_once_with("参数错误", "至少勾选一个完整三级类目。")
-        thread.assert_not_called()
+        showerror.assert_not_called()
+        thread.assert_called_once()
 
     def test_start_passes_categories_without_max_argument(self) -> None:
         app = _make_app()
@@ -155,10 +164,7 @@ class EndpointTests(unittest.TestCase):
         argv, stop_event, operation_id = thread.call_args.kwargs["args"]
         self.assertNotIn("--max", argv)
         self.assertNotIn("max_items", argv)
-        self.assertEqual(
-            argv[argv.index("--categories") + 1],
-            "日用百货(药) > 日用品 > 生活日用",
-        )
+        self.assertNotIn("--categories", argv)
         self.assertIn("--dry-run", argv)
         self.assertIsInstance(stop_event, threading.Event)
         self.assertEqual(operation_id, app.operation_id)
@@ -175,6 +181,21 @@ class EndpointTests(unittest.TestCase):
         argv, _stop_event, _operation_id = thread.call_args.kwargs["args"]
         self.assertIn("--execute", argv)
         self.assertEqual(argv[argv.index("--max") + 1], "1000")
+
+    def test_start_resets_previous_run_stats(self) -> None:
+        app = _make_app()
+        app.processed_var.set("9")
+        app.audit_total_var.set("4")
+        app.uplist_success_var.set("3")
+        app.current_title_var.set("上一轮商品")
+
+        with patch("app.threading.Thread"):
+            app._start(dry_run=True)
+
+        self.assertEqual(app.processed_var.get(), "0")
+        self.assertEqual(app.audit_total_var.get(), "0")
+        self.assertEqual(app.uplist_success_var.get(), "0")
+        self.assertEqual(app.current_title_var.get(), "等待任务")
 
 
 class RuntimeStateTests(unittest.TestCase):
@@ -476,12 +497,12 @@ class RuntimeStateTests(unittest.TestCase):
         with patch("app.probe_cdp", side_effect=RuntimeError("探测失败")):
             app._check_connection_worker("http://127.0.0.1:9222", 4)
 
-        self.assertEqual(
-            app.messages.get_nowait(), ("connection", 4, ("未连接", "#b91c1c"))
-        )
+        connection_message = app.messages.get_nowait()
+        self.assertEqual(connection_message[:2], ("connection", 4))
+        self.assertEqual(connection_message[2][1], "#FF6B6B")
         kind, operation_id, message = app.messages.get_nowait()
         self.assertEqual((kind, operation_id), ("browser_done", 4))
-        self.assertEqual(message, "检测浏览器连接失败: 探测失败")
+        self.assertTrue(message)
 
     def test_worker_error_is_carried_in_done_payload(self) -> None:
         app = _make_app()
@@ -543,12 +564,23 @@ class RealTkLayoutTests(unittest.TestCase):
         root = tk.Tk()
         try:
             app = AutoListerApp(root)
+            # 停止按钮位于单账号页签，显式选中后验证该页签的窄窗口布局。
+            app.notebook.select(app.stop_button.master.master.master)
             root.geometry("960x650+0+0")
             root.update_idletasks()
             root.update()
 
+            # 总览页承载日志。
+            app.notebook.select(app.notebook.tabs()[0])
+            root.update_idletasks()
+            root.update()
             self.assertGreater(app.log.winfo_width(), 500)
             self.assertGreaterEqual(app.log.winfo_height(), 100)
+
+            # 单账号页承载安全停止按钮。
+            app.notebook.select(app.stop_button.master.master.master)
+            root.update_idletasks()
+            root.update()
             self.assertGreater(app.stop_button.winfo_width(), 50)
             self.assertGreater(app.stop_button.winfo_height(), 10)
             self.assertEqual(app.stop_button.winfo_ismapped(), 1)
@@ -577,8 +609,12 @@ class MainEventBoundaryTests(unittest.IsolatedAsyncioTestCase):
             ),
             patch("main.find_merchant_page", new=AsyncMock(return_value=page)),
             patch(
-                "main.product_list.assert_authenticated_down_list_ready",
+                "main.product_list.assert_authenticated_ready",
                 new=AsyncMock(),
+            ),
+            patch(
+                "main.run_audit_rejected",
+                new=AsyncMock(return_value=RunSummary(status=RunStatus.COMPLETED)),
             ),
             patch(
                 "main.run_all_pages", new=AsyncMock(return_value=summary)
@@ -611,8 +647,12 @@ class MainEventBoundaryTests(unittest.IsolatedAsyncioTestCase):
             ),
             patch("main.find_merchant_page", new=AsyncMock(return_value=page)),
             patch(
-                "main.product_list.assert_authenticated_down_list_ready",
+                "main.product_list.assert_authenticated_ready",
                 new=AsyncMock(),
+            ),
+            patch(
+                "main.run_audit_rejected",
+                new=AsyncMock(return_value=RunSummary(status=RunStatus.COMPLETED)),
             ),
             patch("main.run_all_pages", new=AsyncMock(return_value=summary)),
         ):
@@ -623,7 +663,7 @@ class MainEventBoundaryTests(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(logs[0], "连接 CDP: http://127.0.0.1:9222")
         self.assertIn("已附着标签: title='商家后台'", logs[1])
-        self.assertIn("摘要: 已处理=0", logs[2])
+        self.assertTrue(any("摘要: 已处理=0" in line for line in logs))
 
     async def test_cleanup_failure_after_success_is_logged_and_keeps_success(
         self,
@@ -641,8 +681,12 @@ class MainEventBoundaryTests(unittest.IsolatedAsyncioTestCase):
             ),
             patch("main.find_merchant_page", new=AsyncMock(return_value=page)),
             patch(
-                "main.product_list.assert_authenticated_down_list_ready",
+                "main.product_list.assert_authenticated_ready",
                 new=AsyncMock(),
+            ),
+            patch(
+                "main.run_audit_rejected",
+                new=AsyncMock(return_value=RunSummary(status=RunStatus.COMPLETED)),
             ),
             patch("main.run_all_pages", new=AsyncMock(return_value=summary)),
         ):

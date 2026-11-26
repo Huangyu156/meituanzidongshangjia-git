@@ -22,6 +22,108 @@ ControlType = Literal[
 ]
 
 
+class SpecType(str, Enum):
+    """商品规格类型。"""
+
+    SINGLE = "single"
+    MULTI = "multi"
+    UNKNOWN = "unknown"
+
+
+class AuditIssueCode(str, Enum):
+    """审核报错分类。"""
+
+    STACKING_KEYWORD = "stacking_keyword"
+    MISSING_REQUIRED_ATTR = "missing_required_attr"
+    CATEGORY_SCOPE = "category_scope"
+    REVIEW_REJECTED = "review_rejected"
+    UNKNOWN = "unknown"
+
+
+@dataclass(frozen=True)
+class AuditIssue:
+    """一条审核报错。"""
+
+    code: AuditIssueCode
+    raw_text: str
+    normalized_text: str = ""
+    field_label: str = ""
+    blocking: bool = True
+    source: str = ""
+
+    def to_dict(self) -> dict:
+        return {
+            "code": self.code.value,
+            "raw_text": self.raw_text,
+            "normalized_text": self.normalized_text,
+            "field_label": self.field_label,
+            "blocking": self.blocking,
+            "source": self.source,
+        }
+
+
+class UplistOutcome(str, Enum):
+    """行级上架结果。"""
+
+    SUCCESS = "success"
+    FAILED = "failed"
+    UNKNOWN = "unknown"
+
+
+@dataclass(frozen=True)
+class UplistResult:
+    """行级上架弹窗解析结果。"""
+
+    outcome: UplistOutcome
+    total: int = 0
+    success: int = 0
+    fail: int = 0
+    reason: str = ""
+    affected_count: int = 0
+    product_titles: tuple[str, ...] = ()
+    raw_text: str = ""
+
+    def to_dict(self) -> dict:
+        return {
+            "outcome": self.outcome.value,
+            "total": self.total,
+            "success": self.success,
+            "fail": self.fail,
+            "reason": self.reason,
+            "affected_count": self.affected_count,
+            "product_titles": list(self.product_titles),
+            "raw_text": self.raw_text,
+        }
+
+
+@dataclass(frozen=True)
+class TitleRewriteResult:
+    """大模型标题改写结果。"""
+
+    original_title: str
+    rewritten_title: str
+    removed_terms: tuple[str, ...] = ()
+    reason: str = ""
+    confidence: float = 0.0
+    needs_manual_review: bool = False
+    model: str = ""
+    request_id: str = ""
+    latency_ms: int = 0
+
+    def to_dict(self) -> dict:
+        return {
+            "original_title": self.original_title,
+            "rewritten_title": self.rewritten_title,
+            "removed_terms": list(self.removed_terms),
+            "reason": self.reason,
+            "confidence": self.confidence,
+            "needs_manual_review": self.needs_manual_review,
+            "model": self.model,
+            "request_id": self.request_id,
+            "latency_ms": self.latency_ms,
+        }
+
+
 @dataclass(frozen=True)
 class CategoryPath:
     """可选择的完整三级类目路径。"""
@@ -50,6 +152,7 @@ class FieldProbe:
     control_type: ControlType
     value: str = ""
     placeholder: str = ""
+    required: bool = False
     is_red: bool = False
     error_texts: tuple[str, ...] = ()
     selector_hint: str = ""
@@ -60,6 +163,7 @@ class FieldProbe:
             "control_type": self.control_type,
             "value": self.value,
             "placeholder": self.placeholder,
+            "required": self.required,
             "is_red": self.is_red,
             "error_texts": list(self.error_texts),
             "selector_hint": self.selector_hint,
@@ -103,6 +207,8 @@ class ListRow:
     row_key: str = ""
     # 商品信息列中的下架原因；保留多条以识别原因冲突。
     down_reasons: tuple[str, ...] = ()
+    # 审核驳回列表/行中的完整审核结果文本。
+    audit_text: str = ""
 
 
 @dataclass
@@ -198,6 +304,13 @@ class RunSummary:
     blocked: int = 0
     failed: int = 0
     need_human: int = 0
+    audit_total: int = 0
+    audit_done: int = 0
+    audit_manual: int = 0
+    uplist_success: int = 0
+    uplist_failed: int = 0
+    llm_rewritten: int = 0
+    llm_failed: int = 0
     pages_completed: int = 0
     actionable_total: int = 0
     stop_reason: str = ""

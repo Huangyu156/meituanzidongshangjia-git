@@ -16,7 +16,7 @@ from meituan_lister.domain.rules import (
     match_leaf,
     target_category_for_title,
 )
-from meituan_lister.pages.product_list import pick_actionable
+from meituan_lister.pages.product_list import _parse_status, pick_actionable
 
 
 class CategoryRuleTests(unittest.TestCase):
@@ -42,6 +42,9 @@ class CategoryRuleTests(unittest.TestCase):
 
 
 class ActionableRuleTests(unittest.TestCase):
+    def test_sold_out_is_distinct_from_unknown(self) -> None:
+        self.assertEqual(_parse_status("已售罄"), ProductStatus.SOLD_OUT)
+
     def test_only_category_scope_down_row_is_actionable(self) -> None:
         rows = [
             ListRow(

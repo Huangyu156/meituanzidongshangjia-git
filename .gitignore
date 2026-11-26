@@ -9,6 +9,9 @@ __pycache__/
 .venv/
 venv/
 .env
+config/llm.json
+config/*llm*credential*
+*llm-credentials.json
 .playwright/
 
 # Windows 打包产物

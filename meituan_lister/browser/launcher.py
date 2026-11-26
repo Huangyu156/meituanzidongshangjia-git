@@ -19,10 +19,6 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
-from meituan_lister.browser.cdp import attach_browser
-from meituan_lister.pages.login import login_with_credentials
-from meituan_lister.pages import product_list
-from meituan_lister.security.credentials import CredentialError, load_credentials
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:9222"
 PRODUCT_LIST_URL = "https://yiyao.meituan.com/main/frame#/page/product/list/single"
@@ -109,9 +105,38 @@ def _endpoint_with_port(endpoint: str, port: int) -> str:
     return urlunsplit((parsed.scheme, netloc, parsed.path, parsed.query, parsed.fragment))
 
 
+def _chrome_process_matches_profile(endpoint: str, profile: Path | str) -> bool:
+    """确认 CDP 端点对应的 Chrome 命令行使用指定 user-data-dir。"""
+    port = urlsplit(endpoint).port or 9222
+    expected_port = f"--remote-debugging-port={port}".lower()
+    expected_profile = str(Path(profile).expanduser().resolve(strict=False)).replace("/", "\\").lower()
+    try:
+        result = subprocess.run(
+            [
+                "powershell.exe",
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "Get-CimInstance Win32_Process -Filter \"Name='chrome.exe'\" | Select-Object -ExpandProperty CommandLine",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    for line in result.stdout.splitlines():
+        normalized = line.replace("/", "\\").replace(chr(34), "").replace(chr(39), "").lower()
+        if expected_port in normalized and f"--user-data-dir={expected_profile}" in normalized:
+            return True
+    return False
+
+
 def resolve_available_endpoint(
     endpoint: str = DEFAULT_ENDPOINT,
     ports_to_try: int = CDP_FAILOVER_PORTS,
+    profile: Path | str | None = None,
 ) -> tuple[str, str]:
     """端口自动切换：返回 (可用 endpoint, 说明)。
 
@@ -129,6 +154,8 @@ def resolve_available_endpoint(
         response = probe_cdp(candidate)
         if response is not None:
             if classify_cdp_response(response) == "chrome":
+                if profile is not None and not _chrome_process_matches_profile(candidate, profile):
+                    continue
                 note = (
                     "首选端口被占用，已自动复用附近的 Chrome 调试端口 "
                     f"{port}。"
@@ -169,7 +196,8 @@ def ensure_chrome(
     在空闲端口上启动本软件专用 Chrome（或复用附近已有的 Chrome 调试端口）。
     绝不终止或接管任何外部进程。
     """
-    resolved, note = resolve_available_endpoint(endpoint)
+    requested_profile = Path(profile) if profile is not None else None
+    resolved, note = resolve_available_endpoint(endpoint, profile=requested_profile)
     if probe_cdp(resolved) is not None:
         if classify_cdp_response(probe_cdp(resolved) or {}) == "chrome":
             message = "已复用运行中的 Chrome。" + (f"（{note}）" if note else "")
@@ -181,12 +209,12 @@ def ensure_chrome(
         )
 
     chrome = find_chrome()
+    resolved_profile = requested_profile or profile_dir()
     if chrome is None:
         return LaunchResult(
             False, "未找到 Chrome，请安装 Google Chrome 后重试。", endpoint=resolved
         )
 
-    resolved_profile = Path(profile) if profile is not None else profile_dir()
     try:
         resolved_profile.mkdir(parents=True, exist_ok=True)
         subprocess.Popen(
@@ -211,60 +239,3 @@ def ensure_chrome(
         f"Chrome 已启动，但在 {timeout_seconds:g} 秒内未连接 CDP。",
         endpoint=resolved,
     )
-
-
-async def open_product_list(endpoint: str = DEFAULT_ENDPOINT) -> LaunchResult:
-    """附着 Chrome 并确认已登录、已进入商品「已下架」列表。"""
-    pw, browser = await attach_browser(endpoint)
-    try:
-        page = None
-        for context in browser.contexts:
-            for candidate in context.pages:
-                if "yiyao.meituan.com" in (candidate.url or ""):
-                    page = candidate
-                    break
-            if page is not None:
-                break
-        if page is None:
-            context = (
-                browser.contexts[0] if browser.contexts else await browser.new_context()
-            )
-            page = await context.new_page()
-        await page.goto(PRODUCT_LIST_URL, wait_until="domcontentloaded")
-        await page.bring_to_front()
-        try:
-            await product_list.assert_authenticated_down_list_ready(page)
-        except product_list.ManualAccessRequiredError as exc:
-            if await product_list.detect_access_state(page) != "login_required":
-                return LaunchResult(False, str(exc), endpoint=endpoint)
-            try:
-                credentials = load_credentials()
-            except CredentialError as credential_exc:
-                return LaunchResult(False, str(credential_exc), endpoint=endpoint)
-            if credentials is None:
-                return LaunchResult(False, str(exc), endpoint=endpoint)
-            try:
-                await login_with_credentials(page, *credentials)
-                # 登录后始终重新导航并确认业务上下文与已下架条件。
-                await page.goto(PRODUCT_LIST_URL, wait_until="domcontentloaded")
-                await page.bring_to_front()
-                await product_list.assert_authenticated_down_list_ready(page)
-            except product_list.ManualAccessRequiredError as login_exc:
-                return LaunchResult(False, str(login_exc), endpoint=endpoint)
-            except Exception as login_exc:  # noqa: BLE001
-                return LaunchResult(
-                    False,
-                    f"自动登录后商品列表未准备就绪: {login_exc}",
-                    endpoint=endpoint,
-                )
-        except Exception as exc:  # noqa: BLE001
-            return LaunchResult(
-                False,
-                f"商品列表未准备就绪（未确认已下架列表）: {exc}",
-                endpoint=endpoint,
-            )
-        return LaunchResult(
-            True, "已复用登录态并确认商品列表“已下架”。", endpoint=endpoint
-        )
-    finally:
-        await pw.stop()

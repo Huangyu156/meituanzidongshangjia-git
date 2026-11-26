@@ -33,8 +33,6 @@
     "global_timeout_minutes": 240,
     "list_tab": "已下架",
     "on_slider_failure": "retry",
-    "auto_retry_login": true,
-    "schedule_enabled": false,
-    "schedule_cron": "0 9 * * 1-5"
+    "auto_retry_login": true
   }
 }

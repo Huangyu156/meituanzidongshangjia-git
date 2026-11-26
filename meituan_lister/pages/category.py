@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 import time
 from typing import Iterable, Optional
 
@@ -12,19 +13,21 @@ from meituan_lister.browser.frames import get_frame
 from meituan_lister.domain.models import CategoryPath
 from meituan_lister.domain.rules import (
     CATEGORY_ROOT,
-    CATEGORY_SEARCH_KEYWORD,
     CATEGORY_SECOND,
 )
 from meituan_lister.pages import selectors as S
 
 
-def preferred_category_paths(leaf: str) -> list[str]:
+def preferred_category_paths(target: CategoryPath | str) -> list[str]:
     """生成类目搜索时优先匹配的完整/半路径文案。"""
-    leaf = (leaf or "").strip()
+    if isinstance(target, CategoryPath):
+        level1, level2, leaf = target.level1, target.level2, target.level3
+    else:
+        level1, level2, leaf = CATEGORY_ROOT, CATEGORY_SECOND, (target or "").strip()
     paths = [
-        f"{CATEGORY_ROOT} > {CATEGORY_SECOND} > {leaf}",
-        f"{CATEGORY_ROOT}>{CATEGORY_SECOND}>{leaf}",
-        f"{CATEGORY_SECOND} > {leaf}",
+        f"{level1} > {level2} > {leaf}",
+        f"{level1}>{level2}>{leaf}",
+        f"{level2} > {leaf}",
         leaf,
     ]
     # 去重且保序
@@ -35,6 +38,11 @@ def preferred_category_paths(leaf: str) -> list[str]:
             seen.add(p)
             out.append(p)
     return out
+
+
+def searchable_category_keyword(value: str) -> str:
+    """类目搜索不接受括号等字符；用去掉括号的稳定关键词搜索。"""
+    return re.sub(r"[（(][^）)]*[）)]", "", value or "").strip()
 
 
 def score_category_option(text: str, leaf: str, preferred: Iterable[str]) -> Optional[int]:
@@ -93,31 +101,39 @@ async def select_category(page: Page, target: CategoryPath | str) -> str:
                 return current
         except ValueError:
             pass
+        # 旧值/半选值会让级联搜索仍以旧路径为上下文，导致只能点到一级。
+        await _clear_category_selection(frame_loc)
 
-    preferred = preferred_category_paths(leaf)
+    preferred = preferred_category_paths(expected)
 
     # 策略 1：直接搜叶子，点完整路径搜索结果（真实 DOM 已验证最稳）
     await _open_and_search(page, frame_loc, real_frame, leaf)
     if await _click_visible_option(page, real_frame, leaf, preferred):
         value = await _read_category_value(frame_loc)
-        if leaf in value:
+        try:
+            selected = CategoryPath.parse(value)
+        except ValueError:
+            selected = None
+        if selected == expected:
             return value
 
     # 策略 2：搜一级关键词，再逐级搜二级/叶子
-    await _open_and_search(page, frame_loc, real_frame, CATEGORY_SEARCH_KEYWORD)
+    await _open_and_search(
+        page, frame_loc, real_frame, searchable_category_keyword(expected.level1)
+    )
     await _click_visible_option(
         page,
         real_frame,
-        CATEGORY_ROOT,
-        [CATEGORY_ROOT, CATEGORY_SEARCH_KEYWORD],
+        expected.level1,
+        [expected.level1],
     )
     await asyncio.sleep(0.4)
-    await _open_and_search(page, frame_loc, real_frame, CATEGORY_SECOND)
+    await _open_and_search(page, frame_loc, real_frame, expected.level2)
     await _click_visible_option(
         page,
         real_frame,
-        CATEGORY_SECOND,
-        [f"{CATEGORY_ROOT} > {CATEGORY_SECOND}", CATEGORY_SECOND],
+        expected.level2,
+        [f"{expected.level1} > {expected.level2}", expected.level2],
     )
     await asyncio.sleep(0.4)
     await _open_and_search(page, frame_loc, real_frame, leaf)
@@ -179,6 +195,38 @@ async def _wait_loading_clear(frame: FrameLocator, timeout_ms: int = 25000) -> N
         except Exception:  # noqa: BLE001
             return
         await asyncio.sleep(0.2)
+
+
+async def _clear_category_selection(frame_loc: FrameLocator) -> None:
+    """清空已选/半选的级联值，避免在旧路径上搜索导致只选中一级。"""
+    scope = frame_loc.locator("div#row_id_category").first
+    inp = frame_loc.locator(S.CATEGORY_INPUT).first
+    for _ in range(4):
+        try:
+            current = (await inp.input_value()).strip()
+        except Exception:  # noqa: BLE001
+            current = ""
+        if not current:
+            return
+        try:
+            clear_icon = scope.locator("i.roo-icon-times-circle").first
+            if await clear_icon.count() > 0 and await clear_icon.is_visible():
+                await clear_icon.click(timeout=3000, force=True)
+            else:
+                await inp.click(force=True)
+                await inp.press("Control+A")
+                await inp.press("Backspace")
+                await inp.press("Escape")
+        except Exception:  # noqa: BLE001
+            pass
+        await asyncio.sleep(0.4)
+    try:
+        if (await inp.input_value()).strip():
+            raise RuntimeError("旧类目未能清空，停止搜索以免只选中一级类目")
+    except RuntimeError:
+        raise
+    except Exception:  # noqa: BLE001
+        pass
 
 
 async def _open_and_search(

@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import asyncio
+import inspect
+
 from playwright.async_api import Page
 
 from meituan_lister.pages import selectors as S
 from meituan_lister.pages.product_list import (
     ManualAccessRequiredError,
+    SliderRequiredError,
     detect_access_state,
 )
-from meituan_lister.pages.slider import slide_with_human_fallback
+from meituan_lister.pages.slider import detect_slider, slide_with_human_fallback
 
 
 async def _unique_visible(page: Page, selector: str, name: str):
@@ -51,7 +55,10 @@ async def _check_agreement_label(page: Page, checkbox) -> None:
     但有个 <label for="checkbox"> 渲染可见样式，点击 label 等效于勾选。
     """
     try:
-        label = page.locator(S.LOGIN_PRIVACY_AGREEMENT_LABEL).first
+        label_locator = page.locator(S.LOGIN_PRIVACY_AGREEMENT_LABEL)
+        if inspect.isawaitable(label_locator):
+            label_locator = await label_locator
+        label = label_locator.first
         if await label.count() > 0 and await label.is_visible(timeout=800):
             await label.click()
             return
@@ -63,7 +70,63 @@ async def _check_agreement_label(page: Page, checkbox) -> None:
         pass
 
 
-async def login_with_credentials(page: Page, account: str, password: str) -> None:
+
+
+async def _login_success_probe(page: Page) -> bool:
+    """滑块消失后确认登录页已离开，避免把短暂重绘当成成功。"""
+    state = await detect_access_state(page)
+    return state in ("ready", "authenticated", "business_ready")
+
+async def _wait_for_login_state(page: Page, timeout_seconds: float = 15.0) -> str:
+    """轮询登录后的状态变化，避免固定 sleep 导致快慢机器误判。"""
+    deadline = asyncio.get_running_loop().time() + timeout_seconds
+    state = "unknown"
+    while asyncio.get_running_loop().time() < deadline:
+        state = await detect_access_state(page)
+        if state != "unknown":
+            return state
+        try:
+            await page.wait_for_timeout(400)
+        except Exception:  # noqa: BLE001
+            await asyncio.sleep(0.4)
+    return state
+
+
+async def _wait_for_login_challenge_or_state(page: Page, timeout_seconds: float = 6.0) -> str:
+    """等待登录提交后的滑块或认证状态，覆盖验证码延迟出现窗口。"""
+    deadline = asyncio.get_running_loop().time() + timeout_seconds
+    state = "unknown"
+    while asyncio.get_running_loop().time() < deadline:
+        state = await detect_access_state(page)
+        if state in ("authenticated", "business_ready", "ready"):
+            return state
+        if await detect_slider(page):
+            return "verification_required"
+        try:
+            await page.wait_for_timeout(400)
+        except Exception:  # noqa: BLE001
+            await asyncio.sleep(0.4)
+    return state
+
+
+async def _fill_and_confirm(control, value: str, label: str) -> None:
+    """填写控件并在真实 Playwright 环境回读，避免输入事件未生效。"""
+    await control.fill(value)
+    try:
+        actual = await control.input_value()
+    except Exception:  # noqa: BLE001
+        return
+    if isinstance(actual, str) and actual != value:
+        raise ManualAccessRequiredError(f"{label}填写后回读不一致，请检查登录页。")
+
+
+async def login_with_credentials(
+    page: Page,
+    account: str,
+    password: str,
+    *,
+    wait_for_human_seconds: int = 0,
+) -> None:
     """刷新账号登录页后，尝试一次账号密码登录。"""
     initial_state = await detect_access_state(page)
     if initial_state == "verification_required":
@@ -99,8 +162,8 @@ async def login_with_credentials(page: Page, account: str, password: str) -> Non
         raise ManualAccessRequiredError(
             "检测到验证码或安全验证，请人工完成验证后重试。"
         )
-    await account_input.fill(account)
-    await password_input.fill(password)
+    await _fill_and_confirm(account_input, account, "账号")
+    await _fill_and_confirm(password_input, password, "密码")
     if await detect_access_state(page) == "verification_required":
         raise ManualAccessRequiredError(
             "检测到验证码或安全验证，请人工完成验证后重试。"
@@ -121,17 +184,24 @@ async def login_with_credentials(page: Page, account: str, password: str) -> Non
             "检测到验证码或安全验证，请人工完成验证后重试。"
         )
     await submit_button.click()
-    await page.wait_for_timeout(1200)
+    await _wait_for_login_challenge_or_state(page)
 
     # 登录后处理人机滑条验证（与 browser_saved 路径保持一致）。
-    slider_result = await slide_with_human_fallback(page, max_retries=3, wait_for_human_seconds=30)
+    slider_result = await slide_with_human_fallback(
+        page,
+        max_retries=3,
+        wait_for_human_seconds=wait_for_human_seconds,
+        success_probe=lambda: _login_success_probe(page),
+    )
     if slider_result != "ok":
-        raise ManualAccessRequiredError("滑块验证码未能通过，请人工完成滑块后重试。")
+        raise SliderRequiredError("滑块验证码未能通过，当前账号将跳过。")
 
-    state = await detect_access_state(page)
+    state = await _wait_for_login_state(page, timeout_seconds=8.0)
     if state == "verification_required":
         raise ManualAccessRequiredError(
             "检测到验证码或安全验证，请人工完成验证后重试。"
         )
     if state == "login_required":
         raise ManualAccessRequiredError("自动登录提交后仍处于登录页，请人工登录。")
+    if state == "unknown":
+        raise ManualAccessRequiredError("登录后无法确认认证状态，请检查页面是否完成跳转。")

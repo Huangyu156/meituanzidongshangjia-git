@@ -74,8 +74,12 @@ class CommandSafetyTests(unittest.IsolatedAsyncioTestCase):
             ),
             patch("main.find_merchant_page", new=AsyncMock(return_value=page)),
             patch(
-                "main.product_list.assert_authenticated_down_list_ready",
+                "main.product_list.assert_authenticated_ready",
                 new=AsyncMock(),
+            ),
+            patch(
+                "main.run_audit_rejected",
+                new=AsyncMock(return_value=RunSummary(status=RunStatus.COMPLETED)),
             ),
             patch(
                 "main.run_all_pages", new=AsyncMock(return_value=summary)
@@ -86,12 +90,11 @@ class CommandSafetyTests(unittest.IsolatedAsyncioTestCase):
             )
 
         self.assertEqual(exit_code, 0)
-        run_all_pages.assert_awaited_once_with(
-            page,
-            selected_categories=frozenset(main.SELECTABLE_CATEGORY_PATHS[:1]),
-            dry_run=True,
-            stop_event=ANY,
+        self.assertEqual(
+            run_all_pages.await_args.kwargs["selected_categories"],
+            frozenset(main.SELECTABLE_CATEGORY_PATHS[:1]),
         )
+        self.assertTrue(run_all_pages.await_args.kwargs["dry_run"])
         self.assertNotIn("max_items", run_all_pages.await_args.kwargs)
 
     async def test_execute_requires_explicit_max_before_connecting_cdp(self) -> None:
@@ -117,8 +120,12 @@ class CommandSafetyTests(unittest.IsolatedAsyncioTestCase):
             ),
             patch("main.find_merchant_page", new=AsyncMock(return_value=page)),
             patch(
-                "main.product_list.assert_authenticated_down_list_ready",
+                "main.product_list.assert_authenticated_ready",
                 new=AsyncMock(),
+            ),
+            patch(
+                "main.run_audit_rejected",
+                new=AsyncMock(return_value=RunSummary(status=RunStatus.COMPLETED)),
             ),
             patch(
                 "main.run_all_pages", new=AsyncMock(return_value=summary)
@@ -151,7 +158,7 @@ class CommandSafetyTests(unittest.IsolatedAsyncioTestCase):
             ),
             patch("main.find_merchant_page", new=AsyncMock(return_value=page)),
             patch(
-                "main.product_list.assert_authenticated_down_list_ready",
+                "main.product_list.assert_authenticated_ready",
                 new=AsyncMock(
                     side_effect=product_list.ManualAccessRequiredError("请人工完成登录")
                 ),

@@ -17,6 +17,17 @@ LIST_CONTAINER = "div[class*='_content-product-list_'], div[class*='_tableList_'
 # 「已下架」Tab 与其选中态。
 DOWN_FILTER = "ul.roo-tabs-nav > li.tab-item:has-text('已下架')"
 DOWN_FILTER_SELECTED = "ul.roo-tabs-nav > li.tab-item.active:has-text('已下架')"
+# 审核驳回是独立入口：外菜单「商品审核」+ 内容区「审核驳回」Tab。
+AUDIT_MENU_PARENT = "商品管理"
+AUDIT_MENU_TEXT = "商品审核"
+AUDIT_REJECTED_TAB = "审核驳回"
+AUDIT_REJECTED_TAB_SELECTED = (
+    "ul.roo-tabs-nav > li.tab-item.active:has-text('审核驳回'), "
+    "div[class*='tabs'] li[class*='active']:has-text('审核驳回'), "
+    "li.active:has-text('审核驳回'), a.active:has-text('审核驳回'), "
+    "[aria-selected='true']:has-text('审核驳回')"
+)
+AUDIT_ROW_RESULT_CELL = "td.roo-tableNew-cell >> nth=1"
 # 列表加载指示器；当前页无明显独立指示器，留空。
 LIST_LOADING = ""
 
@@ -43,6 +54,28 @@ ROW_KEY_ATTRIBUTES = (
 # 行内操作：必须落在操作列，禁止匹配批量工具栏。
 ROW_UPLIST_BUTTON = "div[class*='_opreation_'] div[class*='_item_']:text-is('上架')"
 ROW_EDIT_BUTTON = "div[class*='_opreation_'] div[class*='_item_']:text-is('编辑')"
+ROW_AUDIT_EDIT_BUTTON = (
+    "div[class*='_opreation_'] div[class*='_item_']:text-is('立即修改'), "
+    "div[class*='_opreation_'] div[class*='_item_']:text-is('编辑'), "
+    "button:has-text('立即修改'), a:has-text('立即修改')"
+)
+
+# ---- 行级上架结果弹窗 ----
+UPLIST_MODAL = (
+    "div.roo-modal:visible, div[class*='modal']:visible, "
+    "div.roo-popup:visible, div[class*='dialog']:visible"
+)
+UPLIST_MODAL_OK = (
+    "div.roo-modal:visible button:has-text('确定'), "
+    "div[class*='modal']:visible button:has-text('确定'), "
+    "div.roo-modal:visible button:has-text('知道了'), "
+    "div[class*='modal']:visible button:has-text('关闭'), "
+    "div.roo-popup:visible button:has-text('确定')"
+)
+UPLIST_TOAST = (
+    "[class*='toast']:visible, [class*='message']:visible, "
+    "[class*='notice']:visible"
+)
 
 # ---- 分页 ----
 # 分页控件独立于批量操作工具栏，所有分页动作必须限定在此容器内。
@@ -112,12 +145,27 @@ CATEGORY_RESULT_ITEM = (
 # ---- 编辑页 ----
 SAVE_BUTTON = "div[class*='_footer_'] button.roo-btn-primary:has-text('确认保存')"
 SELL_STATUS_UP_OPTION = "div#row_id_sellStatus label.roo-radio:has-text('上架')"
+TITLE_INPUT = (
+    "div[class*='_sp-title-container_'] input.roo-input, "
+    "input[placeholder*='品牌+品名+售卖规格品牌'], "
+    "input[placeholder*='最多45字']"
+)
+TITLE_SUPPLEMENT_INPUT = (
+    "div[class*='_marketing-name_'] input.roo-input, "
+    "input[placeholder*='商品名称补充语']"
+)
+SKU_CONTAINER = "div#row_id_skuList"
+SKU_DATA_ROW = (
+    "div#row_id_skuList tbody.roo-tableNew-tbody > tr.roo-tableNew-row, "
+    "div#row_id_skuList tbody tr"
+)
+MEDICAL_DEVICE_LABEL = "医疗器械分类"
 # 产地类型真实 DOM：字段组内的 label + placeholder=请选择 的下拉输入框。
 ORIGIN_GROUP = (
     "div[class*='_category-attr-list_'] div.form-group:has(label.control-label)"
 )
 ORIGIN_LABEL = "label.control-label"
-ORIGIN_INPUT = "input[placeholder='请选择']"
+ORIGIN_INPUT = "input:not([type='hidden'])"
 ORIGIN_OPTION = (
     "div.roo-popup:visible a.roo-selector-option-item[title='国产'], "
     "div.roo-popup:visible a:has-text('国产'), "
@@ -126,14 +174,14 @@ ORIGIN_OPTION = (
 DELIVERY_LABEL = ""
 DELIVERY_OPTION = ""
 VALIDATION_ERROR = (
-    "[class*='error-message'], [class*='_error-message'], "
-    ".roo-form-item-explain, .roo-form-item-explain-error"
+    "[class*='_error-message_'], [class*='-error-message_'], "
+    ".error-message, .roo-form-item-explain-error, .yyfe-error"
 )
 # 商品类目属性的字段组，用于只读结构化扫描和后续稳定回定位。
 DETAIL_FIELD_GROUP = "div[class*='_category-attr-list_'] div.form-group"
 DETAIL_ERROR_TEXT = (
-    "[class*='error-message'], [class*='_error-message'], "
-    ".roo-form-item-explain, .roo-form-item-explain-error, .yyfe-error"
+    "[class*='_error-message_'], [class*='-error-message_'], "
+    ".error-message, .roo-form-item-explain-error, .yyfe-error"
 )
 # 安全可自动填“详见包装”的商品类目属性文本框。
 # 真正写入前仍会按字段标签走 classify_required_field 白名单。
@@ -187,11 +235,7 @@ SLIDER_CONTAINER = (
     ".yoda-slider-wrapper, "
     "div[class*='slide-verify'], "
     "div[class*='nc_scale'], "
-    "div[id*='nc'], "
-    "div[class*='slider'], "
-    "div[class*='captcha'], "
-    "div[class*='_slide_'], "
-    "div[id*='slide']"
+    "div[class*='_slide_']"
 )
 SLIDER_TRACK = (
     "#yodaBoxWrapper, "
@@ -202,6 +246,7 @@ SLIDER_TRACK = (
     "div[class*='_slide_'] div[class*='track']"
 )
 SLIDER_BUTTON = (
+    "#yodaBox, "
     "#yodaMoveingBar, "
     "div[class*='slide-verify'] div[class*='slider'], "
     "span[class*='nc_iconfont'], "

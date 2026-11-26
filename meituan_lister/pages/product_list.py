@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+import contextlib
 import re
 import time
 from dataclasses import dataclass
@@ -11,9 +13,20 @@ from urllib.parse import parse_qs, urlparse
 from playwright.async_api import FrameLocator, Page
 
 from meituan_lister.browser.frames import get_frame, reload_and_get_frame
-from meituan_lister.domain.models import ListRow, PageInfo
+from meituan_lister.domain.models import (
+    ListRow,
+    PageInfo,
+    SpecType,
+    UplistOutcome,
+    UplistResult,
+)
 from meituan_lister.domain.rules import ProductStatus
 from meituan_lister.pages import selectors as S
+
+
+AUDIT_LIST_URL = (
+    "https://yiyao.meituan.com/main/frame#/page/product/list/audit"
+)
 
 
 class PaginationStalledError(RuntimeError):
@@ -363,7 +376,12 @@ async def wait_for_page_change(
         await page.wait_for_timeout(120)
 
 
-async def click_next_page(page: Page, before: PageInfo) -> PageInfo:
+async def click_next_page(
+    page: Page,
+    before: PageInfo,
+    *,
+    allow_url_fallback: bool = True,
+) -> PageInfo:
     """安全点击分页容器内可用的下一页，并确认列表确实变化。
 
     当箭头不可用/点击无效，但分页信息表明还有后续页时，回退 URL pageNum+1。
@@ -399,7 +417,7 @@ async def click_next_page(page: Page, before: PageInfo) -> PageInfo:
             try:
                 return await wait_for_page_change(page, before, timeout_ms=10000)
             except PaginationStalledError:
-                if more_pages_expected:
+                if more_pages_expected and allow_url_fallback:
                     return await goto_list_page_num(
                         page, max(1, int(before.current or 1) + 1)
                     )
@@ -407,13 +425,13 @@ async def click_next_page(page: Page, before: PageInfo) -> PageInfo:
         except PaginationStalledError:
             raise
         except Exception:
-            if more_pages_expected:
+            if more_pages_expected and allow_url_fallback:
                 return await goto_list_page_num(
                     page, max(1, int(before.current or 1) + 1)
                 )
             raise RuntimeError("下一页不可用") from None
 
-    if more_pages_expected:
+    if more_pages_expected and allow_url_fallback:
         return await goto_list_page_num(page, max(1, int(before.current or 1) + 1))
     raise RuntimeError("下一页不可用")
 
@@ -632,8 +650,50 @@ async def goto_list_page_num(page: Page, page_num: int) -> PageInfo:
         )
 
 
+async def goto_table_page_num(page: Page, page_num: int) -> PageInfo:
+    """通用表格跳页：不依赖已下架 URL，可用于审核驳回列表。"""
+    if page_num <= 0:
+        raise ValueError(f"无效页码: {page_num}")
+    before = await read_page_info(page)
+    if before.current == page_num:
+        return before
+
+    frame = get_frame(page)
+    selectors = (
+        f"div.pagination-wrapper li:text-is('{page_num}') a",
+        f"div.pagination-wrapper a:text-is('{page_num}')",
+        f"div.pagination-wrapper li:text-is('{page_num}')",
+        f"ul.roo-pagination li:text-is('{page_num}')",
+        f"ul.roo-pagination a:text-is('{page_num}')",
+        f"ul.roo-pagination li button:text-is('{page_num}')",
+        f"ul.roo-pagination li span:text-is('{page_num}')",
+    )
+    for selector in selectors:
+        try:
+            item = frame.locator(selector).first
+            if await item.count() == 0 or not await item.is_visible():
+                continue
+            await item.click(timeout=3000)
+            await page.wait_for_timeout(800)
+            after = await read_page_info(page, include_row_keys=False)
+            if after.current == page_num:
+                return after
+        except Exception:  # noqa: BLE001
+            continue
+
+    if page_num == before.current + 1:
+        return await click_next_page(page, before)
+    raise PaginationStalledError(
+        f"无法从第 {before.current} 页跳到第 {page_num} 页"
+    )
+
+
 async def row_key_present(page: Page, row_key: str) -> bool:
-    """当前可见列表是否包含指定主键（属性选择器直达，不整表文本扫描）。"""
+    """当前可见列表是否包含指定主键。
+
+    优先用属性选择器；审核驳回表格没有 ``data-row-key`` 时，回退到行内
+    SPUID 文本匹配，避免把仍然存在的行误判为“已消失”。
+    """
     key = (row_key or "").strip()
     if not key:
         return False
@@ -645,6 +705,17 @@ async def row_key_present(page: Page, row_key: str) -> bool:
                 return True
         except Exception:  # noqa: BLE001
             continue
+    try:
+        rows = frame.locator(S.LIST_ROW)
+        count = await rows.count()
+        for index in range(min(count, 100)):
+            try:
+                if key in (await rows.nth(index).inner_text()):
+                    return True
+            except Exception:  # noqa: BLE001
+                continue
+    except Exception:  # noqa: BLE001
+        pass
     return False
 
 
@@ -908,12 +979,18 @@ async def ensure_page_size(page: Page, size: int = 100) -> int:
 
 def _parse_status(text: str) -> ProductStatus:
     text = (text or "").strip()
-    if "已下架" in text:
-        return ProductStatus.DOWN
     if "审核驳回" in text:
         return ProductStatus.REJECTED
     if "审核中" in text:
         return ProductStatus.IN_REVIEW
+    if "审核通过" in text:
+        return ProductStatus.APPROVED
+    if "售卖中" in text or "出售中" in text or "已上架" in text:
+        return ProductStatus.SELLING
+    if "已售罄" in text:
+        return ProductStatus.SOLD_OUT
+    if "已下架" in text:
+        return ProductStatus.DOWN
     return ProductStatus.UNKNOWN
 
 
@@ -926,6 +1003,13 @@ async def _read_row_key(row) -> str:
             value = None
         if value and str(value).strip():
             return str(value).strip()
+    try:
+        text = await row.inner_text()
+    except Exception:  # noqa: BLE001
+        text = ""
+    match = re.search(r"SPUID\s*[:：]?\s*([A-Za-z0-9_-]+)", text or "", re.IGNORECASE)
+    if match:
+        return match.group(1)
     return ""
 
 
@@ -938,39 +1022,123 @@ def _is_down_list_url(url: str) -> bool:
     return "2" in parse_qs(query).get("status", [])
 
 
-async def detect_access_state(page: Page) -> str:
-    """识别当前页面是否需要人工登录或完成安全验证。
+async def _scope_has_visible(scope, selector: str) -> bool:
+    """在 page 或 frame 中判断选择器是否存在可见节点。"""
+    try:
+        locator = scope.locator(selector)
+        count = await locator.count()
+        for index in range(min(count, 8)):
+            try:
+                if await locator.nth(index).is_visible(timeout=700):
+                    return True
+            except Exception:  # noqa: BLE001
+                continue
+    except Exception:  # noqa: BLE001
+        return False
+    return False
 
-    仅对明确可见的页面文案作判断；未命中时返回 ``ready``，仍须由列表上下文
-    校验确认业务页面，避免把未知页面误判为已登录。
+
+async def _scope_has_visible_challenge(scope, selector: str) -> bool:
+    """只把有实际尺寸的可见验证容器当作挑战，排除 1x1 公告锚点等残留节点。"""
+    try:
+        locator = scope.locator(selector)
+        count = await locator.count()
+        for index in range(min(count, 8)):
+            item = locator.nth(index)
+            if not await item.is_visible(timeout=700):
+                continue
+            try:
+                box = await item.bounding_box()
+            except AttributeError:
+                box = None
+            if box is None:
+                # 测试替身或不支持几何信息的实现仍按可见节点处理。
+                return True
+            try:
+                if float(box.get("width", 0)) >= 20 and float(box.get("height", 0)) >= 20:
+                    return True
+            except (AttributeError, TypeError, ValueError):
+                continue
+    except Exception:  # noqa: BLE001
+        return False
+    return False
+
+
+def _access_scopes(page):
+    """返回主页面和当前 frames，兼容测试替身与 Playwright 页面。"""
+    scopes = [page]
+    try:
+        frames = getattr(page, "frames", ())
+        if isinstance(frames, (list, tuple)):
+            scopes.extend(frame for frame in frames if frame is not page)
+    except Exception:  # noqa: BLE001
+        pass
+    return scopes
+
+
+async def detect_access_state(page: Page) -> str:
+    """识别登录、验证、认证和业务页面状态。
+
+    ``unknown`` 是有意保留的保守状态：未知页面不得被当成已登录，
+    只有明确的登录表单、验证控件或业务路由才能推进批量流程。
     """
+    scopes = _access_scopes(page)
+
+    # 结构化验证优先于文案：登录页可能同时存在“账号登录”标签和 Yoda 滑块。
+    for scope in scopes:
+        if await _scope_has_visible_challenge(scope, S.SLIDER_CONTAINER):
+            return "verification_required"
+
+    # 账号/密码输入框是登录页的稳定结构，不依赖中文提示文案。
+    for scope in scopes:
+        if await _scope_has_visible(scope, S.LOGIN_ACCOUNT_INPUT) and await _scope_has_visible(
+            scope, S.LOGIN_PASSWORD_INPUT
+        ):
+            return "login_required"
+
+    page_url = getattr(page, "url", "") or ""
+    if not isinstance(page_url, str):
+        page_url = ""
+    parsed = urlparse(page_url)
+    route = f"{parsed.path}{parsed.fragment}".lower()
+    # 业务路由优先于泛化文案：商家壳层可能保留“安全验证”等隐藏/提示文本，
+    # 只有上面的可见滑块容器才会阻断当前已打开的业务页面。
+    if _is_down_list_url(page_url):
+        return "business_ready"
+    if "login" in route:
+        return "login_required"
+    if "yiyao.meituan.com" in (parsed.netloc or "").lower():
+        return "authenticated"
+
     probes = (
-        # 登录态判定优先：登录页的「账号登录/验证码登录」是登录方式 Tab，
-        # 不是人机验证，必须先识别为 login_required，否则切号流程会误判。
-        ("login_required", "账号登录"),
-        ("login_required", "扫码登录"),
-        ("login_required", "输入账号"),
-        ("login_required", "请登录"),
-        ("login_required", "登录后"),
-        # 真正的人机验证/滑块判定：用不会与登录 Tab 名混淆的精确词。
-        ("verification_required", "滑动验证"),
-        ("verification_required", "安全验证"),
-        ("verification_required", "人机验证"),
-        ("verification_required", "图形验证码"),
-        ("verification_required", "短信验证码"),
-        ("verification_required", "输入验证码"),
-        ("verification_required", "扫码验证"),
+        ("verification_required", ("滑动验证", "安全验证", "人机验证", "图形验证码", "短信验证码", "输入验证码", "扫码验证")),
+        ("login_required", ("账号登录", "扫码登录", "输入账号", "请登录", "登录后")),
     )
-    # 登录与安全验证通常由外层页面承载；仅检查主页面可避免业务 iframe
-    # 尚未创建时把探测本身变成启动失败。
-    for state, text in probes:
+    for state, texts in probes:
+        for scope in scopes:
+            for text in texts:
+                try:
+                    locator = scope.get_by_text(text, exact=False).first
+                    if await locator.count() > 0 and await locator.is_visible(timeout=700):
+                        return state
+                except Exception:  # noqa: BLE001
+                    continue
+    return "unknown"
+
+
+async def wait_for_access_state(page: Page, timeout_seconds: float = 15.0) -> str:
+    """等待导航后的访问状态稳定，避免首屏重定向窗口返回 unknown。"""
+    deadline = time.monotonic() + timeout_seconds
+    state = "unknown"
+    while time.monotonic() < deadline:
+        state = await detect_access_state(page)
+        if state != "unknown":
+            return state
         try:
-            locator = page.get_by_text(text, exact=False).first
-            if await locator.count() > 0 and await locator.is_visible():
-                return state
+            await page.wait_for_timeout(400)
         except Exception:  # noqa: BLE001
-            continue
-    return "ready"
+            await asyncio.sleep(0.4)
+    return state
 
 
 async def assert_authenticated_down_list_ready(page: Page) -> None:
@@ -984,7 +1152,24 @@ async def assert_authenticated_down_list_ready(page: Page) -> None:
         raise ManualAccessRequiredError(
             "检测到验证码或安全验证，请在 Chrome 中人工完成验证后重试。"
         )
+    if access_state == "unknown":
+        raise ManualAccessRequiredError("无法确认当前登录态，请重新打开美团商家页面。")
     await assert_down_list_ready(page)
+
+
+async def assert_authenticated_ready(page: Page) -> None:
+    """只确认登录态和业务域，不要求当前在已下架列表。"""
+    access_state = await detect_access_state(page)
+    if access_state == "login_required":
+        raise ManualAccessRequiredError(
+            "未登录或登录已过期，请在 Chrome 中完成登录后重试。"
+        )
+    if access_state == "verification_required":
+        raise ManualAccessRequiredError(
+            "检测到验证码或安全验证，请在 Chrome 中人工完成验证后重试。"
+        )
+    if access_state == "unknown":
+        raise ManualAccessRequiredError("无法确认当前登录态，请重新打开美团商家页面。")
 
 
 async def assert_down_list_ready(page: Page) -> None:
@@ -1128,133 +1313,320 @@ async def ensure_down_list(page: Page) -> None:
 
 
 async def logout_account(page: Page) -> bool:
-    """账号退出登录：点击右上角账号区 → 弹出菜单 → 点「退出」。
-
-    2026-08-31 实测 DOM：账号区 div.acctinfo-container-wrapper，
-    弹出 div.acctinfo-dropmenu-container，登出项 li.btn-logout。
-    任何一步定位失败返回 False（不强行跳登出 URL），由调用方关闭 Chrome 兜底。
-    """
+    """退出当前账号并验证登录态已清除。"""
     menu_openers = (
-        "div.acctinfo-container-wrapper, "
-        "div.acctinfo-container, "
-        "IMG.ai-avatar"
+        "div.acctinfo-container-wrapper, div.acctinfo-container, "
+        "IMG.ai-avatar, [class*='acctinfo']"
     )
     logout_items = (
-        "li.btn-logout, "
-        "li:has-text('退出登录'), li:has-text('退出'), "
-        "div[class*='logout']:has-text('退出'), "
-        "a:has-text('退出登录')"
+        "li.btn-logout, li:has-text('退出登录'), li:has-text('退出'), "
+        "div[class*='logout']:has-text('退出'), a:has-text('退出登录')"
     )
-
-    # 打开菜单：账号区点击是「开/关」切换，无法预知当前状态。
-    # 采用「点击 + 轮询确认」：若点击把已开的菜单关了，下一轮点击会重新打开，
-    # 最多 4 轮覆盖所有 toggle 组合；每轮点击后轮询确认菜单真正可见。
-    # 登录后页面渲染可能未稳定（React 事件未绑定），4 轮仍失败时刷新页面重试。
-    menu_visible = False
-    for phase in range(2):
-        for attempt in range(4):
-            try:
-                opener = page.locator(menu_openers).first
-                if await opener.count() == 0 or not await opener.is_visible(timeout=2000):
-                    await page.wait_for_timeout(800)
-                    continue
-                # 点击可能被正在加载/重绘的页面拦截；重试轮用 force 点击兜底。
-                if attempt == 0:
-                    await opener.click(timeout=3000)
-                else:
-                    await opener.click(timeout=3000, force=True)
-                # 轮询确认菜单出现（弹出动画期间 is_visible 可能短暂为 False）
-                menu_visible = False
-                for _ in range(6):
-                    await page.wait_for_timeout(500)
-                    try:
-                        menu_container = page.locator("div.acctinfo-dropmenu-container").first
-                        if await menu_container.count() > 0 and await menu_container.is_visible(timeout=300):
-                            menu_visible = True
-                            break
-                    except Exception:  # noqa: BLE001
-                        continue
-                if menu_visible:
-                    break
-                await page.wait_for_timeout(800)
-            except Exception:  # noqa: BLE001 - 导航/重绘导致点击异常，重试
-                await page.wait_for_timeout(1200)
-        if menu_visible:
-            break
-        if phase == 0:
-            # 登录跳转后 React 事件可能未绑定：刷新页面等稳定后重试。
-            try:
-                await page.reload(wait_until="domcontentloaded")
-                await page.wait_for_timeout(4000)
-            except Exception:  # noqa: BLE001
-                pass
-
-    if menu_visible:
-        # 菜单已确认打开，定位登出项。
-        try:
-            logout_item = page.locator(logout_items).first
-            if await logout_item.count() > 0 and await logout_item.is_visible(timeout=2000):
-                try:
-                    # 菜单弹出有动画，元素可能短暂不稳定；加长超时让 Playwright 等到可点。
-                    await logout_item.click(timeout=8000)
-                    await page.wait_for_timeout(1500)
-                except Exception:  # noqa: BLE001
-                    pass
-        except Exception:  # noqa: BLE001
-            pass
-
-    # 登出兜底：清掉美团域 cookie 并跳转登录页，保证切号一定干净。
-    # UI 登出成功后页面已跳转登录页，兜底无需再执行；任何路径失败都强制清理。
-    try:
-        state_after = await detect_access_state(page)
-        if state_after != "login_required":
-            await page.context.clear_cookies()
-            await page.goto(
-                "https://waimaie.meituan.com/new_fe/login_gw#/login",
-                wait_until="domcontentloaded",
-            )
-            await page.wait_for_timeout(2000)
-            state_after = await detect_access_state(page)
-    except Exception:  # noqa: BLE001
-        pass
-    return state_after == "login_required"
-
-    # 确认弹窗（如有）点「确定/退出」；没有弹窗也视为已退出。
     confirm_selectors = (
         "div[role='dialog'] button:has-text('确定'), "
         "div[role='dialog'] button:has-text('退出'), "
         "div[class*='modal'] button:has-text('确定'), "
         "button:has-text('确认退出')"
     )
+
+    menu_visible = False
+    for _ in range(8):
+        try:
+            opener = page.locator(menu_openers).first
+            if await opener.count() == 0 or not await opener.is_visible(timeout=1500):
+                await page.wait_for_timeout(500)
+                continue
+            await opener.click(timeout=4000, force=True)
+            menu = page.locator("div.acctinfo-dropmenu-container").first
+            for _ in range(6):
+                if await menu.count() > 0 and await menu.is_visible(timeout=400):
+                    menu_visible = True
+                    break
+                await page.wait_for_timeout(300)
+            if menu_visible:
+                break
+        except Exception:  # noqa: BLE001
+            await page.wait_for_timeout(500)
+
+    clicked = False
+    if menu_visible:
+        try:
+            item = page.locator(logout_items).first
+            if await item.count() > 0 and await item.is_visible(timeout=1500):
+                await item.click(timeout=6000, force=True)
+                clicked = True
+                await page.wait_for_timeout(800)
+        except Exception:  # noqa: BLE001
+            clicked = False
+
+    # 确认弹窗必须在最终状态检查之前处理；旧实现的 return 位于此逻辑之前，
+    # 导致“需要确认退出”的页面永远不会真正完成登出。
+    if clicked:
+        try:
+            confirm = page.locator(confirm_selectors).first
+            if await confirm.count() > 0 and await confirm.is_visible(timeout=1200):
+                await confirm.click(timeout=3000, force=True)
+                await page.wait_for_timeout(1000)
+        except Exception:  # noqa: BLE001
+            pass
+
     try:
-        confirm = page.locator(confirm_selectors).first
-        if await confirm.count() > 0 and await confirm.is_visible(timeout=1200):
-            await confirm.click(timeout=2000)
-            await page.wait_for_timeout(1500)
+        state_after = await detect_access_state(page)
+        if state_after != "login_required":
+            # 仅清理当前 context 的 Cookie，不触碰浏览器 profile 文件。
+            await page.context.clear_cookies()
+            await page.goto(
+                "https://waimaie.meituan.com/new_fe/login_gw#/login",
+                wait_until="domcontentloaded",
+            )
+            await page.wait_for_timeout(1000)
+            state_after = await detect_access_state(page)
     except Exception:  # noqa: BLE001
-        pass
-    return True
+        return False
+    return state_after == "login_required"
 
 
-async def scan_visible_rows(page: Page) -> List[ListRow]:
+_AUDIT_ERROR_MARKERS = (
+    "触发{",
+    "堆砌",
+    "蹭词",
+    "审核不通过",
+    "审核驳回",
+    "不符合",
+    "不合规",
+    "请修改",
+    "请检查",
+    "违规",
+    "超出类目经营范围",
+    "必填",
+    "请填写",
+    "不能为空",
+    "请选择",
+)
+_AUDIT_REASON_START_MARKERS = (
+    "该商品审核不通过",
+    "审核不通过",
+    "超出类目经营范围",
+    "触发{",
+    "商品信息存在堆砌",
+)
+_AUDIT_REASON_END_MARKERS = (
+    "包装条形码",
+    "条形码",
+    "SKUID",
+    "SPUID",
+    "店内码",
+)
+_TITLE_STATUS_PREFIXES = (
+    "修正后可售",
+    "延时下架商品",
+    "即将下架",
+    "立即下架",
+    "可售",
+    "不可售",
+    "审核驳回",
+    "已下架",
+    "审核中",
+    "售卖中",
+    "审核通过",
+    "已售罄",
+)
+
+
+def _looks_like_audit_error(text: str) -> bool:
+    value = " ".join((text or "").split())
+    if len(value) < 4:
+        return False
+    return any(marker in value for marker in _AUDIT_ERROR_MARKERS)
+
+
+def _looks_like_row_metadata(text: str) -> bool:
+    value = " ".join((text or "").split())
+    if not value:
+        return True
+    if re.fullmatch(
+        r"(?:19|20)\d{2}[-/.年]\d{1,2}[-/.月]\d{1,2}(?:日)?"
+        r"(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?",
+        value,
+    ):
+        return True
+    if re.match(r"^\d+[.、)]\s*", value):
+        return True
+    if value in {
+        "已下架",
+        "审核驳回",
+        "审核中",
+        "售卖中",
+        "出售中",
+        "已售罄",
+        "可售",
+        "不可售",
+        "审核通过",
+        "即将下架",
+        "立即下架",
+        "延时下架商品",
+        "立即修改",
+        "编辑",
+        "上架",
+    }:
+        return True
+    return value.startswith(
+        ("UPC", "SPUID", "SKUID", "包装条形码", "条形码", "规格", "价格", "库存")
+    )
+
+
+def _strip_title_status_prefix(text: str) -> str:
+    value = (text or "").strip()
+    prefixes = sorted(_TITLE_STATUS_PREFIXES, key=len, reverse=True)
+    changed = True
+    while changed and value:
+        changed = False
+        for prefix in prefixes:
+            if value.startswith(prefix):
+                value = value[len(prefix):].strip(" -|｜:：")
+                changed = True
+                break
+    value = re.sub(r"\s+\d+[.、)]\s*$", "", value).strip()
+    return value
+
+
+async def _extract_audit_row_fields(row) -> tuple[str, str]:
+    """从审核驳回行提取商品标题和审核结果文本。
+
+    审核驳回表格的列序与已下架表格不同，且不同账号/版本可能增减列。
+    这里按内容特征提取：含报错关键词的最长单元格作为审核结果，剩余
+    最长文本单元格作为商品标题，避免把 SPUID 或操作按钮当成报错。
+    """
+    cells: list[str] = []
+    try:
+        cell_locator = row.locator("td.roo-tableNew-cell")
+        count = await cell_locator.count()
+    except Exception:  # noqa: BLE001
+        count = 0
+    for index in range(min(count, 20)):
+        try:
+            text = " ".join((await cell_locator.nth(index).inner_text()).split())
+        except Exception:  # noqa: BLE001
+            continue
+        if text:
+            cells.append(text)
+
+    audit_text = ""
+    title = ""
+    for text in cells:
+        if not _looks_like_audit_error(text):
+            continue
+        starts = [
+            text.find(marker)
+            for marker in _AUDIT_REASON_START_MARKERS
+            if marker in text
+        ]
+        reason_start = min(starts) if starts else 0
+        if reason_start > 0:
+            prefix = text[:reason_start].strip()
+            candidate = _strip_title_status_prefix(prefix)
+            if (
+                len(candidate) >= 4
+                and not _looks_like_row_metadata(candidate)
+                and not candidate.startswith(("立即下架", "延时下架", "即将下架"))
+            ):
+                title = candidate
+        reason = text[reason_start:].strip()
+        for end_marker in _AUDIT_REASON_END_MARKERS:
+            end = reason.find(end_marker)
+            if end > 0:
+                reason = reason[:end].strip()
+                break
+        if reason:
+            audit_text = reason
+        break
+
+    title_candidates = []
+    for text in cells:
+        if text == audit_text or _looks_like_row_metadata(text):
+            continue
+        # 含审核原因的长文本已经在上方处理，不能再拿来当标题。
+        if any(marker in text for marker in _AUDIT_REASON_START_MARKERS):
+            if not title:
+                starts = [
+                    text.find(marker)
+                    for marker in _AUDIT_REASON_START_MARKERS
+                    if marker in text
+                ]
+                prefix = text[: min(starts)].strip() if starts else ""
+                candidate = _strip_title_status_prefix(prefix)
+                if (
+                    len(candidate) >= 4
+                    and not _looks_like_row_metadata(candidate)
+                    and not candidate.startswith(("立即下架", "延时下架", "即将下架"))
+                ):
+                    title = candidate
+            continue
+        title_candidates.append(text)
+    if not title and title_candidates:
+        title = max(title_candidates, key=len)
+
+    if title:
+        # 标题单元格偶尔带 UPC/SPUID 等附加信息，截断到标题本身。
+        title = re.split(
+            r"\s*(?:UPC|SPUID|SKUID|包装条形码|条形码)\s*[:：]",
+            title,
+            maxsplit=1,
+            flags=re.IGNORECASE,
+        )[0].strip()
+        title = _strip_title_status_prefix(title)
+
+    if not title:
+        # 表格列序可能随账号/版本变化：逐单元格寻找最长的非元数据文本。
+        fallback_candidates: list[str] = []
+        for cell in cells:
+            for line in (part.strip() for part in cell.splitlines()):
+                candidate = _strip_title_status_prefix(line)
+                if (
+                    len(candidate) >= 4
+                    and not _looks_like_row_metadata(candidate)
+                    and not any(marker in candidate for marker in _AUDIT_REASON_START_MARKERS)
+                ):
+                    fallback_candidates.append(candidate)
+        if fallback_candidates:
+            title = max(fallback_candidates, key=len)
+    return title, audit_text
+
+
+async def scan_visible_rows(page: Page, *, audit_mode: bool = False) -> List[ListRow]:
     """读取当前分页已渲染的可见商品行。"""
     frame = get_frame(page)
     rows = frame.locator(S.LIST_ROW)
-    count = await rows.count()
+    if audit_mode:
+        expected = await _audit_expected_total(frame)
+        count = await _wait_for_audit_rows(rows, page, expected)
+    else:
+        count = await rows.count()
+        # 列表切换/刷新后表格可能晚于容器出现，给行渲染一个短暂窗口，
+        # 避免把仍在加载的 0 行误判为空列表。
+        deadline = time.monotonic() + 5
+        while count == 0 and time.monotonic() < deadline:
+            await page.wait_for_timeout(300)
+            count = await rows.count()
     result: list[ListRow] = []
 
     for i in range(count):
         row = rows.nth(i)
         if not await row.is_visible():
             continue
-        # 标题：优先专用选择器，失败则取商品信息列文本首段
-        title = ""
-        try:
-            title_loc = row.locator(S.LIST_ROW_TITLE).first
-            if await title_loc.count() > 0:
-                title = (await title_loc.inner_text()).strip()
-        except Exception:  # noqa: BLE001
+        # 标题：审核驳回表格与已下架表格列序不同，分别提取。
+        audit_result_text = ""
+        if audit_mode:
+            title, audit_result_text = await _extract_audit_row_fields(row)
+        else:
             title = ""
+        if not title:
+            try:
+                title_loc = row.locator(S.LIST_ROW_TITLE).first
+                if await title_loc.count() > 0:
+                    title = (await title_loc.inner_text()).strip()
+            except Exception:  # noqa: BLE001
+                title = ""
         if not title:
             try:
                 # 第 3 列是商品信息（含名称/UPC）
@@ -1317,6 +1689,19 @@ async def scan_visible_rows(page: Page) -> List[ListRow]:
         except Exception:  # noqa: BLE001
             down_reasons = ()
 
+        if audit_mode:
+            # 只把审核结果单元格交给报错解析，避免把商品标题/SPUID 当成报错。
+            audit_text = audit_result_text or row_text
+        else:
+            # 已下架列表没有独立“审核结果”列；整行文本含价格、SKUID 等，
+            # 直接交给报错解析会把「27-2」之类价格片段误判成阻断。
+            # 只有下架原因本身明确写了堆砌/蹭词时才带上。
+            audit_text = "；".join(
+                reason
+                for reason in down_reasons
+                if "堆砌" in reason or "蹭词" in reason
+            )
+
         result.append(
             ListRow(
                 title=title,
@@ -1326,9 +1711,39 @@ async def scan_visible_rows(page: Page) -> List[ListRow]:
                 raw_status_text=status_text,
                 row_key=row_key,
                 down_reasons=down_reasons,
+                audit_text=audit_text,
             )
         )
     return result
+
+
+async def _audit_expected_total(frame: FrameLocator) -> int | None:
+    """从选中的「审核驳回 N」Tab 读取本页应有行数。"""
+    try:
+        selected = frame.locator(S.AUDIT_REJECTED_TAB_SELECTED).first
+        if await selected.count() > 0:
+            text = await selected.inner_text()
+            match = re.search(r"(\d[\d,]*)", text or "")
+            if match:
+                return int(match.group(1).replace(",", ""))
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+async def _wait_for_audit_rows(rows, page: Page, expected: int | None) -> int:
+    """审核表先渲染 20 条再补齐；等行数达到 Tab 计数或稳定。"""
+    deadline = time.monotonic() + 10
+    last = -1
+    while time.monotonic() < deadline:
+        count = await rows.count()
+        if expected is not None and count >= expected:
+            return count
+        if expected is None and count > 0 and count == last:
+            return count
+        last = count
+        await page.wait_for_timeout(250)
+    return last if last >= 0 else await rows.count()
 
 
 def pick_actionable(rows: List[ListRow]) -> List[ListRow]:
@@ -1342,6 +1757,201 @@ def pick_actionable(rows: List[ListRow]) -> List[ListRow]:
         for r in rows
         if r.status == ProductStatus.DOWN and bool((r.row_key or "").strip())
     ]
+
+
+def pick_uplist_candidates(rows: List[ListRow]) -> List[ListRow]:
+    """新上架优先流程：已下架/审核驳回且具备稳定主键。"""
+    return [
+        row
+        for row in rows
+        if row.status in (ProductStatus.DOWN, ProductStatus.REJECTED)
+        and bool((row.row_key or "").strip())
+    ]
+
+
+async def read_title_input(frame: FrameLocator) -> str:
+    locator = frame.locator(S.TITLE_INPUT).first
+    try:
+        return (await locator.input_value()).strip()
+    except Exception:  # noqa: BLE001
+        return (await locator.inner_text()).strip()
+
+
+async def fill_title_input(frame: FrameLocator, title: str) -> None:
+    value = (title or "").strip()
+    if not value:
+        raise ValueError("标题不能为空")
+    locator = frame.locator(S.TITLE_INPUT).first
+    await locator.wait_for(state="visible", timeout=10000)
+    await locator.click(force=True)
+    await locator.fill(value)
+    await locator.press("Tab")
+    actual = (await locator.input_value()).strip()
+    if actual != value:
+        raise RuntimeError(f"标题回填后回读不一致: expected={value!r} actual={actual!r}")
+
+
+async def count_sku_data_rows(frame: FrameLocator) -> int:
+    """统计“售卖规格”表格的数据行，排除表头和空行。"""
+    locator = frame.locator(S.SKU_DATA_ROW)
+    try:
+        count = await locator.count()
+    except Exception:  # noqa: BLE001
+        return 0
+    visible = 0
+    for index in range(count):
+        try:
+            if await locator.nth(index).is_visible():
+                visible += 1
+        except Exception:  # noqa: BLE001
+            continue
+    return visible
+
+
+async def detect_spec_type(frame: FrameLocator) -> tuple[SpecType, int]:
+    """按售卖规格数据行数判断单/多规格。"""
+    rows = await count_sku_data_rows(frame)
+    if rows == 1:
+        return SpecType.SINGLE, rows
+    if rows >= 2:
+        return SpecType.MULTI, rows
+    return SpecType.UNKNOWN, rows
+
+
+async def ensure_audit_rejected(page: Page) -> FrameLocator:
+    """进入“商品审核 → 审核驳回”独立列表。"""
+    frame = get_frame(page)
+    try:
+        selected = frame.locator(S.AUDIT_REJECTED_TAB_SELECTED).first
+        if await selected.count() > 0 and await selected.is_visible():
+            return frame
+    except Exception:  # noqa: BLE001
+        pass
+
+    async def click_short_text(scope, text: str, max_len: int = 30) -> bool:
+        try:
+            locator = scope.get_by_text(text, exact=False)
+            count = await locator.count()
+        except Exception:  # noqa: BLE001
+            return False
+        for index in range(min(count, 30)):
+            item = locator.nth(index)
+            try:
+                if not await item.is_visible():
+                    continue
+                label = " ".join((await item.inner_text()).split())
+                if label and len(label) <= max_len:
+                    await item.click(timeout=5000)
+                    return True
+            except Exception:  # noqa: BLE001
+                continue
+        return False
+
+    on_audit_page = "product/list/audit" in (getattr(page, "url", "") or "")
+    if not on_audit_page:
+        # 真实菜单结构：商品管理 > 商品审核；父菜单未展开时先展开。
+        clicked_menu = await click_short_text(page, S.AUDIT_MENU_TEXT)
+        if not clicked_menu:
+            await click_short_text(page, S.AUDIT_MENU_PARENT)
+            await page.wait_for_timeout(800)
+            clicked_menu = await click_short_text(page, S.AUDIT_MENU_TEXT)
+        if clicked_menu:
+            await page.wait_for_timeout(600)
+        # 菜单可能只切换了外框，内容 iframe 还没挂载；直接路由兜底。
+        if "product/list/audit" not in (getattr(page, "url", "") or ""):
+            await page.goto(AUDIT_LIST_URL, wait_until="domcontentloaded")
+            await page.wait_for_timeout(1000)
+
+    frame = get_frame(page)
+
+    async def wait_for_tab(scope, timeout_seconds: float = 8.0) -> bool:
+        deadline = time.monotonic() + timeout_seconds
+        while time.monotonic() < deadline:
+            try:
+                if await scope.get_by_text(S.AUDIT_REJECTED_TAB, exact=False).count() > 0:
+                    return True
+            except Exception:  # noqa: BLE001
+                pass
+            await page.wait_for_timeout(300)
+        return False
+
+    await wait_for_tab(frame)
+    # 审核页顶部是计数筛选（全部/审核中/审核驳回/审核通过/延时下架）。
+    # 只点短文本，避免点进某一行审核结果里的“审核驳回”。
+    clicked = False
+    for scope in (frame, page):
+        if await click_short_text(scope, S.AUDIT_REJECTED_TAB, max_len=24):
+            clicked = True
+            break
+    if not clicked:
+        # 真实页面偶发外框已切路由但 iframe 仍为空，直接路由重进后再点。
+        await page.goto(AUDIT_LIST_URL, wait_until="domcontentloaded")
+        await page.wait_for_timeout(1000)
+        frame = get_frame(page)
+        await wait_for_tab(frame)
+        for scope in (frame, page):
+            if await click_short_text(scope, S.AUDIT_REJECTED_TAB, max_len=24):
+                clicked = True
+                break
+    if not clicked:
+        raise RuntimeError("未找到“商品审核 → 审核驳回”入口。")
+    await page.wait_for_timeout(1200)
+    frame = get_frame(page)
+    try:
+        selected = frame.locator(S.AUDIT_REJECTED_TAB_SELECTED).first
+        if await selected.count() > 0 and await selected.is_visible():
+            return frame
+    except Exception:  # noqa: BLE001
+        pass
+    # 有的页面选中态不在 roo-tabs；只要表格出现就继续，后续读取报错再校验。
+    if await frame.locator(S.LIST_ROW).count() > 0:
+        return frame
+    raise RuntimeError("审核驳回列表未渲染完成。")
+
+
+async def ensure_audit_page_size(page: Page, size: int = 100) -> int:
+    """审核驳回列表的每页条数；不调用已下架列表断言。"""
+    current = await read_page_size(page)
+    if current == size:
+        return size
+    await _set_page_size_via_ui(page, size)
+    after = await _wait_for_page_size(page, size, timeout_ms=12000)
+    if after != size:
+        raise RuntimeError(f"审核驳回列表每页条数设置失败，当前={after}")
+    return after
+
+
+async def scan_audit_rows(page: Page) -> List[ListRow]:
+    return await scan_visible_rows(page, audit_mode=True)
+
+
+async def click_row_audit_edit(
+    page: Page,
+    *,
+    title: str = "",
+    row_key: str = "",
+) -> None:
+    """审核驳回列表：优先“立即修改”，回退“编辑”/标题。"""
+    frame = get_frame(page)
+    # 从编辑页返回后审核列表会重新渲染；给目标行一个短暂的等待窗口。
+    deadline = time.monotonic() + 8
+    while True:
+        try:
+            row = await _row_by_identity(frame, title=title, row_key=row_key)
+            break
+        except RuntimeError:
+            if time.monotonic() >= deadline:
+                raise
+            await page.wait_for_timeout(300)
+    button = row.locator(S.ROW_AUDIT_EDIT_BUTTON).first
+    if await button.count() > 0:
+        await button.click()
+        return
+    title_loc = row.locator(S.LIST_ROW_TITLE).first
+    if await title_loc.count() > 0:
+        await title_loc.click()
+        return
+    raise RuntimeError(f"审核驳回行未找到“立即修改/编辑”按钮: {row_key or title}")
 
 
 async def click_row_edit(
@@ -1374,6 +1984,153 @@ async def click_row_uplist(
     await btn.click()
 
 
+_UPLIST_COUNT_RE = re.compile(
+    r"共需上架\s*(\d+)\s*个[，,]\s*上架成功\s*(\d+)\s*个[，,]\s*上架失败\s*(\d+)\s*个"
+)
+_UPLIST_REASON_RE = re.compile(
+    r"「([^」]+)」\s*(\d+)\s*个[，,]\s*涉及商品[：:]\s*(.+)", re.DOTALL
+)
+
+
+def parse_uplist_modal_text(text: str) -> UplistResult:
+    """解析行级上架结果弹窗；格式见 spec 5.4.2。"""
+    raw = (text or "").strip()
+    counts = _UPLIST_COUNT_RE.search(raw)
+    total = success = fail = 0
+    if counts:
+        total, success, fail = (int(value) for value in counts.groups())
+    toast_success = bool(
+        re.search(r"(?:商品)?上架成功[～~]?", raw)
+        and "上架失败" not in raw
+        and "共需上架" not in raw
+    )
+    if toast_success:
+        total, success, fail = 1, 1, 0
+    reason = ""
+    affected_count = 0
+    product_titles: tuple[str, ...] = ()
+    reason_match = _UPLIST_REASON_RE.search(raw)
+    if reason_match:
+        reason = reason_match.group(1).strip()
+        affected_count = int(reason_match.group(2))
+        product_blob = reason_match.group(3)
+        product_blob = re.split(r"\r?\n", product_blob, maxsplit=1)[0]
+        product_blob = re.sub(
+            r"\s*(?:确定|知道了|关闭)\s*$", "", product_blob
+        ).strip()
+        product_titles = tuple(
+            part.strip()
+            for part in re.split(r"[、；;]\s*", product_blob)
+            if part.strip()
+        )
+
+    if toast_success:
+        outcome = UplistOutcome.SUCCESS
+    elif counts:
+        if total == 1 and success == 1 and fail == 0:
+            outcome = UplistOutcome.SUCCESS
+        elif total == 1 and success == 0 and fail == 1:
+            outcome = UplistOutcome.FAILED
+        else:
+            outcome = UplistOutcome.UNKNOWN
+    else:
+        outcome = UplistOutcome.UNKNOWN
+    return UplistResult(
+        outcome=outcome,
+        total=total,
+        success=success,
+        fail=fail,
+        reason=reason,
+        affected_count=affected_count,
+        product_titles=product_titles,
+        raw_text=raw,
+    )
+
+
+async def _wait_uplist_text(page: Page, *, timeout_ms: int = 6000) -> str:
+    deadline = time.monotonic() + timeout_ms / 1000
+    scopes = [page, get_frame(page)]
+    while time.monotonic() < deadline:
+        for scope in scopes:
+            for selector in (S.UPLIST_MODAL, S.UPLIST_TOAST):
+                try:
+                    locator = scope.locator(selector)
+                    count = await locator.count()
+                except Exception:  # noqa: BLE001
+                    continue
+                for index in range(min(count, 8)):
+                    item = locator.nth(index)
+                    try:
+                        if not await item.is_visible():
+                            continue
+                        text = (await item.inner_text()).strip()
+                    except Exception:  # noqa: BLE001
+                        continue
+                    if any(
+                        token in text
+                        for token in ("共需上架", "上架成功", "上架失败", "维护频次")
+                    ):
+                        return text
+        await page.wait_for_timeout(250)
+    return ""
+
+
+async def close_uplist_modal(page: Page) -> None:
+    """关闭上架结果弹窗；真实按钮文案可能是“确 定”（带空格）。"""
+    for scope in (page, get_frame(page)):
+        try:
+            buttons = scope.locator(
+                "div.roo-modal:visible button, "
+                "div[class*='modal']:visible button, "
+                "div[class*='dialog']:visible button"
+            )
+            for index in range(min(await buttons.count(), 12)):
+                button = buttons.nth(index)
+                try:
+                    if not await button.is_visible():
+                        continue
+                    label = "".join((await button.inner_text()).split())
+                except Exception:  # noqa: BLE001
+                    continue
+                if label in {"确定", "知道了", "关闭", "确认"}:
+                    await button.click(timeout=3000)
+                    await page.wait_for_timeout(300)
+                    return
+        except Exception:  # noqa: BLE001
+            continue
+    for scope in (page, get_frame(page)):
+        for selector in (
+            "div.roo-modal:visible [class*='close']",
+            "div[class*='modal']:visible [class*='close']",
+            "div.roo-modal:visible button[aria-label*='close' i]",
+        ):
+            try:
+                button = scope.locator(selector).first
+                if await button.count() > 0 and await button.is_visible():
+                    await button.click(timeout=2500)
+                    await page.wait_for_timeout(300)
+                    return
+            except Exception:  # noqa: BLE001
+                continue
+    with contextlib.suppress(Exception):
+        await page.keyboard.press("Escape")
+        await page.wait_for_timeout(300)
+
+
+async def click_row_uplist_and_read(
+    page: Page,
+    *,
+    title: str = "",
+    row_key: str = "",
+) -> UplistResult:
+    """点击行级上架并读取结果弹窗；不会点击批量工具栏。"""
+    await click_row_uplist(page, title=title, row_key=row_key)
+    text = await _wait_uplist_text(page)
+    result = parse_uplist_modal_text(text)
+    await close_uplist_modal(page)
+    return result
+
+
 async def verify_absent(
     page: Page,
     title: str = "",
@@ -1381,8 +2138,11 @@ async def verify_absent(
 ) -> bool:
     """刷新后确认该商品不在当前列表中（上架完成判据）。"""
     await reload_and_get_frame(page)
-    # 回到已下架上下文，避免刷新后落到全部商品
-    await ensure_down_list(page)
+    # 刷新后若仍处于已下架上下文，不要点 Tab（会把页码重置回第 1 页）。
+    try:
+        await assert_down_list_ready(page)
+    except Exception:  # noqa: BLE001
+        await ensure_down_list(page)
     frame = get_frame(page)
 
     if row_key:
@@ -1410,51 +2170,113 @@ async def verify_absent(
     return True
 
 
+async def _row_confirmation_from_locator(row, key: str) -> RowConfirmation:
+    status_text = ""
+    try:
+        status_text = (
+            await row.locator(S.LIST_ROW_STATUS).first.inner_text()
+        ).strip()
+    except Exception:  # noqa: BLE001
+        status_text = await row.inner_text()
+    has_row_uplist = False
+    try:
+        button = row.locator(S.ROW_UPLIST_BUTTON).first
+        has_row_uplist = await button.count() > 0 and await button.is_visible()
+    except Exception:  # noqa: BLE001
+        pass
+    return RowConfirmation(key, _parse_status(status_text), has_row_uplist)
+
+
+async def _confirm_row_across_pages(
+    page: Page,
+    row_key: str,
+    *,
+    audit_mode: bool,
+) -> RowConfirmation | None:
+    """刷新后扫描目标列表全部分页，确认 row_key 是否仍存在。"""
+    await reload_and_get_frame(page)
+    if audit_mode:
+        if "product/list/audit" not in (getattr(page, "url", "") or ""):
+            await ensure_audit_rejected(page)
+    else:
+        try:
+            await assert_down_list_ready(page)
+        except Exception:  # noqa: BLE001
+            await ensure_down_list(page)
+
+    # 留出异步列表刷新时间，再开始跨页确认。
+    await page.wait_for_timeout(800)
+    try:
+        info = await read_page_info(page, include_row_keys=False)
+    except Exception:
+        try:
+            if await get_frame(page).locator(S.LIST_ROW).count() == 0:
+                return None
+        except Exception:  # noqa: BLE001
+            pass
+        raise
+
+    if info.current != 1:
+        if audit_mode:
+            info = await goto_table_page_num(page, 1)
+        else:
+            info = await goto_list_page_num(page, 1)
+
+    visited_first_keys: set[tuple[int, str]] = set()
+    for _ in range(60):
+        frame = get_frame(page)
+        try:
+            row = await _row_by_key(frame, row_key)
+        except RuntimeError:
+            row = None
+        if row is not None:
+            return await _row_confirmation_from_locator(row, row_key)
+
+        info = await read_page_info(page, include_row_keys=False)
+        if not info.has_next:
+            return None
+        marker = (int(info.current or 1), (info.first_row_key or "").strip())
+        if marker in visited_first_keys:
+            raise PaginationStalledError(
+                f"确认第 {info.current} 页状态时检测到分页未变化"
+            )
+        visited_first_keys.add(marker)
+        info = await click_next_page(
+            page,
+            info,
+            allow_url_fallback=not audit_mode,
+        )
+    raise PaginationStalledError("保存后确认跨页扫描超过 60 页")
+
+
 async def confirm_row_after_save(
     page: Page,
     row_key: str,
     *,
     timeout_ms: int = 12000,
 ) -> RowConfirmation | None:
-    """刷新后按 row_key 轻量轮询确认商品是否仍在已下架列表。
+    """刷新后跨全部分页确认商品是否仍在已下架列表。
 
-    返回 ``None`` 表示目标行已消失；存在时仅读取该行状态和行级上架能力，
-    不扫描或解析当前页其他商品。
+    返回 ``None`` 表示目标行已消失；存在时返回该行最新状态。
+    ``timeout_ms`` 保留为兼容参数，跨页扫描由分页上限保护。
     """
     key = (row_key or "").strip()
     if not key:
         raise ValueError("confirm_row_after_save 需要 row_key")
-    await reload_and_get_frame(page)
-    await ensure_down_list(page)
-    deadline = time.monotonic() + timeout_ms / 1000
-    while True:
-        frame = get_frame(page)
-        try:
-            row = await _row_by_key(frame, key)
-        except RuntimeError:
-            return None
+    return await _confirm_row_across_pages(page, key, audit_mode=False)
 
-        status_text = ""
-        try:
-            status_text = (
-                await row.locator(S.LIST_ROW_STATUS).first.inner_text()
-            ).strip()
-        except Exception:  # noqa: BLE001
-            status_text = await row.inner_text()
-        status = _parse_status(status_text)
-        has_row_uplist = False
-        try:
-            button = row.locator(S.ROW_UPLIST_BUTTON).first
-            has_row_uplist = await button.count() > 0 and await button.is_visible()
-        except Exception:  # noqa: BLE001
-            pass
-        confirmation = RowConfirmation(key, status, has_row_uplist)
-        if time.monotonic() >= deadline:
-            return confirmation
-        # 保存后的异步列表刷新可能短暂保留旧行；只轮询目标 row_key。
-        await page.wait_for_timeout(250)
-        if not await row_key_present(page, key):
-            return None
+
+async def confirm_row_after_audit_save(
+    page: Page,
+    row_key: str,
+    *,
+    timeout_ms: int = 10000,
+) -> RowConfirmation | None:
+    """审核驳回保存后，按 row_key 确认行是否仍停留在审核驳回列表。"""
+    key = (row_key or "").strip()
+    if not key:
+        raise ValueError("confirm_row_after_audit_save 需要 row_key")
+    return await _confirm_row_across_pages(page, key, audit_mode=True)
 
 
 # 兼容旧调用名
@@ -1498,6 +2320,20 @@ async def _row_by_key(frame: FrameLocator, row_key: str):
         candidate = frame.locator(f"{S.LIST_ROW}[{attr}='{escaped_key}']")
         if await candidate.count() > 0:
             return candidate.first
+    # 审核驳回表格不一定有 data-row-key；用行文本里的 SPUID 兜底。
+    try:
+        rows = frame.locator(S.LIST_ROW)
+        count = await rows.count()
+        for index in range(min(count, 100)):
+            row = rows.nth(index)
+            try:
+                text = await row.inner_text()
+            except Exception:  # noqa: BLE001
+                continue
+            if key in text:
+                return row
+    except Exception:  # noqa: BLE001
+        pass
     raise RuntimeError(f"列表中找不到主键行: {key}")
 
 

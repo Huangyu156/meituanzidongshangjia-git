@@ -27,11 +27,16 @@ from meituan_lister.domain.rules import (
     Outcome,
     ProductStatus,
 )
-from meituan_lister.flow.list_one import process_one
+from meituan_lister.flow.uplist_first import process_downlist_row
 from meituan_lister.io.progress import append_result
 from meituan_lister.pages import product_list
 
 EventCallback = Callable[[RunEvent], Any]
+
+
+async def process_one(page, row, selected_categories=None, *, rewriter=None):
+    """兼容旧测试/调用方的单品入口；实际走新上架优先流程。"""
+    return await process_downlist_row(page, row, rewriter=rewriter)
 
 
 def _error_details(
@@ -398,7 +403,7 @@ async def _inventory_all_pages(
                 row_keys=page_info.row_keys,
             )
 
-        actionable = product_list.pick_actionable(rows)
+        actionable = product_list.pick_uplist_candidates(rows)
         scan_stats = _page_scan_stats(rows, actionable, seen_keys)
         added = 0
         for row in actionable:
@@ -595,6 +600,8 @@ async def _process_plan(
     page_info: PageInfo | None,
     attempted: set[str],
     max_items: int | None = None,
+    rewriter: Any = None,
+    skip_row_keys: set[str] | None = None,
 ) -> RunSummary:
     """阶段二：回到第 1 页，按清单逐个处理；处理间隙不整页重扫。"""
     if not plan:
@@ -633,7 +640,7 @@ async def _process_plan(
     total = len(plan)
     for index, (target, inv_page) in enumerate(plan, start=1):
         key = (target.row_key or "").strip()
-        if not key or key in attempted:
+        if not key or key in attempted or (skip_row_keys and key in skip_row_keys):
             continue
         if max_items is not None and summary.processed >= max_items:
             return _finish_completed(
@@ -685,8 +692,23 @@ async def _process_plan(
                 message=f"处理进度 {index}/{total}: {target.title}",
             ),
         )
-        result = await process_one(page, target, selected_categories)
+        if rewriter is None:
+            result = await process_one(page, target, selected_categories)
+        else:
+            result = await process_one(
+                page, target, selected_categories, rewriter=rewriter
+            )
         enriched_result = _enrich_item_result(result, target.row_key, context_page)
+        uplist = enriched_result.extra.get("uplist")
+        if isinstance(uplist, dict):
+            if uplist.get("outcome") == "success":
+                summary.uplist_success += 1
+            elif uplist.get("outcome") == "failed":
+                summary.uplist_failed += 1
+        if isinstance(enriched_result.extra.get("llm"), dict):
+            summary.llm_rewritten += 1
+        if enriched_result.extra.get("stage") == "llm_failed":
+            summary.llm_failed += 1
         summary.add(enriched_result)
         try:
             append_result(enriched_result)
@@ -718,7 +740,10 @@ async def _process_plan(
                 summary=summary,
             ),
         )
-        if enriched_result.outcome == Outcome.NEED_HUMAN:
+        if enriched_result.outcome == Outcome.NEED_HUMAN and any(
+            token in enriched_result.message
+            for token in ("登录", "验证码", "滑块", "安全验证")
+        ):
             summary.status = RunStatus.WAITING_HUMAN
             summary.stop_reason = f"需要人工介入: {enriched_result.message}"
             _emit(
@@ -746,6 +771,8 @@ async def run_all_pages(
     stop_event: Any = None,
     on_event: EventCallback | None = None,
     max_items: int | None = None,
+    rewriter: Any = None,
+    skip_row_keys: set[str] | None = None,
 ) -> RunSummary:
     """先全页扫描建清单，再回第一页按清单处理（避免每件后重扫）。"""
     summary = RunSummary(status=RunStatus.LIST_READY)
@@ -756,7 +783,6 @@ async def run_all_pages(
     dry_seen: set[tuple[str, str]] = set()
     inventory_done = False
     _emit(on_event, _event("list_ready", RunStatus.LIST_READY))
-
     while True:
         if _stop_requested(stop_event):
             return _finish_stopped(summary, on_event, page_info)
@@ -795,6 +821,8 @@ async def run_all_pages(
                 page_info=page_info,
                 attempted=attempted,
                 max_items=max_items,
+                rewriter=rewriter,
+                skip_row_keys=skip_row_keys,
             )
         except Exception as exc:  # noqa: BLE001
             failed_page_info = page_info

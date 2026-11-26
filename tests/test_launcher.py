@@ -2,7 +2,7 @@
 
 import unittest
 from pathlib import Path
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 
 import app
 from meituan_lister.browser.launcher import (
@@ -10,7 +10,6 @@ from meituan_lister.browser.launcher import (
     classify_cdp_response,
     ensure_chrome,
     profile_dir,
-    open_product_list,
 )
 
 
@@ -59,6 +58,26 @@ class LauncherTests(unittest.TestCase):
         self.assertTrue(result.reused)
         popen.assert_not_called()
 
+    def test_profile_bound_launch_does_not_reuse_unknown_chrome(self):
+        from meituan_lister.browser.launcher import resolve_available_endpoint
+
+        with (
+            patch(
+                "meituan_lister.browser.launcher.probe_cdp",
+                side_effect=[{"Browser": "Chrome/150"}, None],
+            ),
+            patch("meituan_lister.browser.launcher._port_free", return_value=True),
+            patch(
+                "meituan_lister.browser.launcher._chrome_process_matches_profile",
+                return_value=False,
+            ),
+        ):
+            endpoint, _ = resolve_available_endpoint(
+                "http://127.0.0.1:9222", profile=Path(r"C:\Profile\account-2")
+            )
+
+        self.assertEqual(endpoint, "http://127.0.0.1:9223")
+
     def test_app_rejects_invalid_cdp_endpoints(self):
         gui = app.AutoListerApp.__new__(app.AutoListerApp)
         for endpoint in (
@@ -87,31 +106,25 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual((kind, operation_id), ("browser_done", 3))
         self.assertIn("测试异常", message)
 
-    def test_app_browser_worker_reports_manual_access_without_ready_state(self):
+    def test_app_browser_worker_does_not_probe_login_or_page_state(self):
         import queue
         from meituan_lister.browser.launcher import LaunchResult
 
         gui = app.AutoListerApp.__new__(app.AutoListerApp)
         gui.messages = queue.Queue()
-        with (
-            patch.object(
-                app, "ensure_chrome", return_value=LaunchResult(True, "Chrome 已启动")
-            ),
-            patch.object(
-                app,
-                "open_product_list",
-                new=AsyncMock(return_value=LaunchResult(False, "请人工完成登录")),
-            ),
-        ):
+        with patch.object(
+            app, "ensure_chrome", return_value=LaunchResult(True, "Chrome 已启动")
+        ) as ensure:
             gui._start_browser_worker("http://127.0.0.1:9222", 3)
 
+        ensure.assert_called_once_with("http://127.0.0.1:9222")
         self.assertEqual(
             gui.messages.get_nowait(),
-            ("connection", 3, ("已启动，需登录", app.MEITUAN)),
+            ("connection", 3, ("已连接，等待登录", app.MEITUAN)),
         )
         kind, op, message = gui.messages.get_nowait()
         self.assertEqual((kind, op), ("browser_done", 3))
-        self.assertIn("请人工完成登录", message)
+        self.assertIn("手动完成登录和验证", message)
 
 
 if __name__ == "__main__":

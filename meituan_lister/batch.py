@@ -17,7 +17,7 @@
 CLI：
     python -m meituan_lister.batch --config config/accounts.json [--dry-run | --execute]
 
-设计要点（与 AgentCore/文档/工作稿/定时任务与多账号轮换方案.md 对齐）：
+设计要点（仅保留手动多账号批量兼容；v1.4.0 已移除定时入口）：
     - 严格串行：一个账号跑完 → 安全关闭该账号专用 Chrome → 冷却延迟 → 下一账号；
     - 每账号独立 profile + 独立 CDP 端口（accounts.json 指定）；
     - 登录三模式按 credential.mode 分派：autofill / browser_saved / manual（profile 视为已登录直接过）；
@@ -59,7 +59,11 @@ from meituan_lister.domain.models import (
     RunSummary,
 )
 from meituan_lister.domain.rules import SELECTABLE_CATEGORY_PATHS
+from meituan_lister.flow.audit_rejected import run_audit_rejected
 from meituan_lister.flow.pagination import run_all_pages
+from meituan_lister.llm.client import LLMClient
+from meituan_lister.llm.config import load_llm_config
+from meituan_lister.llm.rewriter import TitleRewriter
 from meituan_lister.pages import product_list
 from meituan_lister.pages.dual_login import login_dual
 from meituan_lister.pages.product_list import (
@@ -123,6 +127,7 @@ def _event(
     account_id: str = "",
     account_name: str = "",
     stage: str = "",
+    error_type: str = "",
     message: str = "",
     summary: Optional[RunSummary] = None,
 ) -> RunEvent:
@@ -130,6 +135,7 @@ def _event(
         kind=kind,
         status=status,
         stage=stage,
+        error_type=error_type,
         message=message,
         summary=summary,
         account_id=account_id,
@@ -246,6 +252,7 @@ class AccountOutcome:
     slider_failed: bool = False
     crashed: bool = False
     skipped: bool = False
+    failure_type: str = ""
     message: str = ""
 
 
@@ -298,8 +305,10 @@ async def _ensure_authenticated(page, account: AccountConfig, on_event: EventCal
         return
 
     state = await product_list.detect_access_state(page)
-    if state == "ready":
+    if state in ("authenticated", "business_ready"):
         return
+    if state == "unknown":
+        raise ManualAccessRequiredError("无法确认当前页面登录态，当前账号将跳过。")
     # 需要登录或验证码：按 mode 分派。
     if mode == "autofill":
         # 优先读 GUI 按账号保存的凭据（credentials-{id}.json），回退到全局凭据。
@@ -309,12 +318,12 @@ async def _ensure_authenticated(page, account: AccountConfig, on_event: EventCal
         )
         try:
             credentials = load_credentials(path=cred_path)
-            if credentials is None:
-                credentials = load_credentials()
         except CredentialError as exc:
             raise ManualAccessRequiredError(str(exc)) from exc
         if credentials is None:
-            raise ManualAccessRequiredError("未保存 DPAPI 凭据，请在 GUI 中先保存账号密码。")
+            raise ManualAccessRequiredError(
+                f"未找到账号 {account.id} 的 DPAPI 凭据，请先在账号编辑页保存该账号密码。"
+            )
         account_text, password = credentials
         result = await login_dual(
             page, mode="autofill", account=account_text, password=password
@@ -376,6 +385,7 @@ async def _run_account_once(
     launch = ensure_chrome(endpoint=endpoint, timeout_seconds=15, profile=profile)
     if not launch.ok:
         outcome.login_failed = True
+        outcome.failure_type = "BROWSER_LAUNCH_FAILED"
         outcome.message = f"启动 Chrome 失败：{launch.message}"
         return outcome
     own_chrome = not launch.reused
@@ -384,50 +394,81 @@ async def _run_account_once(
         endpoint = launch.endpoint
 
     pw = None
+    page = None
     try:
         pw, browser = await attach_browser(endpoint)
         page = await _pick_or_create_page(browser)
+        # 新建/复用标签可能停在 yiyao 首页；先进入固定业务入口，
+        # 再判断登录页、验证页或已认证状态，避免未知首页被误判为无需登录。
+        await page.goto(PRODUCT_LIST_URL, wait_until="domcontentloaded")
+        await page.bring_to_front()
+        await product_list.wait_for_access_state(page, timeout_seconds=15)
         try:
             await _ensure_authenticated(page, account, on_event)
         except SliderRequiredError as exc:
             # 滑块验证码无法自动通过：标记待人工，按 on_slider_failure 策略处理（外层）。
             outcome.slider_failed = True
-            outcome.need_human = True
+            outcome.failure_type = "SLIDER_FAILED"
+            outcome.need_human = False
             outcome.message = str(exc)
-            outcome.summary.status = RunStatus.WAITING_HUMAN
+            outcome.summary.status = RunStatus.STOPPED
             outcome.summary.stop_reason = str(exc)
             _emit(
                 on_event,
                 _event(
                     "slider_failed",
-                    RunStatus.WAITING_HUMAN,
+                    RunStatus.STOPPED,
                     account_id=account.id,
+                    error_type="SLIDER_FAILED",
                     account_name=account.name,
                     message=str(exc),
                 ),
             )
             return outcome
         except ManualAccessRequiredError as exc:
-            # 登录态无法就绪：标记待人工，按策略跳过/全停（外层处理策略）。
-            outcome.need_human = True
+            # 登录/验证/业务状态无法确认：当前账号失败，按 skip 策略继续下一个。
+            outcome.need_human = False
+            outcome.failure_type = "MANUAL_ACCESS_REQUIRED"
             outcome.message = str(exc)
-            outcome.summary.status = RunStatus.WAITING_HUMAN
+            outcome.summary.status = RunStatus.STOPPED
             outcome.summary.stop_reason = str(exc)
             _emit(
                 on_event,
                 _event(
-                    "waiting_human",
-                    RunStatus.WAITING_HUMAN,
+                    "account_skipped",
+                    RunStatus.STOPPED,
                     account_id=account.id,
                     account_name=account.name,
+                    error_type="MANUAL_ACCESS_REQUIRED",
                     message=str(exc),
                 ),
             )
             return outcome
 
         selected = _selected_categories(account)
-        # 主动进入商品「已下架」列表（覆盖 manual/profile 模式：登录校验跳过后，
-        # 仍要确保落在已下架 Tab 上，而不是依赖后续异常恢复绕路）。
+        llm_config = load_llm_config()
+        rewriter = (
+            TitleRewriter(LLMClient(llm_config), max_chars=llm_config.max_title_chars)
+            if llm_config.configured
+            else None
+        )
+
+        # 阶段 A：审核驳回独立列表，先扫描全部报错并改写堆砌/蹭词标题。
+        audit_summary = await run_audit_rejected(
+            page,
+            rewriter=rewriter,
+            stop_event=stop_event,
+            on_event=on_event,
+            dry_run=dry_run,
+        )
+        handled = {
+            str(result.extra.get("row_key", "")).strip()
+            for result in audit_summary.results
+            if str(result.extra.get("row_key", "")).strip()
+        }
+
+        # 阶段 B：主动进入商品「已下架」列表（覆盖 manual/profile 模式：
+        # 登录校验跳过后，仍要确保落在已下架 Tab 上，而不是依赖后续异常恢复绕路）。
         try:
             await product_list.ensure_down_list(page)
             _emit(
@@ -452,13 +493,16 @@ async def _run_account_once(
                     message=f"[{account.id}] 进入已下架列表失败，将自动恢复：{exc}",
                 ),
             )
-        summary = await run_all_pages(
+        down_summary = await run_all_pages(
             page,
             selected_categories=selected,
             dry_run=dry_run,
             stop_event=stop_event,
             on_event=on_event,
+            rewriter=rewriter,
+            skip_row_keys=handled,
         )
+        summary = _merge_stage_summaries(audit_summary, down_summary)
         outcome.summary = summary
         # 完成判据：COMPLETED 即可切号；STOP_REQUESTED 由外层处理整批停止。
         if summary.status == RunStatus.COMPLETED:
@@ -467,23 +511,26 @@ async def _run_account_once(
             outcome.message = f"[{account.id}] 任务被停止。"
         return outcome
     except ManualAccessRequiredError as exc:
-        outcome.need_human = True
+        outcome.need_human = False
+        outcome.failure_type = "MANUAL_ACCESS_REQUIRED"
         outcome.message = str(exc)
-        outcome.summary.status = RunStatus.WAITING_HUMAN
+        outcome.summary.status = RunStatus.STOPPED
         outcome.summary.stop_reason = str(exc)
         _emit(
             on_event,
             _event(
-                "waiting_human",
-                RunStatus.WAITING_HUMAN,
+                "account_skipped",
+                RunStatus.STOPPED,
                 account_id=account.id,
                 account_name=account.name,
+                error_type="MANUAL_ACCESS_REQUIRED",
                 message=str(exc),
             ),
         )
         return outcome
     except Exception as exc:  # noqa: BLE001
         outcome.crashed = True
+        outcome.failure_type = "RUNTIME_ERROR"
         outcome.message = f"[{account.id}] 运行异常：{type(exc).__name__}: {exc}"
         outcome.summary.status = RunStatus.STOPPED
         outcome.summary.stop_reason = outcome.message
@@ -492,24 +539,27 @@ async def _run_account_once(
         if pw is not None:
             # 账号切换前先尝试安全登出（清理登录态；失败不阻断，由关闭 Chrome 兜底）。
             try:
-                if own_chrome and not outcome.crashed and not outcome.skipped:
+                if page is not None and not outcome.skipped:
                     logged_out = await product_list.logout_account(page)
                     _emit(
                         on_event,
                         _event(
                             "account_logout",
-                            RunStatus.LIST_READY,
+                            RunStatus.LIST_READY if logged_out else RunStatus.STOPPED,
                             account_id=account.id,
+                            error_type="" if logged_out else "LOGOUT_FAILED",
                             account_name=account.name,
                             message=(
                                 f"[{account.id}] 已退出登录"
                                 if logged_out
-                                else f"[{account.id}] 未找到登出入口（将直接关闭 Chrome 切换）"
+                                else f"[{account.id}] 未确认退出登录（将直接关闭 Chrome 切换）"
                             ),
                         ),
                     )
+                    if not logged_out:
+                        outcome.failure_type = outcome.failure_type or "LOGOUT_FAILED"
             except Exception:  # noqa: BLE001
-                pass
+                outcome.failure_type = outcome.failure_type or "LOGOUT_FAILED"
             try:
                 await pw.stop()
             except Exception:  # noqa: BLE001
@@ -537,11 +587,62 @@ def _merge_batch(batch: RunSummary, outcome: AccountOutcome) -> None:
     batch.blocked += src.blocked
     batch.failed += src.failed
     batch.need_human += src.need_human
+    batch.audit_total += src.audit_total
+    batch.audit_done += src.audit_done
+    batch.audit_manual += src.audit_manual
+    batch.uplist_success += src.uplist_success
+    batch.uplist_failed += src.uplist_failed
+    batch.llm_rewritten += src.llm_rewritten
+    batch.llm_failed += src.llm_failed
     batch.pages_completed += src.pages_completed
     batch.actionable_total += src.actionable_total
     batch.results.extend(src.results)
     if outcome.need_human:
         batch.need_human += 1
+    if outcome.failure_type:
+        if outcome.failure_type in {"RUNTIME_ERROR", "ACCOUNT_TIMEOUT", "CLEANUP_UNCERTAIN"}:
+            batch.failed += 1
+        else:
+            batch.skipped += 1
+
+
+def _merge_stage_summaries(first: RunSummary, second: RunSummary) -> RunSummary:
+    """合并审核驳回与已下架两阶段，并保留更严格的状态。"""
+    first.processed += second.processed
+    first.done += second.done
+    first.skipped += second.skipped
+    first.blocked += second.blocked
+    first.failed += second.failed
+    first.need_human += second.need_human
+    first.audit_total += second.audit_total
+    first.audit_done += second.audit_done
+    first.audit_manual += second.audit_manual
+    first.uplist_success += second.uplist_success
+    first.uplist_failed += second.uplist_failed
+    first.llm_rewritten += second.llm_rewritten
+    first.llm_failed += second.llm_failed
+    first.pages_completed += second.pages_completed
+    first.actionable_total += second.actionable_total
+    first.results.extend(second.results)
+    if second.stop_reason:
+        first.stop_reason = (
+            f"{first.stop_reason}；{second.stop_reason}"
+            if first.stop_reason
+            else second.stop_reason
+        )
+    priority = {
+        RunStatus.LIST_READY: 0,
+        RunStatus.SCANNING_PAGE: 1,
+        RunStatus.PROCESSING_ITEM: 2,
+        RunStatus.COMPLETED: 3,
+        RunStatus.STOPPED: 4,
+        RunStatus.STOP_REQUESTED: 4,
+        RunStatus.WAITING_HUMAN: 5,
+        RunStatus.SLIDER_WAITING: 5,
+    }
+    if priority.get(second.status, 0) > priority.get(first.status, 0):
+        first.status = second.status
+    return first
 
 
 def _warn_shared_profiles(config: AccountsConfig, on_event: EventCallback | None) -> None:
@@ -594,9 +695,10 @@ async def _run_batch_async(
             batch.stop_reason = f"达到整批超时（{policy.global_timeout_minutes} 分钟）。"
             break
 
-        # 登录失败重试次数：on_login_failure=retry 时最多再试 on_account_crash_retry 次。
+        # 仅在明确配置 retry 时重试；skip 策略必须失败一次后立即切换账号。
         crash_attempts = max(int(policy.on_account_crash_retry or 0), 0)
-        max_login_attempts = crash_attempts + 1
+        retry_enabled = policy.on_login_failure == "retry" or policy.on_slider_failure == "retry"
+        max_login_attempts = crash_attempts + 1 if retry_enabled else 1
         outcome: Optional[AccountOutcome] = None
 
         for attempt in range(1, max_login_attempts + 1):
@@ -629,7 +731,7 @@ async def _run_batch_async(
                         message=f"[{account.id}] 单账号执行超时（>{account_timeout:.0f}s），按失败跳过。",
                     ),
                 )
-                outcome = AccountOutcome(account=account, crashed=True)
+                outcome = AccountOutcome(account=account, crashed=True, failure_type="ACCOUNT_TIMEOUT")
                 outcome.message = f"[{account.id}] 单账号执行超时（>{account_timeout:.0f}s）。"
                 outcome.summary.status = RunStatus.STOPPED
                 outcome.summary.stop_reason = outcome.message
@@ -675,18 +777,22 @@ async def _run_batch_async(
             break
 
         if position < len(config.enabled_accounts) and not accelerated_stop:
-            # 账号切换提示：进入冷却前先尝试登出当前账号（清理登录态）。
-            if not outcome.login_failed and not outcome.crashed:
-                _emit(
-                    on_event,
-                    _event(
-                        "account_switch",
-                        RunStatus.WAITING_HUMAN if outcome.need_human else RunStatus.LIST_READY,
-                        account_id=account.id,
-                        account_name=account.name,
-                        message=f"[{account.id}] 处理完成，准备切换到下一个账号。",
+            # 无论成功、登录失败还是滑块失败，都完成当前账号收尾后再切下一个。
+            _emit(
+                on_event,
+                _event(
+                    "account_switch",
+                    RunStatus.LIST_READY if not outcome.failure_type else RunStatus.STOPPED,
+                    account_id=account.id,
+                    account_name=account.name,
+                    error_type=outcome.failure_type,
+                    message=(
+                        f"[{account.id}] 处理完成，准备切换到下一个账号。"
+                        if not outcome.failure_type
+                        else f"[{account.id}] {outcome.failure_type}，准备切换到下一个账号。"
                     ),
-                )
+                ),
+            )
             delay = policy.between_accounts_delay_seconds
             if delay > 0:
                 stopped = await _delay_or_cancel(delay, stop_event)
@@ -793,8 +899,6 @@ def _print_plan(config: AccountsConfig) -> None:
             policy.list_tab,
         )
     )
-    if policy.schedule_enabled:
-        print(f"  定时任务: 已启用（cron={policy.schedule_cron}）")
     print("=" * 60)
 
 

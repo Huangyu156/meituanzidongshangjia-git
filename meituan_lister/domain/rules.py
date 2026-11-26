@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from enum import Enum
 
-from meituan_lister.domain.models import CategoryPath
+from meituan_lister.domain.models import CategoryPath, SpecType
 
 
 class ProductStatus(str, Enum):
@@ -13,6 +13,9 @@ class ProductStatus(str, Enum):
     DOWN = "已下架"
     IN_REVIEW = "审核中"
     REJECTED = "审核驳回"
+    SELLING = "售卖中"
+    APPROVED = "审核通过"
+    SOLD_OUT = "已售罄"
     UNKNOWN = "未知"
 
 
@@ -44,6 +47,37 @@ CATEGORY_SECOND = "日用品"
 SELECTABLE_CATEGORY_PATHS: tuple[CategoryPath, ...] = tuple(
     CategoryPath(CATEGORY_ROOT, CATEGORY_SECOND, leaf)
     for leaf in ("生活日用", "五官用品", "卫生消杀", "保暖用品")
+)
+
+# 新一轮上架流程的固定类目映射（2026-11-26 用户确认）。
+SPEC_SINGLE_CATEGORY = CategoryPath("医疗器械(药)", "康复理疗", "压力带")
+SPEC_MULTI_CATEGORY = CategoryPath("日用百货(药)", "日用品", "生活日用")
+SPEC_CATEGORY_BY_TYPE: dict[SpecType, CategoryPath] = {
+    SpecType.SINGLE: SPEC_SINGLE_CATEGORY,
+    SpecType.MULTI: SPEC_MULTI_CATEGORY,
+}
+
+# 商品标题输入框的页面限制。
+TITLE_MAX_CHARS = 45
+
+# 审核报错中“堆砌/蹭词”的识别词。
+STACKING_KEYWORD_HINTS = ("堆砌", "蹭词")
+
+# 标题改写后禁止新增/保留的风险表达。命中即拒绝回填。
+FORBIDDEN_TITLE_TOKENS = (
+    "根治",
+    "治愈",
+    "治疗",
+    "药到病除",
+    "百分之百",
+    "100%",
+    "第一",
+    "顶级",
+    "国家级",
+    "全网最低",
+    "销量第一",
+    "官方认证",
+    " guaranteed",
 )
 
 # 商品标题关键词 -> 叶子类目
