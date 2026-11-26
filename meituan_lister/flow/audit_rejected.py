@@ -75,6 +75,7 @@ async def run_audit_rejected(
             summary.stop_reason = "收到停止请求"
             break
 
+        await product_list.ensure_list_fully_rendered(page)
         rows = await product_list.scan_audit_rows(page)
         candidates = [
             row
@@ -170,6 +171,7 @@ async def run_audit_rejected(
                 ),
             )
             try:
+                await product_list.dismiss_blocking_modals(page)
                 await product_list.click_row_audit_edit(
                     page, title=row.title, row_key=row.row_key
                 )
@@ -225,6 +227,7 @@ async def run_audit_rejected(
                     summary=summary,
                 ),
             )
+            await product_list.dismiss_blocking_modals(page)
 
             # 回到审核驳回列表的同一页
             try:

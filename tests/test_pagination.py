@@ -229,6 +229,61 @@ class MaxItemsGateTests(unittest.IsolatedAsyncioTestCase):
         process.assert_awaited_once()
 
 
+class ModalCleanupTests(unittest.IsolatedAsyncioTestCase):
+    async def test_process_plan_dismisses_modals_before_each_item(self) -> None:
+        row = ListRow("商品 A", ProductStatus.DOWN, True, row_key="a")
+        page_info = PageInfo(1, 1, False)
+        calls: list[str] = []
+
+        async def dismiss(_page) -> int:
+            calls.append("dismiss")
+            return 1
+
+        async def ensure(_page) -> None:
+            calls.append("ensure")
+
+        with (
+            patch(
+                "meituan_lister.flow.pagination.product_list.goto_list_page_num",
+                new=AsyncMock(return_value=page_info),
+            ),
+            patch(
+                "meituan_lister.flow.pagination.product_list.dismiss_blocking_modals",
+                new=dismiss,
+            ),
+            patch(
+                "meituan_lister.flow.pagination.product_list.ensure_down_list",
+                new=ensure,
+            ),
+            patch(
+                "meituan_lister.flow.pagination.product_list.ensure_row_visible",
+                new=AsyncMock(),
+            ),
+            patch(
+                "meituan_lister.flow.pagination.process_one",
+                new=AsyncMock(
+                    return_value=ProcessResult("商品 A", Outcome.DONE, "ok")
+                ),
+            ),
+            patch("meituan_lister.flow.pagination.append_result"),
+        ):
+            summary = await _process_plan(
+                AsyncMock(),
+                [(row, 1)],
+                frozenset(),
+                stop_event=None,
+                on_event=None,
+                summary=RunSummary(),
+                page_info=page_info,
+                attempted=set(),
+            )
+
+        self.assertEqual(summary.processed, 1)
+        self.assertEqual(calls[0], "dismiss")
+        self.assertIn("ensure", calls)
+        self.assertGreaterEqual(calls.count("dismiss"), 2)
+
+
 class PageInfoTests(unittest.TestCase):
     def test_page_info_preserves_pagination_fields(self) -> None:
         page_info = PageInfo(

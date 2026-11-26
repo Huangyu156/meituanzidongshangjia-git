@@ -375,6 +375,7 @@ async def _inventory_all_pages(
                 ),
             ),
         )
+        await product_list.ensure_list_fully_rendered(page)
         rows = await product_list.scan_visible_rows(page)
         # 轻量回读分页（不扫 100 行主键）；行主键直接复用本页扫描结果
         light = await product_list.read_page_info(page, include_row_keys=False)
@@ -662,6 +663,7 @@ async def _process_plan(
 
         # 主键定位（非整页 scan）；失败仍尝试 process_one，由行定位兜底。
         try:
+            await product_list.dismiss_blocking_modals(page)
             await product_list.ensure_down_list(page)
             await product_list.ensure_row_visible(
                 page, row_key=target.row_key, title=target.title
@@ -740,6 +742,7 @@ async def _process_plan(
                 summary=summary,
             ),
         )
+        await product_list.dismiss_blocking_modals(page)
         if enriched_result.outcome == Outcome.NEED_HUMAN and any(
             token in enriched_result.message
             for token in ("登录", "验证码", "滑块", "安全验证")

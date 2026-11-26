@@ -157,6 +157,7 @@ async def _apply_safe_required_defaults(
             + "；".join(f"{d.field}: {d.reason}" for d in fill_failed[:8])
         )
     if any("产地类型" in field.label for field in scan.fields):
+        await edit_form.dismiss_field_update_modal(frame)
         await edit_form.select_origin_domestic(frame, scan)
         extra["actions"].append(
             {"field": "产地类型", "action": "select", "value": "国产"}
@@ -464,6 +465,10 @@ async def repair_in_edit(
         )
 
     await asyncio.sleep(0.8)
+    try:
+        await product_list.dismiss_blocking_modals(page)
+    except Exception:  # noqa: BLE001
+        pass
     frame = product_list.get_frame(page)
     try:
         scan = await edit_form.scan_detail_fields(frame, row.row_key, title)

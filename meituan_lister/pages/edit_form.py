@@ -382,15 +382,28 @@ async def select_origin_domestic(
                     field_index = None
                 break
 
-    if field_index is None:
-        raise ManualRequiredError(
-            "详情页字段扫描未发现‘产地类型’字段；未执行保存。"
-        )
     # 已有值（含禁用控件）一律保留，避免把真实产地改成默认值。
     if current_value:
         return
 
-    target_group = frame.locator(S.DETAIL_FIELD_GROUP).nth(field_index)
+    target_group = frame.locator(
+        "div[class*='_category-attr-list_'] div.form-group"
+        ":has(label.control-label:has-text('产地类型'))"
+    ).first
+    if await target_group.count() == 0:
+        if field_index is None:
+            raise ManualRequiredError(
+                "详情页字段扫描未发现‘产地类型’字段；未执行保存。"
+            )
+        target_group = frame.locator(S.DETAIL_FIELD_GROUP).nth(field_index)
+    # 某些品类把已选“国产”渲染在文本节点里，input.value 仍为空；
+    # 先看字段组文本，已选值就直接保留，避免重复点开空下拉。
+    try:
+        group_text = " ".join((await target_group.inner_text(timeout=2000)).split())
+        if ORIGIN_TYPE in group_text:
+            return
+    except Exception:  # noqa: BLE001
+        pass
     # 已选值时 placeholder 会变成空格；不能再依赖“请选择”。
     input_box = target_group.locator("input:not([type='hidden'])").first
     if await input_box.count() == 0:
@@ -402,10 +415,29 @@ async def select_origin_domestic(
     if current:
         return
 
-    await input_box.click(timeout=3000, force=True)
-    option = frame.locator(S.ORIGIN_OPTION).filter(has_text=ORIGIN_TYPE).first
-    await option.wait_for(state="visible", timeout=5000)
-    await option.click(timeout=3000, force=True)
+    # 真实组件把展开事件绑在输入组容器上，直接点 input 不会弹出选项。
+    trigger = target_group.locator(".roo-input-group").first
+    if await trigger.count() > 0:
+        await trigger.click(timeout=3000, force=True)
+    else:
+        await input_box.click(timeout=3000, force=True)
+    clicked = False
+    popup = frame.locator("div.roo-popup:visible").first
+    if await popup.count() > 0:
+        options = popup.get_by_text(ORIGIN_TYPE, exact=True)
+        for index in range(await options.count()):
+            option = options.nth(index)
+            try:
+                if await option.is_visible():
+                    await option.click(timeout=3000, force=True)
+                    clicked = True
+                    break
+            except Exception:  # noqa: BLE001
+                continue
+    if not clicked:
+        option = frame.locator(S.ORIGIN_OPTION).filter(has_text=ORIGIN_TYPE).first
+        await option.wait_for(state="visible", timeout=5000)
+        await option.click(timeout=3000, force=True)
     await asyncio.sleep(0.2)
 
     if (await input_box.input_value()).strip() != ORIGIN_TYPE:

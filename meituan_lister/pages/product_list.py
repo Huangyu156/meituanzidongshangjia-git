@@ -736,6 +736,13 @@ async def ensure_row_visible(
         await ensure_down_list(page)
     except Exception:  # noqa: BLE001
         pass
+    try:
+        await ensure_page_size(
+            page, int(getattr(__import__("config"), "LIST_PAGE_SIZE", 100))
+        )
+    except Exception:  # noqa: BLE001
+        pass
+    await ensure_list_fully_rendered(page)
 
     if key and await row_key_present(page, key):
         return
@@ -747,7 +754,7 @@ async def ensure_row_visible(
         visited += 1
         if key and await row_key_present(page, key):
             return
-        if title:
+        if not key and title:
             try:
                 await _row_by_title(get_frame(page), title)
                 return
@@ -811,6 +818,86 @@ async def read_page_size(page: Page) -> int | None:
     except Exception:  # noqa: BLE001
         return None
     return None
+
+
+async def read_total_items(page: Page) -> int | None:
+    """读取分页区域的「共 N 条」总数。"""
+    try:
+        frame = get_frame(page)
+    except Exception:  # noqa: BLE001
+        return None
+    for selector in (
+        getattr(S, "PAGINATION_WRAPPER", ""),
+        S.PAGINATION_CONTAINER,
+        "body",
+    ):
+        if not selector:
+            continue
+        try:
+            locator = frame.locator(selector).first
+            if await locator.count() == 0:
+                continue
+            text = await locator.inner_text(timeout=3000)
+        except Exception:  # noqa: BLE001
+            continue
+        match = re.search(r"共\s*(\d+)\s*条", text or "")
+        if match:
+            return int(match.group(1))
+    return None
+
+
+async def ensure_list_fully_rendered(page: Page, *, timeout_ms: int = 6000) -> int:
+    """校验当前页行数达到「总数/每页条数」应有值，不足则刷新一次。"""
+    total_items = await read_total_items(page)
+    if total_items is None:
+        return 0
+    try:
+        info = await read_page_info(page, include_row_keys=False)
+    except Exception:  # noqa: BLE001
+        info = PageInfo(1, None, False)
+    current = max(1, int(info.current or 1))
+
+    async def expected_rows() -> int:
+        size = await read_page_size(page) or int(
+            getattr(__import__("config"), "LIST_PAGE_SIZE", 100)
+        )
+        return min(size, max(0, total_items - (current - 1) * size))
+
+    expected = await expected_rows()
+    if expected <= 0:
+        return 0
+
+    async def wait_rows() -> int:
+        deadline = time.monotonic() + timeout_ms / 1000
+        count = 0
+        frame = get_frame(page)
+        while time.monotonic() < deadline:
+            count = await frame.locator(S.LIST_ROW).count()
+            if isinstance(count, int) and count >= expected:
+                return count
+            await page.wait_for_timeout(400)
+        return count
+
+    count = await wait_rows()
+    if isinstance(count, int) and count >= expected:
+        return count
+
+    url = getattr(page, "url", "") or ""
+    if "product/list/audit" in url:
+        await page.reload(wait_until="domcontentloaded")
+        await page.wait_for_timeout(1200)
+    else:
+        # 已下架列表必须带 status=2/pageSize，不能裸 reload 落回“全部商品”。
+        size = await read_page_size(page) or int(
+            getattr(__import__("config"), "LIST_PAGE_SIZE", 100)
+        )
+        await _set_page_size_via_url(page, size)
+        await page.wait_for_timeout(500)
+    expected = await expected_rows()
+    count = await wait_rows()
+    if isinstance(count, int) and count >= expected:
+        return count
+    raise RuntimeError(f"列表渲染不完整: 当前 {count} 行，应为 {expected} 行")
 
 
 async def _wait_for_page_size(
@@ -2117,6 +2204,68 @@ async def close_uplist_modal(page: Page) -> None:
         await page.wait_for_timeout(300)
 
 
+_BLOCKING_MODAL_SELECTOR = "div.roo-modal:visible, div[role='dialog']:visible"
+
+
+async def _blocking_modal_count(page: Page) -> int:
+    """统计当前可见的阻断弹窗；测试替身返回非整数时按 0 处理。"""
+    total = 0
+    scopes = [page]
+    try:
+        scopes.append(get_frame(page))
+    except Exception:  # noqa: BLE001
+        pass
+    for scope in scopes:
+        try:
+            value = await scope.locator(_BLOCKING_MODAL_SELECTOR).count()
+        except Exception:  # noqa: BLE001
+            continue
+        if isinstance(value, int) and value > 0:
+            total += value
+    return total
+
+
+async def dismiss_blocking_modals(page: Page) -> int:
+    """清理上一件遗留的结果/字段更新弹窗，避免遮挡下一件操作。
+
+    字段更新提示优先选择“暂不更新”，绝不接受平台建议值覆盖商品字段。
+    """
+    dismissed = 0
+    for _ in range(3):
+        try:
+            frame = get_frame(page)
+        except Exception:  # noqa: BLE001
+            frame = None
+        try:
+            if frame is not None:
+                field_modal = frame.locator(_BLOCKING_MODAL_SELECTOR).filter(
+                    has_text="字段更新提示"
+                ).first
+                count = await field_modal.count()
+                if (
+                    isinstance(count, int)
+                    and count > 0
+                    and await field_modal.is_visible()
+                ):
+                    button = field_modal.locator("button:has-text('暂不更新')").first
+                    if await button.count() > 0 and await button.is_visible():
+                        await button.click(timeout=5000)
+                        await page.wait_for_timeout(350)
+                        dismissed += 1
+                        continue
+        except Exception:  # noqa: BLE001
+            pass
+
+        if await _blocking_modal_count(page) == 0:
+            break
+        await close_uplist_modal(page)
+        await page.wait_for_timeout(350)
+        dismissed += 1
+        if await _blocking_modal_count(page) == 0:
+            break
+    return dismissed
+
+
 async def click_row_uplist_and_read(
     page: Page,
     *,
@@ -2310,6 +2459,19 @@ async def _row_by_identity(
     raise RuntimeError("定位行失败：未提供 row_key 或 title")
 
 
+async def _batch_inner_texts(locator) -> list[str]:
+    """一次读取一组节点的 innerText；测试替身无 evaluate_all 时返回空。"""
+    try:
+        values = await locator.evaluate_all(
+            "(nodes) => nodes.map(n => (n.innerText || '').trim())"
+        )
+    except Exception:  # noqa: BLE001
+        return []
+    if not isinstance(values, list):
+        return []
+    return [str(value) for value in values]
+
+
 async def _row_by_key(frame: FrameLocator, row_key: str):
     """通过安全转义的属性选择器直达主键行，禁止遍历整页列表。"""
     key = (row_key or "").strip()
@@ -2323,15 +2485,20 @@ async def _row_by_key(frame: FrameLocator, row_key: str):
     # 审核驳回表格不一定有 data-row-key；用行文本里的 SPUID 兜底。
     try:
         rows = frame.locator(S.LIST_ROW)
-        count = await rows.count()
-        for index in range(min(count, 100)):
-            row = rows.nth(index)
-            try:
-                text = await row.inner_text()
-            except Exception:  # noqa: BLE001
-                continue
+        texts = await _batch_inner_texts(rows)
+        for index, text in enumerate(texts[:100]):
             if key in text:
-                return row
+                return rows.nth(index)
+        if not texts:
+            count = await rows.count()
+            for index in range(min(count, 100)):
+                row = rows.nth(index)
+                try:
+                    text = await row.inner_text(timeout=1500)
+                except Exception:  # noqa: BLE001
+                    continue
+                if key in text:
+                    return row
     except Exception:  # noqa: BLE001
         pass
     raise RuntimeError(f"列表中找不到主键行: {key}")
@@ -2346,13 +2513,10 @@ async def _row_by_title(frame: FrameLocator, title: str):
     rows = frame.locator(S.LIST_ROW)
     count = await rows.count()
     target = _normalize_title(title)
-    # 先精确/归一化找
-    for i in range(count):
-        row = rows.nth(i)
-        try:
-            cell = (await row.locator(S.LIST_ROW_TITLE).inner_text()).strip()
-        except Exception:  # noqa: BLE001
-            cell = (await row.inner_text()).strip()
+    # 一次性读取标题列，避免缺行时逐行等待 30 秒超时。
+    title_locator = frame.locator(S.LIST_ROW_TITLE)
+    cells = await _batch_inner_texts(title_locator)
+    for i, cell in enumerate(cells[:count]):
         cell_n = _normalize_title(cell.split("\n")[0] if cell else "")
         if (
             cell == title
@@ -2362,7 +2526,24 @@ async def _row_by_title(frame: FrameLocator, title: str):
             or target in cell_n
             or cell_n in target
         ):
-            return row
+            return rows.nth(i)
+    if not cells:
+        for i in range(count):
+            row = rows.nth(i)
+            try:
+                cell = (await row.locator(S.LIST_ROW_TITLE).inner_text(timeout=1500)).strip()
+            except Exception:  # noqa: BLE001
+                cell = (await row.inner_text(timeout=1500)).strip()
+            cell_n = _normalize_title(cell.split("\n")[0] if cell else "")
+            if (
+                cell == title
+                or cell.startswith(title)
+                or title in cell
+                or cell_n == target
+                or target in cell_n
+                or cell_n in target
+            ):
+                return row
     # 退回 has_text
     escaped = re.escape(title)
     candidate = rows.filter(has_text=re.compile(escaped))
