@@ -1847,11 +1847,15 @@ def pick_actionable(rows: List[ListRow]) -> List[ListRow]:
 
 
 def pick_uplist_candidates(rows: List[ListRow]) -> List[ListRow]:
-    """新上架优先流程：已下架/审核驳回且具备稳定主键。"""
+    """已下架阶段只选状态确实为「已下架」且具备稳定主键的商品。
+
+    「已下架」Tab 会混显「审核驳回」和「审核中」行；审核驳回必须走独立的
+    「商品审核 → 审核驳回」入口，不能在这里被再次编辑或上架。
+    """
     return [
         row
         for row in rows
-        if row.status in (ProductStatus.DOWN, ProductStatus.REJECTED)
+        if row.status == ProductStatus.DOWN
         and bool((row.row_key or "").strip())
     ]
 

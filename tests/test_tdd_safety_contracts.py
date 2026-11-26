@@ -15,7 +15,7 @@ from meituan_lister.flow.list_one import process_one
 from meituan_lister.flow.loop import run_current_page_loop
 from meituan_lister.pages import edit_form, product_list
 from meituan_lister.pages import selectors as S
-from meituan_lister.pages.product_list import pick_actionable
+from meituan_lister.pages.product_list import pick_actionable, pick_uplist_candidates
 
 
 class SelectorReadinessTests(unittest.TestCase):
@@ -206,6 +206,19 @@ class ProcessOneSafetyTests(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(result.outcome, Outcome.SKIP)
         repair.assert_not_awaited()
+
+
+class UplistCandidateSafetyTests(unittest.TestCase):
+    def test_downlist_phase_excludes_rejected_and_in_review_rows(self) -> None:
+        rows = [
+            ListRow("已下架商品", ProductStatus.DOWN, True, row_key="down-1"),
+            ListRow("审核驳回商品", ProductStatus.REJECTED, False, row_key="rejected-1"),
+            ListRow("审核中商品", ProductStatus.IN_REVIEW, False, row_key="review-1"),
+        ]
+
+        candidates = pick_uplist_candidates(rows)
+
+        self.assertEqual([row.title for row in candidates], ["已下架商品"])
 
 
 class FakePage:
