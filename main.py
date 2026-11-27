@@ -13,7 +13,7 @@ from meituan_lister.domain.models import CategoryPath, RunStatus, RunSummary
 from meituan_lister.domain.rules import SELECTABLE_CATEGORY_PATHS
 from meituan_lister.flow.audit_rejected import run_audit_rejected
 from meituan_lister.flow.pagination import run_all_pages
-from meituan_lister.io.progress import log_line
+from meituan_lister.io.progress import handled_row_keys, log_line
 from meituan_lister.llm.client import LLMClient
 from meituan_lister.llm.config import load_llm_config
 from meituan_lister.llm.rewriter import TitleRewriter
@@ -93,13 +93,31 @@ def _merge_summaries(first: RunSummary, second: RunSummary) -> RunSummary:
     return first
 
 
+def _report_unfinished_audit(
+    report: Callable[[str], object], summary: RunSummary
+) -> None:
+    """逐条记录审核阶段未完成商品，不能只给汇总数量。"""
+    for result in summary.results:
+        if str(result.extra.get("phase", "")) != "audit_rejected":
+            continue
+        if result.outcome.value in {"done", "submitted"}:
+            continue
+        row_key = str(result.extra.get("row_key", "")).strip() or "-"
+        stage = str(result.extra.get("stage", "")).strip() or "-"
+        report(
+            f"审核未完成: SPUID={row_key} 标题={result.title} "
+            f"结果={result.outcome.value} 阶段={stage} 原因={result.message}"
+        )
+
+
 def _report_summary(report: Callable[[str], object], summary: RunSummary) -> None:
     report(
         f"摘要: 已处理={summary.processed} 成功={summary.done} "
         f"跳过={summary.skipped} 阻断={summary.blocked} "
         f"失败={summary.failed} 扫描页数={summary.pages_completed} "
         f"累计候选={summary.actionable_total} "
-        f"审核驳回成功={summary.audit_done} 人工={summary.audit_manual} "
+        f"审核驳回成功={summary.audit_done} 审核人工={summary.audit_manual} "
+        f"待人工={summary.need_human} "
         f"上架成功={summary.uplist_success} 上架失败={summary.uplist_failed} "
         f"LLM改写={summary.llm_rewritten} LLM失败={summary.llm_failed} "
         f"| {summary.stop_reason}"
@@ -127,6 +145,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="逗号分隔的完整三级类目路径；至少选择一项",
     )
     p.add_argument(
+        "--phase",
+        choices=("audit", "downlist", "all"),
+        default="all",
+        help=(
+            "处理阶段：audit 仅审核驳回，downlist 仅已下架，"
+            "all 为审核驳回后进入已下架"
+        ),
+    )
+    p.add_argument(
         "--dry-run",
         action="store_true",
         help="只扫描打印全部分页商品，不执行点击",
@@ -140,6 +167,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--max",
         type=_positive_int,
         help="正式执行本次最多处理的商品数量；--execute 时必须显式提供",
+    )
+    p.add_argument(
+        "--retry-handled",
+        action="store_true",
+        help="重新尝试 progress.json 中已有结论的已下架商品（默认跳过）",
     )
     return p
 
@@ -186,62 +218,85 @@ async def amain(
         rewriter = _build_rewriter(report)
         max_items = args.max if args.execute else None
 
-        report("阶段 A：商品审核 → 审核驳回")
-        audit_summary = await run_audit_rejected(
-            page,
-            rewriter=rewriter,
-            max_items=max_items,
-            stop_event=effective_stop_event,
-            on_event=on_event,
-            dry_run=args.dry_run,
-        )
-        report(
-            f"审核驳回摘要: 扫描={audit_summary.audit_total} "
-            f"成功={audit_summary.audit_done} 人工={audit_summary.audit_manual} "
-            f"已处理={audit_summary.processed}"
-        )
-        if audit_summary.audit_manual:
+        audit_summary = RunSummary(status=RunStatus.COMPLETED)
+        handled: set[str] = set()
+        remaining = max_items
+        if args.phase != "downlist":
+            report("阶段 A：商品审核 → 审核驳回")
+            audit_summary = await run_audit_rejected(
+                page,
+                rewriter=rewriter,
+                max_items=max_items,
+                stop_event=effective_stop_event,
+                on_event=on_event,
+                dry_run=args.dry_run,
+            )
             report(
-                f"审核驳回阶段有 {audit_summary.audit_manual} 个商品转人工，"
-                "已保留原因和浏览器现场，继续进入已下架阶段。"
+                f"审核驳回摘要: 扫描={audit_summary.audit_total} "
+                f"成功={audit_summary.audit_done} 人工={audit_summary.audit_manual} "
+                f"已处理={audit_summary.processed}"
             )
-        if audit_summary.status in (RunStatus.WAITING_HUMAN, RunStatus.SLIDER_WAITING):
-            report("审核驳回阶段需要人工处理，未进入已下架阶段。")
-            _report_summary(report, audit_summary)
-            return 2
+            if args.phase == "audit" or args.dry_run:
+                _report_unfinished_audit(report, audit_summary)
+                report("审核驳回阶段已完成，未进入已下架阶段。")
+                _report_summary(report, audit_summary)
+                return 0 if audit_summary.status == RunStatus.COMPLETED else 2
 
-        if effective_stop_event.is_set():
-            report("收到停止请求，未进入已下架阶段。")
-            _report_summary(report, audit_summary)
-            return 0
-
-        if audit_summary.status == RunStatus.STOPPED:
-            reached_limit = (
-                max_items is not None
-                and audit_summary.processed >= int(max_items)
-                and "达到处理上限" in audit_summary.stop_reason
-            )
-            if not reached_limit:
+            _report_unfinished_audit(report, audit_summary)
+            if audit_summary.audit_manual:
                 report(
-                    "审核驳回阶段未正常完成，已停止，未进入已下架阶段："
-                    + (audit_summary.stop_reason or "未知原因")
+                    f"审核驳回阶段有 {audit_summary.audit_manual} 个商品转人工，"
+                    "已保留原因和浏览器现场，继续进入已下架阶段。"
                 )
+            if audit_summary.status in (
+                RunStatus.WAITING_HUMAN,
+                RunStatus.SLIDER_WAITING,
+            ):
+                report("审核驳回阶段需要人工处理，未进入已下架阶段。")
                 _report_summary(report, audit_summary)
                 return 2
 
-        handled = {
-            str(result.extra.get("row_key", "")).strip()
-            for result in audit_summary.results
-            if str(result.extra.get("row_key", "")).strip()
-        }
-
-        remaining = None
-        if max_items is not None:
-            remaining = max(0, int(max_items) - audit_summary.processed)
-            if remaining == 0:
-                report("审核驳回阶段已达到安全处理上限，未进入已下架阶段。")
+            if effective_stop_event.is_set():
+                report("收到停止请求，未进入已下架阶段。")
                 _report_summary(report, audit_summary)
                 return 0
+
+            if audit_summary.status == RunStatus.STOPPED:
+                reached_limit = (
+                    max_items is not None
+                    and audit_summary.processed >= int(max_items)
+                    and "达到处理上限" in audit_summary.stop_reason
+                )
+                if not reached_limit:
+                    report(
+                        "审核驳回阶段未正常完成，已停止，未进入已下架阶段："
+                        + (audit_summary.stop_reason or "未知原因")
+                    )
+                    _report_summary(report, audit_summary)
+                    return 2
+
+            handled = {
+                str(result.extra.get("row_key", "")).strip()
+                for result in audit_summary.results
+                if str(result.extra.get("row_key", "")).strip()
+            }
+
+            if max_items is not None:
+                remaining = max(0, int(max_items) - audit_summary.processed)
+                if remaining == 0:
+                    report("审核驳回阶段已达到安全处理上限，未进入已下架阶段。")
+                    _report_summary(report, audit_summary)
+                    return 0
+        else:
+            report("阶段 A 已跳过（--phase downlist）。")
+        if args.execute and not args.retry_handled:
+            history = handled_row_keys("downlist")
+            if history:
+                report(
+                    f"跳过历史已处理/待人工的已下架商品 {len(history)} 个；"
+                    "如需重试请使用 --retry-handled。"
+                )
+            handled |= history
         report("阶段 B：商品列表 → 已下架（上架优先）")
         try:
             await product_list.ensure_down_list(page)

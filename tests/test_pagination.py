@@ -20,6 +20,7 @@ from meituan_lister.pages import selectors
 from meituan_lister.pages.product_list import (
     PaginationStalledError,
     click_next_page,
+    confirm_row_after_audit_save,
     ensure_page_size,
     goto_list_page_num,
     read_page_info,
@@ -66,7 +67,7 @@ class FakeLocator:
     async def is_enabled(self):
         return not self._disabled
 
-    async def get_attribute(self, name):
+    async def get_attribute(self, name, timeout=None):
         return self._attributes.get(name)
 
     def nth(self, index):
@@ -228,6 +229,55 @@ class MaxItemsGateTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(summary.processed, 1)
         process.assert_awaited_once()
 
+    async def test_skip_row_keys_excludes_history_and_keeps_progress_denominator(
+        self,
+    ) -> None:
+        rows = [
+            ListRow("历史商品", ProductStatus.DOWN, True, row_key="old"),
+            ListRow("新商品", ProductStatus.DOWN, True, row_key="new"),
+        ]
+        page_info = PageInfo(1, 1, False)
+        process = AsyncMock(
+            return_value=ProcessResult("新商品", Outcome.DONE, "ok")
+        )
+        events = []
+        with (
+            patch(
+                "meituan_lister.flow.pagination.product_list.goto_list_page_num",
+                new=AsyncMock(return_value=page_info),
+            ),
+            patch(
+                "meituan_lister.flow.pagination.product_list.ensure_down_list",
+                new=AsyncMock(),
+            ),
+            patch(
+                "meituan_lister.flow.pagination.product_list.ensure_row_visible",
+                new=AsyncMock(),
+            ),
+            patch("meituan_lister.flow.pagination.process_one", new=process),
+            patch("meituan_lister.flow.pagination.append_result"),
+        ):
+            summary = await _process_plan(
+                AsyncMock(),
+                [(rows[0], 1), (rows[1], 1)],
+                frozenset(),
+                stop_event=None,
+                on_event=events.append,
+                summary=RunSummary(),
+                page_info=page_info,
+                attempted=set(),
+                skip_row_keys={"old"},
+            )
+
+        self.assertEqual(summary.processed, 1)
+        process.assert_awaited_once()
+        started = next(event for event in events if event.kind == "process_phase_start")
+        self.assertIn("处理 1 个商品", started.message)
+        self.assertIn("历史跳过 1", started.message)
+        item = next(event for event in events if event.kind == "item_started")
+        self.assertIn("处理进度 1/1", item.message)
+        self.assertIn("新商品", item.message)
+
 
 class ModalCleanupTests(unittest.IsolatedAsyncioTestCase):
     async def test_process_plan_dismisses_modals_before_each_item(self) -> None:
@@ -364,7 +414,10 @@ class PaginationReadTests(unittest.IsolatedAsyncioTestCase):
             info = await read_page_info(page)
         self.assertFalse(info.has_next)
 
-    async def test_read_page_info_prefers_url_hash_and_reads_row_keys(self) -> None:
+    async def test_read_page_info_prefers_dom_active_page_when_url_is_stale(
+        self,
+    ) -> None:
+        """URL 仍是 pageNum=2，但分页器已激活第 3 页时必须按真实内容读。"""
         rows = FakeLocator(
             items=[
                 FakeLocator(attributes={"data-row-key": "spu-1"}),
@@ -374,7 +427,7 @@ class PaginationReadTests(unittest.IsolatedAsyncioTestCase):
         frame = FakeFrame(
             {
                 selectors.LIST_ROW: rows,
-                selectors.PAGINATION_CURRENT_PAGE: FakeLocator(text="3"),
+                selectors.PAGINATION_CURRENT_PAGE: FakeLocator(text="3", count=1),
                 selectors.PAGINATION_CONTAINER: FakeLocator(text="共 9 页"),
                 selectors.PAGINATION_NEXT_BUTTON: FakeLocator(count=1),
                 selectors.PAGINATION_NEXT_DISABLED: FakeLocator(count=0),
@@ -385,7 +438,7 @@ class PaginationReadTests(unittest.IsolatedAsyncioTestCase):
         with patch("meituan_lister.pages.product_list.get_frame", return_value=frame):
             info = await read_page_info(page)
 
-        self.assertEqual(info.current, 2)
+        self.assertEqual(info.current, 3)
         self.assertEqual(info.total, 9)
         self.assertTrue(info.has_next)
         self.assertEqual(info.first_row_key, "spu-1")
@@ -462,6 +515,51 @@ class PaginationReadTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaisesRegex(PaginationStalledError, "未找到下一页控件"):
                 await read_page_info(FakePage())
 
+    async def test_audit_confirmation_accepts_single_page_without_pager(self) -> None:
+        """保存后的单页列表隐藏分页器，不应把目标缺席误报为校验失败。"""
+        empty_frame = FakeFrame(
+            {
+                selectors.LIST_ROW: FakeLocator(items=[]),
+                selectors.LIST_CONTAINER: FakeLocator(count=1, visible=True),
+                selectors.PAGINATION_CURRENT_PAGE: FakeLocator(count=0),
+                selectors.PAGINATION_CONTAINER: FakeLocator(count=0),
+                selectors.PAGINATION_NEXT_BUTTON: FakeLocator(count=0),
+            }
+        )
+        fake_page = FakePage()
+        fake_page.url = (
+            "https://yiyao.meituan.com/main/frame#/page/product/list/audit"
+            "?tabName=rejected&pageNum=1&pageSize=100"
+        )
+        with (
+            patch(
+                "meituan_lister.pages.product_list.reload_and_get_frame",
+                new=AsyncMock(return_value=empty_frame),
+            ),
+            patch(
+                "meituan_lister.pages.product_list.get_frame", return_value=empty_frame
+            ),
+        ):
+            result = await confirm_row_after_audit_save(fake_page, "spu-saved")
+
+        self.assertIsNone(result)
+
+    async def test_read_page_info_infers_single_empty_audit_page_without_pager(self) -> None:
+        """保存后列表仅剩一页时，美团可隐藏整个分页器。"""
+        frame = FakeFrame(
+            {
+                selectors.LIST_ROW: FakeLocator(items=[]),
+                selectors.LIST_CONTAINER: FakeLocator(count=1, visible=True),
+                selectors.PAGINATION_CURRENT_PAGE: FakeLocator(count=0),
+                selectors.PAGINATION_CONTAINER: FakeLocator(count=0),
+                selectors.PAGINATION_NEXT_BUTTON: FakeLocator(count=0),
+            }
+        )
+        with patch("meituan_lister.pages.product_list.get_frame", return_value=frame):
+            info = await read_page_info(FakePage())
+        self.assertFalse(info.has_next)
+        self.assertEqual(info.total, 1)
+
     async def test_read_page_info_infers_last_page_when_next_missing_but_rows_present(
         self,
     ) -> None:
@@ -528,8 +626,7 @@ class GotoListPageContentWaitTests(unittest.IsolatedAsyncioTestCase):
         keys = iter(["spu-page1", "spu-page1", "spu-page2"])
         page_infos = iter(
             [
-                PageInfo(2, 3, True),
-                PageInfo(2, 3, True),
+                PageInfo(1, 3, True),
                 PageInfo(2, 3, True),
             ]
         )
@@ -582,6 +679,12 @@ class GotoListPageContentWaitTests(unittest.IsolatedAsyncioTestCase):
             )
 
         page.wait_for_timeout = AsyncMock(side_effect=stuck_url)
+        reads = 0
+
+        async def fake_read_page_info(_page, include_row_keys=True):
+            nonlocal reads
+            reads += 1
+            return PageInfo(1 if reads == 1 else 2, 3, True)
 
         with (
             patch(
@@ -590,7 +693,7 @@ class GotoListPageContentWaitTests(unittest.IsolatedAsyncioTestCase):
             ),
             patch(
                 "meituan_lister.pages.product_list.read_page_info",
-                new=AsyncMock(return_value=PageInfo(2, 3, True)),
+                new=AsyncMock(side_effect=fake_read_page_info),
             ),
             patch(
                 "meituan_lister.pages.product_list.assert_down_list_ready",
@@ -599,6 +702,38 @@ class GotoListPageContentWaitTests(unittest.IsolatedAsyncioTestCase):
         ):
             with self.assertRaisesRegex(PaginationStalledError, "表格内容未刷新"):
                 await goto_list_page_num(page, 2)
+
+    async def test_goto_list_page_num_clicks_pager_when_url_matches_but_content_lags(
+        self,
+    ) -> None:
+        """URL 已是 pageNum=1，但表格仍显示第 2 页时必须点分页器切回。"""
+        page = FakePage(
+            "https://yiyao.meituan.com/main/frame#/page/product/list/single"
+            "?status=2&pageNum=1&pageSize=100"
+        )
+        page.evaluate = AsyncMock(return_value=True)
+        page.goto = AsyncMock()
+
+        with (
+            patch(
+                "meituan_lister.pages.product_list.read_page_info",
+                new=AsyncMock(return_value=PageInfo(2, 2, False)),
+            ),
+            patch(
+                "meituan_lister.pages.product_list.goto_table_page_num",
+                new=AsyncMock(return_value=PageInfo(1, 2, True)),
+            ) as click_pager_page,
+            patch(
+                "meituan_lister.pages.product_list._read_first_row_key",
+                new=AsyncMock(side_effect=["spu-page2", "spu-page1"]),
+            ),
+        ):
+            info = await goto_list_page_num(page, 1)
+
+        click_pager_page.assert_awaited_once_with(page, 1)
+        page.evaluate.assert_not_awaited()
+        self.assertEqual(info.current, 1)
+        self.assertEqual(info.first_row_key, "spu-page1")
 
 
 class InventoryTurnGuardTests(unittest.IsolatedAsyncioTestCase):

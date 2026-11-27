@@ -8,7 +8,13 @@ from unittest.mock import AsyncMock, patch
 
 import main
 from app import AutoListerApp
-from meituan_lister.domain.models import RunEvent, RunStatus, RunSummary
+from meituan_lister.domain.models import (
+    ProcessResult,
+    RunEvent,
+    RunStatus,
+    RunSummary,
+)
+from meituan_lister.domain.rules import Outcome
 
 
 class _Var:
@@ -166,6 +172,8 @@ class EndpointTests(unittest.TestCase):
         self.assertNotIn("max_items", argv)
         self.assertNotIn("--categories", argv)
         self.assertIn("--dry-run", argv)
+        self.assertIn("--phase", argv)
+        self.assertEqual(argv[argv.index("--phase") + 1], "all")
         self.assertIsInstance(stop_event, threading.Event)
         self.assertEqual(operation_id, app.operation_id)
 
@@ -180,6 +188,8 @@ class EndpointTests(unittest.TestCase):
 
         argv, _stop_event, _operation_id = thread.call_args.kwargs["args"]
         self.assertIn("--execute", argv)
+        self.assertIn("--phase", argv)
+        self.assertEqual(argv[argv.index("--phase") + 1], "all")
         self.assertEqual(argv[argv.index("--max") + 1], "1000")
 
     def test_start_resets_previous_run_stats(self) -> None:
@@ -615,20 +625,136 @@ class MainEventBoundaryTests(unittest.IsolatedAsyncioTestCase):
             patch(
                 "main.run_audit_rejected",
                 new=AsyncMock(return_value=RunSummary(status=RunStatus.COMPLETED)),
-            ),
+            ) as run_audit,
             patch(
                 "main.run_all_pages", new=AsyncMock(return_value=summary)
             ) as run_all_pages,
         ):
             exit_code = await main.amain(
-                ["--dry-run", "--categories", "日用百货(药) > 日用品 > 生活日用"],
+                ["--dry-run", "--phase", "audit"],
                 stop_event=stop_event,
                 on_event=on_event,
             )
 
         self.assertEqual(exit_code, 0)
-        self.assertIs(run_all_pages.await_args.kwargs["stop_event"], stop_event)
-        self.assertIs(run_all_pages.await_args.kwargs["on_event"], on_event)
+        run_all_pages.assert_not_awaited()
+        self.assertIs(run_audit.await_args.kwargs["stop_event"], stop_event)
+        self.assertIs(run_audit.await_args.kwargs["on_event"], on_event)
+
+    async def test_downlist_only_phase_skips_audit_and_scans(self) -> None:
+        down_summary = RunSummary(status=RunStatus.COMPLETED, stop_reason="只读扫描完成")
+        with (
+            patch("main.attach_browser", new=AsyncMock(return_value=(AsyncMock(), object()))),
+            patch("main.find_merchant_page", new=AsyncMock(return_value=AsyncMock())),
+            patch("main.product_list.assert_authenticated_ready", new=AsyncMock()),
+            patch("main.product_list.ensure_down_list", new=AsyncMock()),
+            patch("main.run_audit_rejected", new=AsyncMock()) as run_audit,
+            patch("main.run_all_pages", new=AsyncMock(return_value=down_summary)) as run_all,
+        ):
+            code = await main.amain(["--dry-run", "--phase", "downlist"])
+
+        self.assertEqual(code, 0)
+        run_audit.assert_not_awaited()
+        run_all.assert_awaited_once()
+        self.assertTrue(run_all.await_args.kwargs["dry_run"])
+
+    async def test_downlist_execute_skips_historically_handled_rows(self) -> None:
+        down_summary = RunSummary(status=RunStatus.COMPLETED, stop_reason="完成")
+        with (
+            patch("main.attach_browser", new=AsyncMock(return_value=(AsyncMock(), object()))),
+            patch("main.find_merchant_page", new=AsyncMock(return_value=AsyncMock())),
+            patch("main.product_list.assert_authenticated_ready", new=AsyncMock()),
+            patch("main.product_list.ensure_down_list", new=AsyncMock()),
+            patch("main.handled_row_keys", return_value={"old-1"}) as handled,
+            patch("main.run_all_pages", new=AsyncMock(return_value=down_summary)) as run_all,
+        ):
+            code = await main.amain(
+                ["--execute", "--max", "6", "--phase", "downlist"]
+            )
+
+        self.assertEqual(code, 0)
+        handled.assert_called_once_with("downlist")
+        self.assertEqual(run_all.await_args.kwargs["skip_row_keys"], {"old-1"})
+
+    async def test_downlist_retry_handled_processes_history_again(self) -> None:
+        down_summary = RunSummary(status=RunStatus.COMPLETED, stop_reason="完成")
+        with (
+            patch("main.attach_browser", new=AsyncMock(return_value=(AsyncMock(), object()))),
+            patch("main.find_merchant_page", new=AsyncMock(return_value=AsyncMock())),
+            patch("main.product_list.assert_authenticated_ready", new=AsyncMock()),
+            patch("main.product_list.ensure_down_list", new=AsyncMock()),
+            patch("main.handled_row_keys", return_value={"old-1"}) as handled,
+            patch("main.run_all_pages", new=AsyncMock(return_value=down_summary)) as run_all,
+        ):
+            code = await main.amain(
+                [
+                    "--execute",
+                    "--max",
+                    "6",
+                    "--phase",
+                    "downlist",
+                    "--retry-handled",
+                ]
+            )
+
+        self.assertEqual(code, 0)
+        handled.assert_not_called()
+        self.assertEqual(run_all.await_args.kwargs["skip_row_keys"], set())
+
+    async def test_amain_logs_unfinished_audit_items_before_downlist(self) -> None:
+        audit_summary = RunSummary(
+            status=RunStatus.COMPLETED,
+            processed=2,
+            audit_total=2,
+            audit_manual=2,
+            stop_reason="目标驳回商品处理完成",
+        )
+        audit_summary.results = [
+            ProcessResult(
+                "甲品牌红糖姜枣茶",
+                Outcome.NEED_HUMAN,
+                message="缺少是否保健品、最小包装单位、包装单位",
+                extra={
+                    "row_key": "10000000001",
+                    "phase": "audit_rejected",
+                    "stage": "audit_blocking_after_rewrite",
+                },
+            ),
+            ProcessResult(
+                "甲品牌老红糖块",
+                Outcome.NEED_HUMAN,
+                message="缺少是否保健品、最小包装单位、包装单位",
+                extra={
+                    "row_key": "10000000002",
+                    "phase": "audit_rejected",
+                    "stage": "audit_blocking_after_rewrite",
+                },
+            ),
+        ]
+        down_summary = RunSummary(status=RunStatus.COMPLETED, stop_reason="完成")
+        logs = []
+        with (
+            patch("main.attach_browser", new=AsyncMock(return_value=(AsyncMock(), object()))),
+            patch("main.find_merchant_page", new=AsyncMock(return_value=AsyncMock())),
+            patch("main.product_list.assert_authenticated_ready", new=AsyncMock()),
+            patch("main.product_list.ensure_down_list", new=AsyncMock()),
+            patch("main.run_audit_rejected", new=AsyncMock(return_value=audit_summary)),
+            patch("main.run_all_pages", new=AsyncMock(return_value=down_summary)) as run_all,
+        ):
+            code = await main.amain(
+                ["--execute", "--max", "3"],
+                on_log=logs.append,
+            )
+
+        self.assertEqual(code, 0)
+        run_all.assert_awaited_once()
+        self.assertTrue(any(
+            "审核未完成" in line
+            and "SPUID=10000000001" in line
+            and "甲品牌红糖姜枣茶" in line
+            for line in logs
+        ))
+        self.assertTrue(any("SPUID=10000000002" in line for line in logs))
 
     async def test_amain_reports_connection_attachment_and_summary_to_log_callback(
         self,

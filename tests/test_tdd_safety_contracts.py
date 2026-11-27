@@ -55,7 +55,7 @@ class CommandSafetyTests(unittest.IsolatedAsyncioTestCase):
 
         attach_browser.assert_not_awaited()
 
-    async def test_dry_run_runs_all_pages_without_max_items(self) -> None:
+    async def test_dry_run_audit_only_scans_without_max_items(self) -> None:
         summary = RunSummary(
             processed=3,
             done=2,
@@ -80,22 +80,19 @@ class CommandSafetyTests(unittest.IsolatedAsyncioTestCase):
             patch(
                 "main.run_audit_rejected",
                 new=AsyncMock(return_value=RunSummary(status=RunStatus.COMPLETED)),
-            ),
+            ) as run_audit,
             patch(
                 "main.run_all_pages", new=AsyncMock(return_value=summary)
             ) as run_all_pages,
         ):
             exit_code = await main.amain(
-                ["--dry-run", "--categories", "日用百货(药) > 日用品 > 生活日用"]
+                ["--dry-run", "--phase", "audit"]
             )
 
         self.assertEqual(exit_code, 0)
-        self.assertEqual(
-            run_all_pages.await_args.kwargs["selected_categories"],
-            frozenset(main.SELECTABLE_CATEGORY_PATHS[:1]),
-        )
-        self.assertTrue(run_all_pages.await_args.kwargs["dry_run"])
-        self.assertNotIn("max_items", run_all_pages.await_args.kwargs)
+        run_all_pages.assert_not_awaited()
+        self.assertTrue(run_audit.await_args.kwargs["dry_run"])
+        self.assertIsNone(run_audit.await_args.kwargs["max_items"])
 
     async def test_execute_requires_explicit_max_before_connecting_cdp(self) -> None:
         categories = "日用百货(药) > 日用品 > 生活日用"

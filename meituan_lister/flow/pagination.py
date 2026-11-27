@@ -612,6 +612,10 @@ async def _process_plan(
         (row, inv_page)
         for row, inv_page in plan
         if (row.row_key or "").strip() not in attempted
+        and not (
+            skip_row_keys
+            and (row.row_key or "").strip() in skip_row_keys
+        )
     ]
     if not remaining:
         return _finish_completed(summary, on_event, page_info, "清单内商品全部处理完成")
@@ -623,7 +627,10 @@ async def _process_plan(
             RunStatus.LIST_READY,
             page_info,
             stage="process_plan",
-            message=f"回到第 1 页，开始按清单处理 {len(remaining)} 个商品（总清单 {len(plan)}）",
+            message=(
+                f"回到第 1 页，开始按清单处理 {len(remaining)} 个商品"
+                f"（总清单 {len(plan)}，历史跳过 {len(plan) - len(remaining)}）"
+            ),
         ),
     )
     try:
@@ -638,10 +645,10 @@ async def _process_plan(
         except Exception:  # noqa: BLE001
             page_info = page_info or PageInfo(1, None, False)
 
-    total = len(plan)
-    for index, (target, inv_page) in enumerate(plan, start=1):
+    total = len(remaining)
+    for index, (target, inv_page) in enumerate(remaining, start=1):
         key = (target.row_key or "").strip()
-        if not key or key in attempted or (skip_row_keys and key in skip_row_keys):
+        if not key or key in attempted:
             continue
         if max_items is not None and summary.processed >= max_items:
             return _finish_completed(

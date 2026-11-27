@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from meituan_lister.domain.models import ProcessResult
 from meituan_lister.domain.rules import Outcome
-from meituan_lister.io.progress import append_result
+from meituan_lister.io.progress import append_result, handled_row_keys
 
 
 class _Status(Enum):
@@ -49,6 +49,53 @@ class ProgressTests(unittest.TestCase):
         extra = saved["results"][0]["extra"]
         self.assertEqual(extra["error"]["page"], 3)
         self.assertEqual(extra["nested"], ["ready", "C:\\临时", "<不可序列化对象>"])
+
+    def test_handled_row_keys_skips_terminal_downlist_rows_but_keeps_failures(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            progress_file = Path(directory) / "progress.json"
+            progress_file.write_text(
+                json.dumps(
+                    {
+                        "results": [
+                            {
+                                "outcome": "done",
+                                "extra": {"phase": "downlist", "row_key": "done-1"},
+                            },
+                            {
+                                "outcome": "need_human",
+                                "extra": {"phase": "downlist", "row_key": "human-1"},
+                            },
+                            {
+                                "outcome": "fail",
+                                "extra": {"phase": "downlist", "row_key": "retry-1"},
+                            },
+                            {
+                                "outcome": "done",
+                                "extra": {
+                                    "phase": "audit_rejected",
+                                    "row_key": "audit-1",
+                                },
+                            },
+                            {
+                                "outcome": "done",
+                                "extra": {"phase": "downlist", "row_key": ""},
+                            },
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            with patch(
+                "meituan_lister.io.progress.config.PROGRESS_FILE",
+                str(progress_file),
+            ):
+                keys = handled_row_keys("downlist")
+
+        self.assertEqual(keys, {"done-1", "human-1"})
 
 
 if __name__ == "__main__":

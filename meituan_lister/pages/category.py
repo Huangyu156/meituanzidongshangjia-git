@@ -84,6 +84,29 @@ async def read_category_path(frame: FrameLocator) -> CategoryPath | None:
         return None
 
 
+async def category_is_locked(
+    frame_loc: FrameLocator, *, wait_ms: int = 2500
+) -> bool:
+    """类目控件是否被平台锁定（如商品已关联平台商品库，只能编辑部分字段）。
+
+    表单数据加载期间输入框会短暂 disabled，先等待再判定，避免误报。
+    """
+    loc = frame_loc.locator(S.CATEGORY_INPUT).first
+    try:
+        if await loc.count() == 0:
+            return False
+        if await loc.is_enabled():
+            return False
+        deadline = time.monotonic() + wait_ms / 1000
+        while time.monotonic() < deadline:
+            await asyncio.sleep(0.25)
+            if await loc.is_enabled():
+                return False
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
 async def select_category(page: Page, target: CategoryPath | str) -> str:
     """选择完整目标类目，并严格校验最终三级路径。"""
     expected = target if isinstance(target, CategoryPath) else CategoryPath(

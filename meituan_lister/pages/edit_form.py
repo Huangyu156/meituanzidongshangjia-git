@@ -87,6 +87,9 @@ _BRAND_GENERIC_PRODUCT_TOKENS = (
     "胶带",
     "敷料",
     "创口贴",
+    "红糖",
+    "姜枣茶",
+    "红糖块",
 )
 _SAVE_VALIDATION_SELECTOR = (
     "[class*='_error-info_'], [class*='error-info']"
@@ -368,8 +371,8 @@ async def fill_required(
 async def select_origin_domestic(
     frame: FrameLocator,
     scan: DetailScan | None = None,
-) -> None:
-    """按详情扫描结果定位产地类型，并选择“国产”。"""
+) -> ProcessingDecision | None:
+    """按详情扫描结果定位产地类型，并选择“国产”；已有值只保留。"""
     field_index: int | None = None
     current_value = ""
     if scan is not None:
@@ -384,7 +387,7 @@ async def select_origin_domestic(
 
     # 已有值（含禁用控件）一律保留，避免把真实产地改成默认值。
     if current_value:
-        return
+        return ProcessingDecision("产地类型", "keep_existing", current_value)
 
     target_group = frame.locator(
         "div[class*='_category-attr-list_'] div.form-group"
@@ -401,7 +404,7 @@ async def select_origin_domestic(
     try:
         group_text = " ".join((await target_group.inner_text(timeout=2000)).split())
         if ORIGIN_TYPE in group_text:
-            return
+            return ProcessingDecision("产地类型", "keep_existing", ORIGIN_TYPE)
     except Exception:  # noqa: BLE001
         pass
     # 已选值时 placeholder 会变成空格；不能再依赖“请选择”。
@@ -413,7 +416,7 @@ async def select_origin_domestic(
     await input_box.wait_for(state="visible", timeout=5000)
     current = (await input_box.input_value()).strip()
     if current:
-        return
+        return ProcessingDecision("产地类型", "keep_existing", current)
 
     # 真实组件把展开事件绑在输入组容器上，直接点 input 不会弹出选项。
     trigger = target_group.locator(".roo-input-group").first
@@ -442,6 +445,7 @@ async def select_origin_domestic(
 
     if (await input_box.input_value()).strip() != ORIGIN_TYPE:
         raise ManualRequiredError("产地类型下拉已操作，但当前值不是‘国产’；未执行保存。")
+    return ProcessingDecision("产地类型", "select", ORIGIN_TYPE)
 
 
 async def fill_required_attributes(
@@ -525,6 +529,15 @@ def brand_candidates(title: str) -> tuple[str, ...]:
     return tuple(tokens)
 
 
+def brand_search_candidates(title: str, llm_brand: str = "") -> tuple[str, ...]:
+    """品牌下拉搜索词：大模型识别值优先，本地候选仅作兜底。"""
+    local = brand_candidates(title)
+    token = " ".join((llm_brand or "").split()).strip()
+    if token:
+        return (token, *[candidate for candidate in local if candidate != token])
+    return local
+
+
 def brand_option_matches(token: str, label: str, *, option_count: int) -> bool:
     """判断品牌搜索结果是否可安全采用；英文别名只接受唯一映射。"""
     value = (token or "").strip()
@@ -539,12 +552,58 @@ def brand_option_matches(token: str, label: str, *, option_count: int) -> bool:
     )
 
 
+def brand_field_is_empty(scan: DetailScan) -> bool:
+    """详情页存在品牌字段且当前为空。"""
+    field = next((item for item in scan.fields if "品牌" in item.label), None)
+    return bool(field is not None and not field.value.strip())
+
+
+async def _try_select_brand_token(
+    frame: FrameLocator,
+    input_box,
+    token: str,
+) -> ProcessingDecision | None:
+    """在品牌下拉中搜索并选择与 token 匹配的选项。"""
+    await input_box.click(force=True)
+    await input_box.fill(token)
+    deadline = time.monotonic() + 3
+    while time.monotonic() < deadline:
+        if await frame.locator(
+            "div.roo-popup:visible a.roo-selector-option-item"
+        ).count():
+            break
+        await asyncio.sleep(0.2)
+    await asyncio.sleep(0.2)
+    options = frame.locator(
+        "div.roo-popup:visible a.roo-selector-option-item"
+    )
+    count = await options.count()
+    for index in range(min(count, 30)):
+        option = options.nth(index)
+        try:
+            label = " ".join((await option.inner_text()).split())
+        except Exception:  # noqa: BLE001
+            continue
+        if brand_option_matches(token, label, option_count=count):
+            await option.click(timeout=3000)
+            for _ in range(10):
+                value = (await input_box.input_value()).strip()
+                if value and value != token:
+                    return ProcessingDecision("品牌", "select", value)
+                await asyncio.sleep(0.15)
+    await input_box.fill("")
+    await asyncio.sleep(0.2)
+    return None
+
+
 async def select_brand_from_title(
     frame: FrameLocator,
     scan: DetailScan,
     title: str,
+    *,
+    rewriter=None,
 ) -> ProcessingDecision | None:
-    """仅当品牌下拉存在与标题品牌词匹配的选项时选择。"""
+    """品牌为空时先用大模型从标题识别品牌并搜索，本地候选兜底。"""
     field = next((item for item in scan.fields if "品牌" in item.label), None)
     if field is None:
         return None
@@ -559,46 +618,78 @@ async def select_brand_from_title(
     input_box = group.locator("input:not([type='hidden'])").first
     if await input_box.count() == 0:
         return None
-    candidates = brand_candidates(title)
-    if not candidates:
-        return None
 
+    llm_brand = ""
+    if rewriter is not None:
+        try:
+            # 品牌为空时先用大模型只从标题中摘取品牌；模型返回的品牌
+            # 已在 suggest_brand 内校验必须逐字出现在标题中。
+            suggestion = await rewriter.suggest_brand(title)
+            llm_brand = suggestion.brand
+        except Exception:  # noqa: BLE001
+            pass
+    candidates = list(brand_search_candidates(title, llm_brand))
     try:
         for token in candidates:
-            await input_box.click(force=True)
-            await input_box.fill(token)
-            deadline = time.monotonic() + 3
-            while time.monotonic() < deadline:
-                if await frame.locator(
-                    "div.roo-popup:visible a.roo-selector-option-item"
-                ).count():
-                    break
-                await asyncio.sleep(0.2)
-            await asyncio.sleep(0.2)
-            options = frame.locator(
-                "div.roo-popup:visible a.roo-selector-option-item"
-            )
-            count = await options.count()
-            for index in range(min(count, 30)):
-                option = options.nth(index)
-                try:
-                    label = " ".join((await option.inner_text()).split())
-                except Exception:  # noqa: BLE001
-                    continue
-                if brand_option_matches(token, label, option_count=count):
-                    await option.click(timeout=3000)
-                    for _ in range(10):
-                        value = (await input_box.input_value()).strip()
-                        if value and value != token:
-                            return ProcessingDecision("品牌", "select", value)
-                        await asyncio.sleep(0.15)
-            await input_box.fill("")
-            await asyncio.sleep(0.2)
+            decision = await _try_select_brand_token(frame, input_box, token)
+            if decision is not None:
+                return decision
     except Exception:  # noqa: BLE001
         pass
     with contextlib.suppress(Exception):
         await input_box.press("Escape")
     return None
+
+
+async def select_required_type_placeholder(
+    frame: FrameLocator,
+    scan: DetailScan,
+) -> ProcessingDecision | None:
+    """空必填“类型”仅在存在精确“详见包装”选项时选择，不猜具体型号。"""
+    field = next(
+        (
+            item
+            for item in scan.fields
+            if item.label.strip() == "类型" and item.required and not item.value.strip()
+        ),
+        None,
+    )
+    if field is None:
+        return None
+    try:
+        field_index = int(field.selector_hint.rsplit(":", 1)[1])
+    except (TypeError, ValueError):
+        raise ManualRequiredError("‘类型’字段无稳定定位；未执行保存。") from None
+
+    group = frame.locator(S.DETAIL_FIELD_GROUP).nth(field_index)
+    input_box = group.locator("input:not([type='hidden'])").first
+    if await input_box.count() == 0:
+        raise ManualRequiredError("‘类型’字段没有下拉输入框；未执行保存。")
+    try:
+        trigger = group.locator(".roo-input-group").first
+        if await trigger.count() > 0:
+            await trigger.click(timeout=3000, force=True)
+        else:
+            await input_box.click(timeout=3000, force=True)
+        await asyncio.sleep(0.2)
+        popup = frame.locator("div.roo-popup:visible").first
+        option = popup.get_by_text("详见包装", exact=True).first
+        if await option.count() == 0:
+            option = popup.locator("a.roo-selector-option-item").filter(
+                has_text="详见包装"
+            ).first
+        if await option.count() == 0:
+            raise ManualRequiredError("‘类型’下拉没有‘详见包装’选项；未执行保存。")
+        await option.click(timeout=3000, force=True)
+        await asyncio.sleep(0.2)
+        actual = (await input_box.input_value()).strip()
+        if actual != "详见包装":
+            raise ManualRequiredError("‘类型’已操作，但当前值不是‘详见包装’；未执行保存。")
+        return ProcessingDecision("类型", "select", actual)
+    except ManualRequiredError:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        raise ManualRequiredError(f"‘类型’无法选择‘详见包装’：{exc}") from exc
 
 
 async def select_medical_device_classification(

@@ -119,9 +119,10 @@ async def _read_total_pages(root, page_size: int | None = None) -> int | None:
 
 async def _read_current_page_from_dom(root) -> int | None:
     try:
-        text = (
-            await root.locator(S.PAGINATION_CURRENT_PAGE).first.inner_text()
-        ).strip()
+        locator = root.locator(S.PAGINATION_CURRENT_PAGE).first
+        if await locator.count() == 0:
+            return None
+        text = (await locator.inner_text(timeout=2000)).strip()
         if not text:
             return None
         return int(text)
@@ -202,14 +203,16 @@ async def read_page_info(page: Page, *, include_row_keys: bool = True) -> PageIn
         if total is not None:
             break
 
+    # 分页器激活页才是表格当前数据页。URL hash 可能先于表格切换，
+    # 甚至因 hash 未变化而与内容脱节；此时若盲信 URL，会把整页误判为
+    # 行数不足并触发无限恢复。
+    for root in roots:
+        dom_current = await _read_current_page_from_dom(root)
+        if dom_current is not None:
+            current = dom_current
+            break
     if current is None:
-        for root in roots:
-            dom_current = await _read_current_page_from_dom(root)
-            if dom_current is not None:
-                current = dom_current
-                break
-        if current is None:
-            current = 1
+        current = 1
 
     # Poll by iteration count so mocked wait_for_timeout cannot busy-spin on wall clock.
     # Keep this short: missing next control should fail/infer quickly after page-size switch.
@@ -538,7 +541,11 @@ async def goto_list_page_num(page: Page, page_num: int) -> PageInfo:
         raw_url = ""
     current = _page_number_from_url(raw_url)
     before_first_key = await _read_first_row_key(page)
-    if current == page_num:
+    try:
+        before = await read_page_info(page, include_row_keys=False)
+    except Exception:  # noqa: BLE001
+        before = PageInfo(current=current or 0, total=None, has_next=False)
+    if before.current == page_num:
         # 已在目标页：仍读一次完整分页；不强制 ensure_down_list 以免重置。
         try:
             await assert_down_list_ready(page)
@@ -553,6 +560,34 @@ async def goto_list_page_num(page: Page, page_num: int) -> PageInfo:
             first_row_key=first_key,
             row_keys=(first_key,) if first_key else (),
         )
+
+    if current == page_num:
+        # URL 已指向目标页但表格仍停在另一页：hash 改写不会产生变化，
+        # 继续等待只会超时并落入恢复循环。直接点分页数字切回真实内容。
+        try:
+            via_ui = await goto_table_page_num(page, page_num)
+        except Exception:  # noqa: BLE001
+            via_ui = None
+        if via_ui is not None and via_ui.current == page_num:
+            # 分页器激活页可能先于表格数据切换；等首行主键变化后再返回，
+            # 避免把上一页的首行误当成目标页内容。
+            first_key = await _read_first_row_key(page)
+            for _ in range(20):
+                if (
+                    first_key
+                    and before_first_key
+                    and first_key != before_first_key
+                ):
+                    break
+                await page.wait_for_timeout(250)
+                first_key = await _read_first_row_key(page)
+            return PageInfo(
+                current=via_ui.current,
+                total=via_ui.total,
+                has_next=via_ui.has_next,
+                first_row_key=first_key,
+                row_keys=(first_key,) if first_key else (),
+            )
 
     applied = False
     try:
@@ -654,7 +689,7 @@ async def goto_table_page_num(page: Page, page_num: int) -> PageInfo:
     """通用表格跳页：不依赖已下架 URL，可用于审核驳回列表。"""
     if page_num <= 0:
         raise ValueError(f"无效页码: {page_num}")
-    before = await read_page_info(page)
+    before = await read_page_info(page, include_row_keys=False)
     if before.current == page_num:
         return before
 
@@ -1085,13 +1120,13 @@ async def _read_row_key(row) -> str:
     """从配置的稳定属性读取行主键，读不到则返回空串。"""
     for attr in S.ROW_KEY_ATTRIBUTES:
         try:
-            value = await row.get_attribute(attr)
+            value = await row.get_attribute(attr, timeout=1000)
         except Exception:  # noqa: BLE001
             value = None
         if value and str(value).strip():
             return str(value).strip()
     try:
-        text = await row.inner_text()
+        text = await row.inner_text(timeout=1000)
     except Exception:  # noqa: BLE001
         text = ""
     match = re.search(r"SPUID\s*[:：]?\s*([A-Za-z0-9_-]+)", text or "", re.IGNORECASE)

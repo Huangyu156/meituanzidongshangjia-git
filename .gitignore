@@ -37,3 +37,6 @@ ml_pkgtest_*/
 .superpowers/
 AgentCore/
 attachments/
+
+# Claude Code 本地临时脚本与运行日志
+.claude/

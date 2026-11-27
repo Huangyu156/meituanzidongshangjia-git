@@ -125,6 +125,30 @@ class TitleRewriteResult:
 
 
 @dataclass(frozen=True)
+class BrandSuggestion:
+    """大模型从商品标题中识别出的品牌建议。"""
+
+    brand: str
+    reason: str = ""
+    confidence: float = 0.0
+    needs_manual_review: bool = False
+    model: str = ""
+    request_id: str = ""
+    latency_ms: int = 0
+
+    def to_dict(self) -> dict:
+        return {
+            "brand": self.brand,
+            "reason": self.reason,
+            "confidence": self.confidence,
+            "needs_manual_review": self.needs_manual_review,
+            "model": self.model,
+            "request_id": self.request_id,
+            "latency_ms": self.latency_ms,
+        }
+
+
+@dataclass(frozen=True)
 class CategoryPath:
     """可选择的完整三级类目路径。"""
 

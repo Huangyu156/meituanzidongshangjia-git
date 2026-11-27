@@ -47,6 +47,10 @@ class BrandCandidateTests(unittest.TestCase):
             brand_candidates("乙品牌妇科护垫巾医用日用卫生巾"),
             ("乙品牌",),
         )
+        self.assertEqual(
+            brand_candidates("丙品牌红糖姜枣茶200g单罐装"),
+            ("丙品牌",),
+        )
 
     def test_english_alias_is_accepted_only_for_unique_search_result(self) -> None:
         self.assertTrue(
@@ -169,6 +173,81 @@ class ExistingSelectionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(decision.action, "keep_existing")
         self.assertEqual(decision.reason, "Ⅱ类")
 
+    async def test_selects_packaging_note_for_empty_required_type(self) -> None:
+        from meituan_lister.pages.edit_form import select_required_type_placeholder
+        from meituan_lister.pages import selectors as S
+
+        state = {"value": ""}
+
+        class Option:
+            @property
+            def first(self):
+                return self
+
+            async def count(self):
+                return 1
+
+            async def click(self, **_kwargs):
+                state["value"] = "详见包装"
+
+        class Popup:
+            @property
+            def first(self):
+                return self
+
+            def get_by_text(self, text, exact=False):
+                self.assertion = (text, exact)
+                return Option()
+
+        class Input:
+            @property
+            def first(self):
+                return self
+
+            async def count(self):
+                return 1
+
+            async def click(self, **_kwargs):
+                return None
+
+            async def input_value(self):
+                return state["value"]
+
+        class Group:
+            def locator(self, selector):
+                return Input()
+
+        class Groups:
+            def nth(self, _index):
+                return Group()
+
+        class Frame:
+            def locator(self, selector):
+                if selector == S.DETAIL_FIELD_GROUP:
+                    return Groups()
+                if selector == "div.roo-popup:visible":
+                    popup = Popup()
+                    self.popup = popup
+                    return popup
+                raise AssertionError(selector)
+
+        scan = DetailScan(
+            fields=(
+                FieldProbe(
+                    "类型",
+                    "select",
+                    required=True,
+                    selector_hint="detail-field:2",
+                ),
+            )
+        )
+        frame = Frame()
+        decision = await select_required_type_placeholder(frame, scan)
+
+        self.assertEqual(frame.popup.assertion, ("详见包装", True))
+        self.assertEqual(decision.action, "select")
+        self.assertEqual(decision.reason, "详见包装")
+
     async def test_existing_non_domestic_origin_is_kept_without_clicking(self) -> None:
         scan = DetailScan(
             fields=(
@@ -180,7 +259,10 @@ class ExistingSelectionTests(unittest.IsolatedAsyncioTestCase):
                 ),
             )
         )
-        await select_origin_domestic(self._FrameMustNotBeUsed(), scan)
+        decision = await select_origin_domestic(self._FrameMustNotBeUsed(), scan)
+        self.assertIsNotNone(decision)
+        self.assertEqual(decision.action, "keep_existing")
+        self.assertEqual(decision.reason, "进口")
 
 
 class LiveLikeDetailScanTests(unittest.IsolatedAsyncioTestCase):

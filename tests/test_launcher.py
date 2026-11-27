@@ -27,7 +27,17 @@ class LauncherTests(unittest.TestCase):
         self.assertIn("--remote-debugging-port=9333", custom)
         self.assertIn("--user-data-dir=C:\\Chrome", args)
         self.assertIn("--profile-directory=Default", args)
+        self.assertIn("--no-proxy-server", args)
         self.assertTrue(args[-1].startswith("https://yiyao.meituan.com/main/frame#"))
+
+    def test_build_chrome_args_allows_explicit_local_proxy(self):
+        args = build_chrome_args(
+            Path(r"C:\Chrome"),
+            "http://127.0.0.1:9222",
+            proxy_server="http://127.0.0.1:7890",
+        )
+        self.assertIn("--proxy-server=http://127.0.0.1:7890", args)
+        self.assertNotIn("--no-proxy-server", args)
 
     def test_classify_cdp_response_rejects_non_chrome(self):
         self.assertEqual(classify_cdp_response({"Browser": "Firefox/1"}), "foreign")

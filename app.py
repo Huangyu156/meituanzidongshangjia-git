@@ -619,7 +619,8 @@ class AutoListerApp:
         if cdp is None:
             return
         if not dry_run and confirm and not messagebox.askyesno("确认持续处理",
-            "程序将先处理「商品审核 → 审核驳回」，再处理「商品列表 → 已下架」。\n"
+            "程序将先处理「商品审核 → 审核驳回」，再进入「商品列表 → 已下架」。\n"
+            "审核阶段未完成的商品会逐条写入日志，不会阻断已下架阶段。\n"
             "本次最多处理 1000 件，达到上限后安全停止。\n\n"
             "请确认浏览器已登录并完成人工滑块。",
             icon=messagebox.WARNING):
@@ -631,7 +632,7 @@ class AutoListerApp:
         mode = "只读扫描" if dry_run else "持续处理"
         operation_id = self._set_running(True, "single", f"{mode}中", cancellable=True)
         self._append_log(f"\n{'=' * 72}\n[{source}] 开始{mode}（审核驳回 → 已下架）\n")
-        argv = ["--cdp", cdp]
+        argv = ["--cdp", cdp, "--phase", "all"]
         argv.append("--dry-run" if dry_run else "--execute")
         if not dry_run:
             argv.extend(["--max", "1000"])

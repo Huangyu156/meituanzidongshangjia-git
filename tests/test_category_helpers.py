@@ -7,11 +7,35 @@ from _playwright_stub import install_playwright_stub
 install_playwright_stub()
 
 from meituan_lister.pages.category import (
+    category_is_locked,
     preferred_category_paths,
     score_category_option,
     searchable_category_keyword,
 )
 from meituan_lister.domain.models import CategoryPath
+
+
+class _FakeCategoryInput:
+    def __init__(self, enabled: bool) -> None:
+        self.enabled = enabled
+
+    async def count(self) -> int:
+        return 1
+
+    async def is_enabled(self) -> bool:
+        return self.enabled
+
+
+class _FakeCategoryFrame:
+    def __init__(self, enabled: bool) -> None:
+        self._input = _FakeCategoryInput(enabled)
+
+    def locator(self, _selector: str):
+        return self
+
+    @property
+    def first(self):
+        return self._input
 
 
 class CategoryHelperTests(unittest.TestCase):
@@ -53,6 +77,18 @@ class CategoryHelperTests(unittest.TestCase):
                 paths,
             ),
             0,
+        )
+
+
+class CategoryLockTests(unittest.IsolatedAsyncioTestCase):
+    async def test_enabled_category_input_is_not_locked(self) -> None:
+        self.assertFalse(
+            await category_is_locked(_FakeCategoryFrame(enabled=True), wait_ms=0)
+        )
+
+    async def test_disabled_category_input_is_locked_after_wait(self) -> None:
+        self.assertTrue(
+            await category_is_locked(_FakeCategoryFrame(enabled=False), wait_ms=0)
         )
 
 

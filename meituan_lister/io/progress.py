@@ -72,3 +72,26 @@ def append_result(result: ProcessResult) -> None:
     data["updated_at"] = _now_iso()
     with open(config.PROGRESS_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+_TERMINAL_OUTCOMES = frozenset({"done", "submitted", "need_human", "blocked", "skip"})
+
+
+def handled_row_keys(phase: str) -> set[str]:
+    """读取历史中已有结论的 row_key；失败项保留，允许下一轮重试。"""
+    data = _load_progress()
+    keys: set[str] = set()
+    for item in data.get("results", []):
+        if not isinstance(item, dict):
+            continue
+        if str(item.get("outcome", "")) not in _TERMINAL_OUTCOMES:
+            continue
+        extra = item.get("extra")
+        if not isinstance(extra, dict):
+            continue
+        if str(extra.get("phase", "")) != phase:
+            continue
+        key = str(extra.get("row_key", "")).strip()
+        if key:
+            keys.add(key)
+    return keys

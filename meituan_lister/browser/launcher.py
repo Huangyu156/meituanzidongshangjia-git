@@ -21,6 +21,8 @@ from urllib.parse import urlsplit, urlunsplit
 
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:9222"
+# 默认直连；代理只在调用方确认本地隧道可用时显式传入。
+DEFAULT_PROXY_SERVER = ""
 PRODUCT_LIST_URL = "https://yiyao.meituan.com/main/frame#/page/product/list/single"
 CHROME_CANDIDATES = (
     Path(os.environ.get("PROGRAMFILES", "")) / "Google/Chrome/Application/chrome.exe",
@@ -51,7 +53,10 @@ def find_chrome() -> Path | None:
 
 
 def build_chrome_args(
-    chrome_profile: Path, endpoint: str = DEFAULT_ENDPOINT
+    chrome_profile: Path,
+    endpoint: str = DEFAULT_ENDPOINT,
+    *,
+    proxy_server: str = DEFAULT_PROXY_SERVER,
 ) -> list[str]:
     """构造专用 Chrome 启动参数，并保留调用方指定的端口。"""
     from urllib.parse import urlparse
@@ -64,6 +69,8 @@ def build_chrome_args(
         "--restore-last-session",
         "--no-first-run",
         "--no-default-browser-check",
+        # 默认忽略不可用的系统代理；显式代理只作用于本专用窗口。
+        *([f"--proxy-server={proxy_server}"] if proxy_server else ["--no-proxy-server"]),
         PRODUCT_LIST_URL,
     ]
 
